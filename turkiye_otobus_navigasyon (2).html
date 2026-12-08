@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkiye Otobüs Navigasyonu</title>
+<link rel="preconnect" href="https://router.project-osrm.org" crossorigin><link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+:root{--bg:#080d16;--panel:#101826;--panel2:#151f2e;--line:#29384b;--text:#edf3fb;--muted:#91a0b4;--red:#f04452;--yellow:#f5b942;--blue:#36a8ff;--green:#37c98b}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.4 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px;max-width:1800px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.3px}.brandmark{width:34px;height:34px;border-radius:10px;background:#35151d;color:#ff6874;display:grid;place-items:center;font-size:19px}
+.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill,.btn{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 12px}.pill{color:var(--muted)}.btn:hover{border-color:#60748d}.btn.primary{background:#8d1725;border-color:#d83243;font-weight:700}.btn.blue{background:#073b70;border-color:#168de8;font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}
+.main{min-height:0;display:grid;grid-template-columns:245px minmax(0,1fr) 265px;gap:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:0;overflow:auto}
+.panel h2{font-size:14px;margin:0 0 12px;letter-spacing:.3px}.section{padding:12px 0;border-top:1px solid var(--line)}.section:first-of-type{border-top:0;padding-top:0}
+.small{font-size:12px;color:var(--muted)}.legend{display:grid;gap:10px}.legendrow{display:flex;align-items:center;gap:9px;color:#c8d3e1}.swatch{width:24px;height:4px;border-radius:5px;background:var(--yellow)}.swatch.blue{background:var(--blue)}.swatch.white{background:#a9b5c5}.swatch.red{background:var(--red)}
+.check{display:flex;align-items:center;gap:9px;margin:9px 0;color:#c8d3e1}.check input{accent-color:#ed4050;width:16px;height:16px}
+.mapwrap{position:relative;min-height:400px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a1421}
+#map{position:absolute;inset:0;background:#101b2a}
+.mapbadge{position:absolute;z-index:500;top:12px;left:12px;background:#0b1421eF;border:1px solid var(--line);padding:8px 11px;border-radius:9px;color:#cbd7e5;pointer-events:none}
+.maptools{position:absolute;z-index:500;right:12px;top:12px;display:grid;gap:6px}.maptools button{width:38px;height:38px;background:#101a29ed;border:1px solid var(--line);border-radius:9px;font-size:18px}
+.leaflet-container{background:#101b2a}.leaflet-control-attribution{font-size:9px!important;background:#08111bd9!important;color:#8fa0b4!important}.leaflet-control-attribution a{color:#80bfff!important}
+input,select{width:100%;padding:10px;background:#0a1320;color:var(--text);border:1px solid var(--line);border-radius:9px;outline:none}input:focus,select:focus{border-color:#278fe0}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}
+.routebuttons{display:grid;gap:8px;margin-top:12px}.routebuttons button{padding:12px 9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0a1320;border:1px solid var(--line);border-radius:9px;padding:10px}.stat strong{display:block;font-size:17px;margin-top:3px}.status{padding:9px 10px;border-radius:9px;background:#0a1320;color:#aebbd0;border:1px solid var(--line);font-size:12px}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.bottom .stat{padding:8px 10px}.bottom .stat strong{font-size:14px}.footeractions{display:flex;gap:8px}
+.citylist{display:flex;flex-wrap:wrap;gap:6px}.citychip{font-size:11px;padding:5px 8px;background:#0a1320;border:1px solid var(--line);border-radius:20px;color:#c7d3e2}
+.route-line{color:#ffda7a}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+@media(max-width:1050px){.main{grid-template-columns:210px minmax(0,1fr)}.rightpanel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bottom{grid-template-columns:1fr 1fr}.footeractions{grid-column:1/-1}}
+@media(max-width:700px){.app{padding:7px;gap:7px}.top{align-items:flex-start;flex-direction:column}.main{grid-template-columns:1fr;grid-template-rows:auto minmax(430px,1fr) auto}.leftpanel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.leftpanel h2{grid-column:1/-1}.rightpanel{display:block}.bottom{grid-template-columns:1fr 1fr}.mapwrap{min-height:430px}.brand{font-size:15px}}
+.leaflet-tile-pane{transition:filter .3s}.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) saturate(.6)}
+#steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;max-height:240px;overflow:auto;contain:content}#steps li{display:flex;gap:8px;font-size:12px;color:#c8d3e1;padding:6px 8px;background:#0a1320;border:1px solid var(--line);border-radius:8px}#steps b{color:var(--muted);white-space:nowrap;margin-left:auto}
+.stat.alt{cursor:pointer}.toast{position:absolute;z-index:600;left:50%;bottom:14px;transform:translateX(-50%);background:#101a29f2;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="dark">
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="brandmark">⌖</div><div>TÜRKİYE OTOBÜS NAVİGASYONU<div class="small">Oyun içi yol ve rota planlama arayüzü</div></div></div>
+    <div class="topright"><span class="pill" id="connection">Harita hazırlanıyor…</span><button class="btn" id="resetView">Haritayı ortala</button></div>
+  </header>
+
+  <main class="main">
+    <aside class="panel leftpanel">
+      <h2>HARİTA KATMANLARI</h2>
+      <div class="section">
+        <div class="legend">
+          <div class="legendrow"><span class="swatch"></span> Otoyol / ana arter</div>
+          <div class="legendrow"><span class="swatch blue"></span> Devlet yolu</div>
+          <div class="legendrow"><span class="swatch white"></span> Yerel yollar (harita verisine bağlı)</div>
+          <div class="legendrow"><span class="swatch red"></span> Seçilen rota</div>
+        </div>
+      </div>
+      <div class="section">
+        <label class="check"><input type="checkbox" id="showCities" checked> İl merkezleri</label>
+        <label class="check"><input type="checkbox" id="showFacilities" checked> Tesis işaretleri</label>
+        <label class="check"><input type="checkbox" id="showRoute" checked> Rota çizgisi</label>
+        <label class="check"><input type="checkbox" id="darkMap" checked> Koyu harita</label>
+      </div>
+      <div class="section">
+        <h2>81 İL HIZLI SEÇİM</h2>
+        <input id="citySearch" placeholder="İl ara…" aria-label="İl ara" autocomplete="off">
+        <div class="citylist" id="cityList" style="margin-top:9px"></div>
+      </div>
+    </aside>
+
+    <section class="mapwrap">
+      <div id="map"></div>
+      <div class="mapbadge" id="mapInfo">Türkiye • Yol haritası</div>
+      <div class="maptools"><button title="Yakınlaştır" id="zoomIn">+</button><button title="Uzaklaştır" id="zoomOut">−</button><button title="Konumu ortala" id="locate" aria-label="Konumum">◎</button></div>
+    </section>
+
+    <aside class="panel rightpanel">
+      <div>
+        <h2>ROTA PLANLAYICI</h2>
+        <div class="field"><label for="start">BAŞLANGIÇ NOKTASI</label><input id="start" list="provinceOptions" value="İstanbul" placeholder="İl veya yer ara"></div>
+        <div class="field"><label for="end">VARIŞ NOKTASI</label><input id="end" list="provinceOptions" value="Ankara" placeholder="İl veya yer ara"></div>
+        <div class="field"><label for="factor">OTOBÜS SÜRE PROFİLİ</label><select id="factor"><option value="1">Otomobil süresi (×1.00)</option><option value="1.15" selected>Otobüs (×1.15)</option><option value="1.3">Otobüs + molalar (×1.30)</option></select></div>
+        <datalist id="provinceOptions"></datalist>
+        <div class="routebuttons">
+          <button class="btn blue" id="normalRoute">➤ Rota Planla</button>
+          <button class="btn primary" id="shortRoute">⌁ En Kısa Rotayı Oluştur</button>
+          <button class="btn" id="clearRoute">Rotayı Temizle</button>
+        </div>
+        <div class="note">Rota hesaplaması çevrimiçi yol ağı servisine bağlanır. Sonuç, servis tarafından döndürülen sürüş güzergâhıdır.</div>
+      </div>
+      <div class="section">
+        <h2>ROTA BİLGİLERİ</h2>
+        <div class="stats">
+          <div class="stat"><span class="small">Mesafe</span><strong id="distance">—</strong></div>
+          <div class="stat"><span class="small">Tahmini süre</span><strong id="duration">—</strong></div>
+        </div>
+        <div id="alts" class="stats" style="margin-top:8px"></div><p class="status" id="routeStatus" role="status" style="margin-top:9px">Başlangıç ve varış noktalarını seçerek rota oluştur.</p>
+      </div>
+      <div class="section"><h2>YOL TARİFİ</h2><ol id="steps" aria-live="polite"><li>Rota oluşturulunca adımlar burada listelenir.</li></ol></div>
+      <div class="section">
+        <h2>SEÇİLEN ŞEHİR</h2>
+        <div class="stat"><span class="small">Şehir</span><strong id="selectedCity">Henüz seçilmedi</strong></div>
+        <p class="small" id="cityHint">Haritadaki bir il merkezine veya soldaki il adına tıkla.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="bottom">
+    <div class="stat"><span class="small">Başlangıç</span><strong id="summaryStart">İstanbul</strong></div>
+    <div class="stat"><span class="small">Varış</span><strong id="summaryEnd">Ankara</strong></div>
+    <div class="stat"><span class="small">Rota durumu</span><strong id="summaryStatus">Hazır</strong></div>
+    <div class="footeractions"><button class="btn" id="swap">⇄ Değiştir</button><button class="btn" id="fitRoute">Rotayı göster</button></div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+"use strict";
+/* Oyun entegrasyonu: window.GameNavigationAdapter = {onRouteCalculated(r), onRouteCleared(), setFacilities(list)} ;
+   ayrıca "navroute" / "navroutecleared" CustomEvent'leri yayınlanır. */
+const provinces=[
+["Adana",36.9914,35.3308],["Adıyaman",37.7648,38.2786],["Afyonkarahisar",38.7507,30.5567],["Ağrı",39.7191,43.0506],["Aksaray",38.3687,34.0370],["Amasya",40.6539,35.8330],["Ankara",39.9334,32.8597],["Antalya",36.8969,30.7133],["Ardahan",41.1105,42.7022],["Artvin",41.1828,41.8183],["Aydın",37.8560,27.8416],["Balıkesir",39.6484,27.8826],["Bartın",41.6344,32.3375],["Batman",37.8812,41.1351],["Bayburt",40.2552,40.2249],["Bilecik",40.0567,30.0665],["Bingöl",38.8854,40.4966],["Bitlis",38.4006,42.1095],["Bolu",40.7350,31.6061],["Burdur",37.7203,30.2908],["Bursa",40.1885,29.0610],["Çanakkale",40.1553,26.4142],["Çankırı",40.6013,33.6134],["Çorum",40.5506,34.9556],["Denizli",37.7765,29.0864],["Diyarbakır",37.9144,40.2306],["Düzce",40.8438,31.1565],["Edirne",41.6818,26.5623],["Elazığ",38.6810,39.2264],["Erzincan",39.7500,39.5000],["Erzurum",39.9055,41.2658],["Eskişehir",39.7767,30.5206],["Gaziantep",37.0662,37.3833],["Giresun",40.9128,38.3895],["Gümüşhane",40.4603,39.4814],["Hakkari",37.5744,43.7408],["Hatay",36.2021,36.1600],["Iğdır",39.9237,44.0450],["Isparta",37.7648,30.5566],["İstanbul",41.0082,28.9784],["İzmir",38.4237,27.1428],["Kahramanmaraş",37.5858,36.9371],["Karabük",41.2061,32.6204],["Karaman",37.1759,33.2287],["Kars",40.6013,43.0975],["Kastamonu",41.3766,33.7765],["Kayseri",38.7205,35.4826],["Kırıkkale",39.8468,33.5153],["Kırklareli",41.7351,27.2252],["Kırşehir",39.1425,34.1709],["Kilis",36.7184,37.1212],["Kocaeli",40.8533,29.8815],["Konya",37.8746,32.4932],["Kütahya",39.4167,29.9833],["Malatya",38.3552,38.3095],["Manisa",38.6191,27.4289],["Mardin",37.3212,40.7245],["Mersin",36.8121,34.6415],["Muğla",37.2153,28.3636],["Muş",38.9462,41.7539],["Nevşehir",38.6244,34.7239],["Niğde",37.9698,34.6766],["Ordu",40.9839,37.8764],["Osmaniye",37.0742,36.2478],["Rize",41.0201,40.5234],["Sakarya",40.6940,30.4358],["Samsun",41.2867,36.3300],["Siirt",37.9333,41.9500],["Sinop",42.0268,35.1551],["Sivas",39.7477,37.0179],["Şanlıurfa",37.1674,38.7955],["Şırnak",37.5164,42.4611],["Tekirdağ",40.9780,27.5110],["Tokat",40.3167,36.5500],["Trabzon",41.0027,39.7168],["Tunceli",39.1079,39.5401],["Uşak",38.6823,29.4082],["Van",38.4891,43.4089],["Yalova",40.6500,29.2667],["Yozgat",39.8181,34.8147],["Zonguldak",41.4564,31.7987]
+];
+const $=id=>document.getElementById(id),TR=[39,35.2],norm=s=>s.toLocaleLowerCase("tr-TR").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const byName=new Map(provinces.map(p=>[norm(p[0]),p]));
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const map=L.map("map",{zoomControl:false,preferCanvas:true,zoomSnap:.5,wheelPxPerZoomLevel:90}).setView(TR,6);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,updateWhenIdle:true,keepBuffer:4,crossOrigin:true,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const cityLayer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map),facilityLayer=L.layerGroup().addTo(map);
+let routes=[],active=0,selectedMarker=null,ctrl=null,toastT;
+const canvas=L.canvas({padding:.3});
+provinces.forEach(p=>L.circleMarker([p[1],p[2]],{renderer:canvas,radius:4,color:"#f2f6fc",weight:1.5,fillColor:"#18283b",fillOpacity:1}).bindTooltip(p[0],{direction:"top",offset:[0,-5]}).on("click",()=>selectCity(p[0])).addTo(cityLayer));
+$("provinceOptions").innerHTML=provinces.map(p=>`<option value="${p[0]}">`).join("");
+$("cityList").innerHTML=provinces.map(p=>`<button class="citychip" data-city="${p[0]}" data-n="${norm(p[0])}">${p[0]}</button>`).join("");
+$("cityList").addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(b)selectCity(b.dataset.city)});
+function toast(m){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.querySelector(".mapwrap").append(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3000)}
+function selectCity(name,fly=true){
+ const p=byName.get(norm(name));if(!p)return;
+ $("selectedCity").textContent=p[0];$("cityHint").textContent=`${p[0]} il merkezi seçildi. Başlangıç veya varış olarak kullanabilirsin.`;$("mapInfo").textContent=`Seçilen şehir: ${p[0]}`;
+ if(selectedMarker)map.removeLayer(selectedMarker);
+ selectedMarker=L.circleMarker([p[1],p[2]],{radius:10,color:"#fff",weight:3,fillColor:"#ef394b",fillOpacity:1}).addTo(map).bindTooltip(p[0],{permanent:true,direction:"top"});
+ if(fly)map.flyTo([p[1],p[2]],8,{duration:.6});
+}
+const geoCache=new Map();
+async function fetchJSON(url,signal,tries=2){
+ for(let i=0;i<tries;i++){
+  const t=new AbortController(),to=setTimeout(()=>t.abort(),12000),fwd=()=>t.abort();signal?.addEventListener("abort",fwd,{once:true});
+  try{const r=await fetch(url,{signal:t.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}
+  catch(e){if(signal?.aborted)throw e;if(i===tries-1)throw e;await new Promise(r=>setTimeout(r,500))}
+  finally{clearTimeout(to);signal?.removeEventListener("abort",fwd)}
+ }
+}
+async function resolvePlace(text,signal){
+ const k=norm(text),p=byName.get(k);if(p)return{name:p[0],lat:p[1],lon:p[2]};
+ if(geoCache.has(k))return geoCache.get(k);
+ const a=await fetchJSON(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tr&accept-language=tr&q=${encodeURIComponent(text)}`,signal);
+ if(!a.length)throw Error(`"${text}" bulunamadı`);
+ const r={name:text,lat:+a[0].lat,lon:+a[0].lon};geoCache.set(k,r);return r;
+}
+function setStatus(m){$("routeStatus").textContent=m;$("summaryStatus").textContent=m.length>20?m.slice(0,18)+"…":m}
+const fmtKm=m=>(m/1000).toFixed(m<10000?1:0)+" km";
+function fmtDur(sec){const mins=Math.round(sec/60),h=Math.floor(mins/60);return h?`${h} sa ${mins%60} dk`:`${mins} dk`}
+const factor=()=>+$("factor").value||1;
+const MOD={left:"sola","slight left":"hafif sola","sharp left":"keskin sola",right:"sağa","slight right":"hafif sağa","sharp right":"keskin sağa",straight:"düz",uturn:"U dönüşü yaparak"};
+function stepText(s){
+ const m=s.maneuver||{},mod=MOD[m.modifier]||"",on=s.name?` • ${s.name}`:"";
+ switch(m.type){
+  case"depart":return"Yola çık"+on;case"arrive":return"Varış noktasına ulaştın";
+  case"turn":case"end of road":return(mod?mod[0].toLocaleUpperCase("tr-TR")+mod.slice(1):"Devam et")+(mod?" dön":"")+on;
+  case"roundabout":case"rotary":case"roundabout turn":return"Kavşaktan "+(m.exit?m.exit+". çıkışa gir":"devam et")+on;
+  case"merge":return"Yola katıl"+on;case"on ramp":return"Bağlantı yoluna gir"+on;case"off ramp":return"Çıkıştan ayrıl"+on;
+  case"fork":return(mod?mod+" ":"")+"ayrımda devam et"+on;default:return"Devam et"+on;
+ }
+}
+function renderSteps(r){
+ const st=(r.legs?.[0]?.steps||[]).filter(s=>s.distance>150||s.maneuver?.type==="arrive"||s.maneuver?.type==="depart").slice(0,80);
+ $("steps").innerHTML=st.length?st.map(s=>`<li><span>${stepText(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</span><b>${fmtKm(s.distance)}</b></li>`).join(""):"<li>Adım bilgisi yok.</li>";
+}
+function draw(){
+ routeLayer.clearLayers();if(!routes.length)return;
+ routes.forEach((r,i)=>{if(i!==active)L.polyline(r.coords,{renderer:canvas,color:"#8fa0b4",weight:5,opacity:.65}).on("click",()=>{active=i;draw();showActive()}).addTo(routeLayer)});
+ const r=routes[active];L.polyline(r.coords,{renderer:canvas,color:"#f04452",weight:6,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(routeLayer);
+ const {a,b}=routes.meta;
+ L.circleMarker([a.lat,a.lon],{radius:7,color:"#fff",weight:2,fillColor:"#35c98b",fillOpacity:1}).addTo(routeLayer).bindTooltip("Başlangıç: "+a.name);
+ L.circleMarker([b.lat,b.lon],{radius:7,color:"#fff",weight:2,fillColor:"#f04452",fillOpacity:1}).addTo(routeLayer).bindTooltip("Varış: "+b.name);
+}
+function showActive(){
+ const r=routes[active],{a,b}=routes.meta;
+ $("distance").textContent=fmtKm(r.distance);$("duration").textContent=fmtDur(r.duration*factor());
+ $("mapInfo").textContent=`${a.name} → ${b.name} • ${fmtKm(r.distance)}`;
+ $("alts").innerHTML=routes.length>1?routes.map((x,i)=>`<button class="stat alt btn" data-i="${i}" style="${i===active?"border-color:#f04452":""}"><span class="small">Alternatif ${i+1}</span><strong>${fmtKm(x.distance)}</strong></button>`).join(""):"";
+ renderSteps(r);emit();
+}
+function emit(){
+ const r=routes[active],{a,b}=routes.meta,d={start:a,end:b,distanceMeters:r.distance,durationSeconds:r.duration*factor(),rawDurationSeconds:r.duration,geometry:r.geometry,steps:r.legs?.[0]?.steps||[]};
+ window.GameNavigationAdapter?.onRouteCalculated?.(d);dispatchEvent(new CustomEvent("navroute",{detail:d}));
+}
+$("alts").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){active=+b.dataset.i;draw();showActive()}});
+$("factor").onchange=()=>{if(routes.length)showActive();store.set("nav.factor",$("factor").value)};
+async function buildRoute(mode){
+ const sT=$("start").value.trim(),eT=$("end").value.trim();
+ if(!sT||!eT)return setStatus("Başlangıç ve varış noktası gerekli.");
+ if(norm(sT)===norm(eT))return setStatus("Başlangıç ve varış noktası aynı olamaz.");
+ if(!navigator.onLine)return setStatus("Çevrimdışısın; rota servisine bağlanılamıyor.");
+ ctrl?.abort();ctrl=new AbortController();const sig=ctrl.signal;
+ $("normalRoute").disabled=$("shortRoute").disabled=true;setStatus("Yerler bulunuyor…");
+ try{
+  const [a,b]=await Promise.all([resolvePlace(sT,sig),resolvePlace(eT,sig)]);
+  setStatus("Yol ağı üzerinde rota hesaplanıyor…");
+  const data=await fetchJSON(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson&steps=true&alternatives=3`,sig);
+  if(data.code!=="Ok"||!data.routes?.length)throw Error("Bu iki nokta arasında rota bulunamadı.");
+  routes=data.routes.map(r=>({...r,coords:r.geometry.coordinates.map(c=>[c[1],c[0]])}));
+  if(mode==="short")routes.sort((x,y)=>x.distance-y.distance);
+  routes.meta={a,b};active=0;draw();showActive();
+  $("summaryStart").textContent=a.name;$("summaryEnd").textContent=b.name;
+  setStatus(mode==="short"?"En kısa mesafeli rota seçildi.":"Rota oluşturuldu."+(routes.length>1?" Alternatifler listelendi.":""));
+  map.fitBounds(L.polyline(routes[0].coords).getBounds(),{padding:[45,45]});
+  store.set("nav.start",sT);store.set("nav.end",eT);
+ }catch(err){if(err.name==="AbortError"&&sig.aborted&&ctrl.signal!==sig)return;setStatus(err.name==="AbortError"?"Servis zaman aşımına uğradı, tekrar dene.":err.message||"Rota oluşturulamadı.");console.error(err)}
+ finally{if(ctrl.signal===sig)$("normalRoute").disabled=$("shortRoute").disabled=false}
+}
+function clearRoute(){ctrl?.abort();routes=[];routeLayer.clearLayers();$("alts").innerHTML="";$("distance").textContent=$("duration").textContent="—";$("steps").innerHTML="<li>Rota oluşturulunca adımlar burada listelenir.</li>";$("mapInfo").textContent="Türkiye • Yol haritası";setStatus("Rota temizlendi.");$("normalRoute").disabled=$("shortRoute").disabled=false;window.GameNavigationAdapter?.onRouteCleared?.();dispatchEvent(new Event("navroutecleared"))}
+const sync=()=>{$("summaryStart").textContent=$("start").value;$("summaryEnd").textContent=$("end").value};
+$("normalRoute").onclick=()=>buildRoute("normal");$("shortRoute").onclick=()=>buildRoute("short");$("clearRoute").onclick=clearRoute;
+$("swap").onclick=()=>{[$("start").value,$("end").value]=[$("end").value,$("start").value];sync()};
+$("fitRoute").onclick=()=>routes.length?map.fitBounds(L.polyline(routes[active].coords).getBounds(),{padding:[45,45]}):map.setView(TR,6);
+$("resetView").onclick=()=>map.setView(TR,6);$("zoomIn").onclick=()=>map.zoomIn();$("zoomOut").onclick=()=>map.zoomOut();
+$("locate").onclick=()=>{if(!navigator.geolocation)return toast("Konum desteklenmiyor.");navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];L.circleMarker(ll,{radius:8,color:"#fff",weight:2,fillColor:"#36a8ff",fillOpacity:1}).addTo(map).bindTooltip("Konumum");map.flyTo(ll,12)},()=>toast("Konum alınamadı."),{enableHighAccuracy:true,timeout:8000})};
+const toggle=(id,layer)=>$(id).onchange=e=>e.target.checked?map.addLayer(layer):map.removeLayer(layer);
+toggle("showCities",cityLayer);toggle("showFacilities",facilityLayer);toggle("showRoute",routeLayer);
+$("darkMap").onchange=e=>{document.body.classList.toggle("dark",e.target.checked);store.set("nav.dark",e.target.checked?"1":"0")};
+let st;$("citySearch").oninput=e=>{clearTimeout(st);st=setTimeout(()=>{const q=norm(e.target.value);document.querySelectorAll(".citychip").forEach(b=>b.hidden=!b.dataset.n.includes(q))},80)};
+["start","end"].forEach(id=>{$(id).onchange=sync;$(id).addEventListener("keydown",e=>{if(e.key==="Enter")buildRoute("normal")})});
+addEventListener("online",()=>setStatus("Bağlantı geri geldi."));addEventListener("offline",()=>setStatus("Çevrimdışı."));
+new ResizeObserver(()=>map.invalidateSize()).observe(document.querySelector(".mapwrap"));
+window.GameNavigationAdapter=window.GameNavigationAdapter||{};
+const _setF=window.GameNavigationAdapter.setFacilities;
+window.GameNavigationAdapter.setFacilities=list=>{facilityLayer.clearLayers();(list||[]).forEach(f=>L.circleMarker([f.lat,f.lon],{renderer:canvas,radius:5,color:"#fff",weight:1.5,fillColor:"#f5b942",fillOpacity:1}).bindTooltip(f.name||"Tesis").addTo(facilityLayer));_setF?.(list)};
+/* başlangıç durumu */
+if(store.get("nav.start"))$("start").value=store.get("nav.start");if(store.get("nav.end"))$("end").value=store.get("nav.end");
+if(store.get("nav.factor"))$("factor").value=store.get("nav.factor");
+if(store.get("nav.dark")==="0"){$("darkMap").checked=false;document.body.classList.remove("dark")}
+sync();$("connection").textContent="OSM harita servisi";
+</script>
+</body>
+</html>

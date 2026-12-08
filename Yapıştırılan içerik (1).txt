@@ -1,0 +1,176 @@
+ZAFER YOLU — GELİŞTİRME SERİSİ 1–10
+
+Google AI Studio / Hydrogen
+
+1 — MERKEZİ GRAFİK VE RENDER YÖNETİMİ
+
+Oyunun bütün grafik sistemlerini merkezi bir grafik yönetim altyapısında birleştir.
+
+- Düşük, orta, yüksek ve ultra grafik profilleri oluştur.
+- Otomatik grafik ayarı cihaz performansını analiz etsin.
+- Gölge, ışık, çözünürlük, sis, çevre detayları ve efektler ayrı ayrı yönetilebilsin.
+- FPS değerine göre dinamik kalite ayarı yapılabilsin.
+- Uzak nesnelerde LOD sistemi kullanılsın.
+- Görünmeyen nesneler gereksiz yere render edilmesin.
+- Mobil cihazlarda bellek tüketimi kontrol edilsin.
+
+Mevcut render altyapısını incele. İkinci bir render sistemi oluşturma. Bütün grafik modüllerini merkezi yönetici üzerinden kontrol et.
+
+2 — GELİŞMİŞ GLB MODEL VE MATERYAL YÖNETİMİ
+
+Oyundaki bütün 3D modeller için merkezi GLB yükleme ve materyal yönetim sistemi oluştur.
+
+- GLB modellerinin yüklenmesi standartlaştırılsın.
+- Blob URL ve dosya yolu doğrulaması yapılsın.
+- Eksik modeller için güvenli placeholder sistemi kullanılsın.
+- Texture yüklemeleri merkezi yönetilsin.
+- Tekrarlanan materyaller mümkün olduğunca paylaşılsın.
+- Model yükleme hataları kaydedilsin.
+- Kullanılmayan modeller bellekten kontrollü temizlensin.
+- Model ve texture boyutları optimize edilsin.
+
+Mevcut GLB dosyalarını ve çalışan modelleri koru. Model referanslarını bozmadan sistemi geliştir.
+
+3 — GELİŞMİŞ ARAZİ VE YOL MOTORU
+
+Türkiye haritasındaki yolları ve çevre arazisini geliştir.
+
+- Otoyol, devlet yolu ve il bağlantı yolları farklı geometrilere sahip olsun.
+- Yol eğimleri ve virajlar doğal oluşturulsun.
+- Arazi yüksekliği yol geometrisiyle uyumlu olsun.
+- Yol kenarlarında banket ve bariyerler bulunsun.
+- Köprü, tünel ve kavşak sistemleri desteklensin.
+- Yol ile arazi arasında boşluk oluşmasın.
+- Arazi deformasyon hataları giderilsin.
+- Yol bağlantılarında kopukluk ve üst üste binme engellensin.
+
+Mevcut Türkiye haritası ve rota verilerini koru. Yol geometrisi ile sürüş fiziği arasındaki bağlantıyı bozma.
+
+4 — PROFESYONEL MOBİL KAMERA SİSTEMİ
+
+Oyuna gelişmiş kamera yönetimi ekle.
+
+- Kokpit kamerası.
+- Ön dış kamera.
+- Arka takip kamerası.
+- Sağ ve sol yan kameralar.
+- Serbest kamera.
+- Sinematik kamera.
+- Kamera geçişlerinde yumuşak animasyon.
+- Kamera yakınlaştırma ve uzaklaştırma.
+- Kamera titreşimi hız ve yol koşullarına bağlı olsun.
+- Mobil cihazlarda kamera kontrolleri dokunmatik uyumlu çalışsın.
+
+Mevcut kamera sistemini incele. Çalışan kamera açılarını kaybetmeden merkezi kamera yöneticisi oluştur.
+
+5 — GELİŞMİŞ OTOMOBİL VE OTOBÜS FİZİĞİ
+
+Sürüş fiziğini gerçekçi ve tutarlı hâle getir.
+
+- Gaz tepkisi motor gücüne bağlı olsun.
+- Frenleme hız ve araç ağırlığına bağlı hesaplanabilsin.
+- Direksiyon hassasiyeti hızla değişsin.
+- Süspansiyon yol koşullarına tepki versin.
+- Araç ağırlık merkezi dikkate alınsın.
+- Virajlarda gövde yatması desteklensin.
+- Tekerleklerin yol ile teması korunsun.
+- Vites geçişleri motor devrine bağlı olsun.
+- Araç yokuşlarda ve inişlerde farklı tepki versin.
+
+Mevcut DrivingEngine ve araç kontrol kodlarını incele. Çalışan fizik sistemini tamamen değiştirme. Önce mevcut hataları düzelt, sonra kontrollü iyileştirmeler yap.
+
+6 — GELİŞMİŞ ŞEHİR VE BİNA SİSTEMİ
+
+Türkiye'deki şehirlerin çevresini birbirinden farklı hâle getir.
+
+- Şehirlere özgü mimari yapı oluştur.
+- Apartmanlar, iş merkezleri ve müstakil evler bulunsun.
+- Sanayi ve ticaret bölgeleri farklı tasarlansın.
+- Terminal ve otogar modelleri geliştirilsin.
+- Yol kenarı işletmeleri ve tabelalar eklensin.
+- Binaların farklı GLB modelleri kullanılabilsin.
+- Tekrarlanan çevre modelleri azaltılsın.
+- Uzak binalarda düşük detaylı modeller kullanılsın.
+
+Şehirlerin coğrafi ve mimari kimliğini koru. Bütün şehirleri aynı bina gruplarıyla doldurma.
+
+7 — GELİŞMİŞ SES VE MOTOR SİSTEMİ
+
+Motor ve çevre seslerini gerçekçi hâle getir.
+
+- Motor sesi devirle birlikte değişsin.
+- Rölanti, hızlanma ve yavaşlama sesleri ayrı olsun.
+- Hava freni ve normal fren sesleri bulunsun.
+- Korna çalışsın.
+- Sinyal ve uyarı sesleri eklensin.
+- Kabin içi ve dışı sesler farklı olsun.
+- Ses seviyesi kamera ve mesafeye göre değişsin.
+- Motor kapatıldığında ses sistemi uygun şekilde çalışsın.
+
+Mevcut ses dosyalarını koru. Seslerin üst üste binmesini engelleyen merkezi ses yöneticisi oluştur.
+
+8 — GELİŞMİŞ TRAFİK VE ÇARPIŞMA FİZİĞİ
+
+Trafik sistemini ve araç etkileşimlerini geliştir.
+
+- Trafik araçları şeritlerini takip etsin.
+- Araçlar birbirine çarpışmadan hareket etsin.
+- Otobüsün konumuna göre güvenli mesafe korunsun.
+- Kavşaklarda uygun dönüşler yapılsın.
+- Trafik yoğunluğu değiştirilebilsin.
+- Araçlar durma ve kalkış davranışlarına sahip olsun.
+- Çarpışma algılama sistemi geliştirilsin.
+- Trafik araçları yol geometrisine uygun hareket etsin.
+
+Mevcut trafik sistemini ve DrivingEngine bağlantılarını incele. Yeni sistem eski sistemle çakışmasın.
+
+9 — MERKEZİ HAVA DURUMU VE ÇEVRE SİSTEMİ
+
+Bütün çevresel koşulları tek bir sistemden yönet.
+
+- Güneşli hava.
+- Bulutlu hava.
+- Yağmur.
+- Yoğun yağmur.
+- Kar yağışı.
+- Sis.
+- Gece ve gündüz geçişleri.
+- Islak yol efektleri.
+- Yağışa bağlı görüş mesafesi.
+- Bölgesel hava durumu farklılıkları.
+
+Hava durumu değiştiğinde grafik, ışık, ses ve sürüş sistemleri birbiriyle senkronize çalışsın. Mevcut hava durumu hatalarını gider. Özellikle DrivingEngine.setWeather bağlantısını kontrol et.
+
+10 — KAPSAMLI PERFORMANS VE OPTİMİZASYON
+
+Oyunun mobil cihazlarda akıcı çalışmasını sağla.
+
+- FPS izleme sistemi oluştur.
+- Bellek tüketimini takip et.
+- Gereksiz render işlemlerini azalt.
+- GLB yüklemelerini optimize et.
+- Texture boyutlarını cihaz kapasitesine göre ayarla.
+- Uzak nesnelerde LOD kullan.
+- Gereksiz fizik hesaplamalarını azalt.
+- Trafik ve NPC sistemlerinde performans optimizasyonu yap.
+- Ekran dışındaki nesneleri gerektiğinde devre dışı bırak.
+- Uzun oyun oturumlarında bellek sızıntılarını kontrol et.
+
+Önce performans darboğazlarını tespit et. Ölçüm yapmadan rastgele kalite düşürme. Mobil cihazlarda görsel kaliteyi mümkün olduğunca koruyarak optimizasyon gerçekleştir.
+
+GENEL UYGULAMA GÜVENLİĞİ
+
+Her geliştirmeden önce mevcut proje mimarisini ve ilgili dosyaları incele.
+
+- Çalışan özellikleri silme.
+- Veritabanını sıfırlama.
+- Mevcut Firestore bağlantısını bozma.
+- Mevcut rota ve şehir verilerini koru.
+- Aynı işi yapan ikinci bir sistem oluşturma.
+- Gereksiz bağımlılık ekleme.
+- Mevcut TypeScript tiplerini koru.
+- Her değişiklikten sonra ilgili sistemi test et.
+- Hatalı kodu başarılı olarak raporlama.
+- Çalışan özelliklerde geriye dönük uyumluluğu koru.
+
+Öncelik çalışan oyun, veri güvenliği ve mobil performanstır. Büyük çaplı yeniden yazım yerine kontrollü ve sürdürülebilir geliştirme yap.

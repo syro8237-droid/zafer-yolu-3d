@@ -1,0 +1,155 @@
+ZAFER YOLU — GELİŞTİRME SERİSİ 11–20
+
+11 — GELİŞMİŞ YOLCU YAPAY ZEKÂSI VE TERMİNAL SİSTEMİ
+
+Mevcut yolcu sistemini geliştir. Yolcuların terminallerde beklemesini, otobüs geldiğinde sıraya girmesini, kapıların açılmasıyla araca binmesini ve yolculuk sonunda inmesini sağla.
+
+- Yolcu kapasitesi gerçek koltuk kapasitesine bağlı olsun.
+- Her yolcunun başlangıç ve varış noktası bulunsun.
+- Yolcu animasyonları doğal olsun.
+- Doluluk oranı ücret ve kazanç sistemine yansısın.
+- Yolcu hareketleri otobüsün kapı durumuyla senkronize çalışsın.
+- Performans için gereksiz NPC üretimini engelle.
+
+Mevcut kariyer ve ekonomi sistemini bozma. Önce mevcut yolcu altyapısını incele, ardından uyumlu şekilde geliştir.
+
+12 — GELİŞMİŞ TRAFİK VE ARAÇ YAPAY ZEKÂSI
+
+Türkiye yollarında gerçekçi trafik davranışları oluştur.
+
+- Araçlar şeritlerini takip etsin.
+- Öndeki araçla güvenli mesafeyi korusun.
+- Kavşaklarda trafik kurallarına uysun.
+- Kırmızı ışıkta durup yeşil ışıkta ilerlesin.
+- Dönüşlerde uygun hızla hareket etsin.
+- Otobüsle çarpışmaları ve üst üste binmeleri engelle.
+- Farklı araç türlerine farklı sürüş davranışları tanımla.
+- Trafik yoğunluğunu bölgeye ve saate göre değiştir.
+
+Mevcut araç fiziğini değiştirmeden uyumlu bir AI trafik katmanı oluştur.
+
+13 — TÜRKİYE YOL VE ÇEVRE DETAYLARI
+
+Haritadaki çevre tasarımını geliştir.
+
+Türkiye'ye özgü:
+
+- Köyler ve kasabalar
+- Akaryakıt istasyonları
+- Dinlenme tesisleri
+- Otoyol gişeleri
+- Köprüler ve tüneller
+- Sanayi bölgeleri
+- Şehir giriş tabelaları
+- Yol kenarı işletmeleri
+- Tarım alanları
+- Dağlık geçitler
+
+Her bölgenin kendine özgü çevre tasarımı olsun. Aynı bina ve ağaç gruplarını sürekli tekrarlama. GLB modellerini optimize et, LOD ve mesafe tabanlı görünürlük kullan.
+
+14 — GERÇEKÇİ GÜNDÜZ VE GECE DÖNGÜSÜ
+
+Oyuna gerçek zamanlı bir gün ve gece sistemi entegre et.
+
+- Güneşin konumu zamana göre değişsin.
+- Gökyüzü ve ortam ışığı doğal geçiş yapsın.
+- Gece farların aydınlatma etkisi bulunsun.
+- Sokak lambaları otomatik yansın.
+- Gün doğumu ve gün batımı renkleri değişsin.
+- Araç içi gösterge aydınlatması gece aktif olsun.
+- Gölge ve ışık hesaplamalarını mobil cihazlara göre optimize et.
+
+Mevcut hava durumu sistemiyle çakışma oluşturma.
+
+15 — GELİŞMİŞ HAVA DURUMU VE YOL KOŞULLARI
+
+Yağmur ve kar sistemlerini gerçekçi hâle getir.
+
+- Yağmurda asfaltın görünümü değişsin.
+- Kar yağışında çevre ve zemin beyazlaşsın.
+- Sis görüş mesafesini düşürsün.
+- Islak zeminde fren ve yol tutuşu etkilensin.
+- Silecekler yağmur yoğunluğuna göre çalışsın.
+- Camlarda yağmur efektleri bulunsun.
+- Hava durumu bölgesel olarak değişebilsin.
+- Hava koşulları sürüş zorluğuna etki etsin.
+
+Görsel efektleri ve fizik hesaplamalarını birbirinden bağımsız yönet. Mevcut sürüş fiziğini koru.
+
+16 — GELİŞMİŞ OTOBÜS KOKPİTİ VE ANİMASYONLAR
+
+Otobüs kokpitini daha gerçekçi hâle getir.
+
+- Direksiyon dönüşü fiziksel direksiyonla eşleşsin.
+- Devir göstergesi motor devrine bağlı çalışsın.
+- Yakıt ve sıcaklık göstergeleri gerçek verileri kullansın.
+- Sinyal, far ve dörtlü göstergeleri çalışsın.
+- Kapı açma ve kapama animasyonları eklensin.
+- Vites değişimleri göstergede yansıtılsın.
+- Silecekler ve aynalar işlevsel olsun.
+- Kokpit kamera geçişleri yumuşak olsun.
+
+Mevcut araç kontrol sistemini yeniden yazma. Gösterge panelini gerçek oyun verilerine bağla.
+
+17 — PROFESYONEL SES VE AKUSTİK SİSTEMİ
+
+Oyunun ses altyapısını geliştir.
+
+- Motor sesi RPM ve yük durumuna göre değişsin.
+- Hızlanma ve yavaşlama sesleri doğal olsun.
+- Hava freni ve normal fren sesleri ayrı olsun.
+- Korna farklı araçlara göre değişebilsin.
+- Kabin içi ve dışı ses profilleri farklı olsun.
+- Yağmur, rüzgâr ve yol sesleri eklensin.
+- Ses mesafeye göre azalsın.
+- Kamera değiştiğinde ses perspektifi değişsin.
+
+Sesleri merkezi bir sistemden yönet. Aynı sesin üst üste gereksiz çalışmasını önle. Mobil performansı koru.
+
+18 — GELİŞMİŞ KAYIT VE OYUNCU PROFİLİ
+
+Oyuncunun oyun ilerlemesini güvenli biçimde yönet.
+
+- Sahip olunan otobüsler kaydedilsin.
+- Modifiye parçaları saklansın.
+- Jeton ve filo bakiyesi korunsun.
+- Kariyer ilerlemesi kaydedilsin.
+- Tamamlanan seferler saklansın.
+- Başarımlar kaybolmasın.
+- Son kullanılan otobüs ve ayarlar hatırlansın.
+- İnternet kesintisinde veri kaybı önlensin.
+- Firestore yazma ve okuma işlemleri kontrollü olsun.
+
+Mevcut veritabanı şemasını incele. Çalışan verileri silme veya sıfırlama. Veri tutarlılığı ve güvenli kayıt öncelikli olsun.
+
+19 — GERÇEKÇİ YOLCULUK VE SEFER YÖNETİMİ
+
+Sefer sistemini daha kapsamlı hâle getir.
+
+- Kalkış ve varış terminalleri bulunsun.
+- Güzergâh üzerindeki ara duraklar tanımlansın.
+- Yolculuk süresi mesafe ve ortalama hıza bağlı hesaplanabilsin.
+- Mola noktaları desteklensin.
+- Yakıt tüketimi mesafeye ve motor yüküne bağlı olsun.
+- Yolcu memnuniyeti hesaplanabilsin.
+- Hatalı sürüşler sefer değerlendirmesini etkilesin.
+- Sefer sonunda gelir ve gider raporu oluşturulsun.
+
+Türkiye'nin 81 ilini kapsayan mevcut harita ve rota sistemini temel al. Gerçek rota verisi bulunmayan yerlerde sahte coğrafi doğruluk iddiasında bulunma.
+
+20 — KAPSAMLI OYUN İÇİ TEST VE HATA ÖNLEME SİSTEMİ
+
+Zafer Yolu için merkezi bir hata kontrol ve test altyapısı geliştir.
+
+- Oyun başlatılırken kritik sistemleri kontrol et.
+- Eksik GLB dosyalarını tespit et.
+- Bozuk doku ve materyalleri raporla.
+- Firestore bağlantı durumunu izle.
+- Eksik ses dosyalarını tespit et.
+- Sürüş fiziği ve trafik sistemlerini test et.
+- Hataları kategorilere ayır.
+- Kritik hataların oyunu tamamen durdurmasını önle.
+- FPS, bellek ve yükleme sürelerini izle.
+- Geliştirici için okunabilir hata raporu oluştur.
+
+Mevcut çalışan kodu koru. Büyük çaplı yeniden yazım yapma. Önce analiz et, sonra küçük ve kontrollü değişiklikler gerçekleştir. Her değişiklikten sonra ilgili sistemi test et. Başarısız testleri gizleme veya başarılı gösterme.
