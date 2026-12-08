@@ -1,0 +1,190 @@
+Zafer Yolu – 81 İl İçin Şehir-Özgü Dünya Promptları
+
+Google Maps verisiyle her ile ayrı bir dünya: 1 ana prompt + 81 il profili.
+
+Nasıl kullanılır
+
+1. Önce aşağıdaki ANA PROMPT’u AI Studio’daki Zafer Yolu uygulamasına bir kez yapıştır.
+2. Sonra il promptlarını tek tek (ya da 5–10’arlı gruplar halinde) ekle.
+3. Google Maps verisi için uygulamada bir Maps Platform API anahtarı (Geocoding, Places, Roads, Elevation) tanımlı olmalı; AI Studio’da Gemini’nin Google Maps ile temellendirme aracı da açılabilir. Anahtar yoksa uygulama, aşağıdaki elle yazılmış il profillerini kullanır.
+
+ANA PROMPT
+
+Zafer Yolu’nda her il için gerçek coğrafyaya dayalı, birbirinden tamamen farklı bir dünya üret. Mevcut arayüzü, araç fiziğini, HUD’u ve oyun mekaniğini DEĞİŞTİRME; yalnızca dünya/çevre üretimini yeniden yaz.
+
+1. VERİ: Seçilen il için Google Maps verisini kullan: il ve ilçe koordinatları (Geocoding), yol ağı ve yol sınıfı (Roads), yükselti (Elevation), önemli yerler (Places), arazi örtüsü. Bundan bir Şehir Profili çıkar ve önbelleğe al: arazi tipi, yükselti aralığı, su kütleleri, bina yoğunluğu ve kat sayısı, baskın yol tipi, 5+ simge yapı. Veri alınamazsa il promptundaki profili kullan.
+2. ARAZİ: Düz yeşil zemin yasak. Zemin, yükselti verisindeki gerçek eğimle oluşsun; renk ve doku ilin gerçek arazisine göre olsun (kuru bozkır, kızıl toprak, kar, kaya, kum, tarla parselleri, bazalt, travertin vb.).
+3. AĞAÇ: Tekrar eden low-poly ağaç kümelerini kaldır. Yol kenarında ağaç sırası OLMASIN. Ağaç/orman yalnızca arazi örtüsü verisinde gerçekten orman, park veya bahçe olan yerlerde, uzak katman olarak ve toplam sahnenin en fazla %5’i kadar çıksın. Boşluğu ağaçla değil o ile özgü objelerle doldur: kaya, çalı, tarla desenleri, taş duvar, silo, rüzgâr türbini, petrol kuyusu, tabela, direk, bina.
+4. YOL: Yol sınıfına göre farklı kesit: otoyol, devlet yolu, şehir bulvarı, dar tarihi sokak, dağ yolu, köy yolu. Asfalt tonu, şerit çizgisi, bariyer ve tabela stili il bazında değişsin; yer tabelaları yerel ve doğru olsun.
+5. BİNA: Her ilin kendi mimari dili (taş, ahşap, tuğla, beton, badanalı, bazalt, tüf…). Kopyala-yapıştır sıra bina yok; yükseklik, çatı, renk ve parsel boşluğu veriye bağlı ve rastgele olsun (seed = plaka kodu).
+6. SİMGE YAPILAR: İl promptundaki simgeleri tanınır modellerle, gerçek konumlarına yakın yerleştir. Oyuncu ilk 2 dakikada en az 2 simgeyi görsün.
+7. ATMOSFER: Işık, gökyüzü, sis, mevsim ve hava ilin karakterine uysun (kar, sis, toz, deniz parıltısı).
+8. FARKLILIK KURALI: İki ilin palet + silüet + zemin kombinasyonu aynı olmasın. Üretimden sonra kendini denetle: Bu il başka bir ile benziyor mu? Evetse değiştir.
+9. PERFORMANS: Tablette 30+ FPS: instancing, chunk streaming, LOD, mesafe sisi; ağır asset yok.
+10. ÇIKTI: İl seçilince dünya yüklensin; profiller cityProfiles nesnesinde plaka koduyla (01–81) tutulsun.
+
+İL PROMPTLARI (01–41)
+
+01 Adana – Zemin: Çukurova’nın dümdüz, sarı-bej ovası; pamuk ve narenciye parselleri, sulama kanalları. Simgeler: Taşköprü, Seyhan Nehri, Sabancı Merkez Camii (6 minare), Seyhan Barajı, Saat Kulesi. Yol/Bina: geniş ışıklı bulvarlar, bej beton apartmanlar. Işık: sert yaz güneşi, tozlu sarı pus. Ağaç: yalnızca bulvar refüjünde birkaç palmiye.
+
+02 Adıyaman – Zemin: kurak, kahverengi-gri kireçtaşı tepeleri. Simgeler: Nemrut Dağı tümülüsü ve heykel başları, Atatürk Barajı gölü, Cendere Roma Köprüsü, Kahta Kalesi. Yol: virajlı dağ yolu, taş bariyer. Işık: toprak tonları, kızıl gün batımı. Ağaç: yok denecek kadar az.
+
+03 Afyonkarahisar – Zemin: bozkır ovası; şehrin ortasında dik volkanik kale kayası. Simgeler: Afyon Kalesi, Ulu Cami, mermer ocakları, termal otel buharları, Frig Vadisi. Bina: kayanın eteğinde sıkışık taş-beton evler. Palet: gri-beyaz mermer, soğuk açık hava, kırağı. Ağaç: yok.
+
+04 Ağrı – Zemin: yüksek plato, kuru ot ve kar; ufukta Ağrı Dağı’nın karlı konisi. Simgeler: Ağrı Dağı, İshak Paşa Sarayı, Doğubayazıt, Balık Gölü. Bina: düz damlı taş-beton evler, tezek yığınları. Yol: dar, buzlu, kar direkleri. Işık: mavi-beyaz, keskin soğuk. Ağaç: yok.
+
+05 Amasya – Zemin: dar vadi, Yeşilırmak şehri ikiye bölüyor. Simgeler: Kral Kaya Mezarları, Harşena Kalesi, Yalıboyu ahşap evleri, Sultan Beyazıt Külliyesi, kemerli köprüler. Yol: nehir kıyısı. Palet: kırmızı kiremit, bal rengi ahşap, kaya kahvesi. Ağaç: nehir kıyısında en fazla birkaç tane.
+
+06 Ankara – Zemin: bej-kahve bozkır, tepelere yayılan apartman dalgaları. Simgeler: Anıtkabir, Atakule, Kocatepe Camii, Ankara Kalesi, Kızılay, AŞTİ. Yol: çok şeritli bulvarlar, alt-üst geçitler. Bina: orta yükseklik beton, bakanlık blokları. Işık: kuru, berrak mavi gök; kışın puslu. Ağaç: yalnızca tek bir park alanında.
+
+07 Antalya – Zemin: Toros’ların denize indiği turkuaz koylu kıyı. Simgeler: Kaleiçi, Hadrian Kapısı, Yivli Minare, Düden Şelalesi, Konyaaltı, marina. Bina: otel blokları, sera çatıları, turistik tabelalar. Yol: sahil bulvarı, tramvay hattı. Palet: turkuaz-beyaz, parlak güneş. Ağaç: sahilde seyrek palmiye.
+
+08 Artvin – Zemin: Çoruh’un dik yamaçlı derin kanyonu, baraj gölleri. Simgeler: Borçka Karagöl, Çoruh barajları, Macahel köyleri, Şavşat Kalesi, Hopa limanı. Yol: yamaca oyulmuş yol, art arda tüneller. Bina: yamaç ahşap-taş evleri. Işık: yağmurlu sis, gri-yeşil. Ağaç: orman yalnızca uzak yamaçlarda, yol kenarında yok.
+
+09 Aydın – Zemin: Büyük Menderes ovası, zeytin-incir parselleri. Simgeler: Didim Apollon Tapınağı, Efeler heykeli, Kuşadası marinası, Aphrodisias, Nysa. Yol: ova yolu, tır trafiği, kavşaklar. Bina: beyaz-sarı ova evleri. Işık: sıcak altın saat. Ağaç: sadece tarla içinde sıralı zeytin, yol kenarı boş.
+
+10 Balıkesir – Zemin: Kazdağları’nın eteği, Edremit Körfezi, zeytin teraslı yamaçlar. Simgeler: Ayvalık-Cunda adaları, Şeytan Sofrası, zeytinyağı fabrikaları, Kuş Cenneti, Edremit sahili. Bina: Rum evleri, taş sokaklar. Yol: kıyı yolu. Palet: gümüş zeytin yeşili, Ege mavisi. Ağaç: zeytin yalnızca teraslarda.
+
+11 Bilecik – Zemin: kayalık yamaca yaslı küçük şehir, mermer ocakları, Sakarya’ya akan dereler. Simgeler: Şeyh Edebali Türbesi, Bilecik Kalesi kayası, Söğüt, Ertuğrul Gazi Türbesi, tren hattı. Bina: krem mermer, çatılı küçük evler. Palet: krem-beyaz, serin. Ağaç: yok.
+
+12 Bingöl – Zemin: Kös Dağları, Murat Nehri vadisi, geniş kar örtüsü. Simgeler: Yüzen Adalar, Kös Dağı, Genç, Kaplıca tesisleri, Çaykara köprüleri. Yol: virajlı, karla örtülü geçit. Bina: düz damlı betonarme, dağ köyü. Işık: parlak kış güneşi. Ağaç: yok.
+
+13 Bitlis – Zemin: iki dik dağ arasında sıkışmış taş şehir; Van Gölü kıyısı. Simgeler: Bitlis Kalesi, Ahlat Selçuklu Meydan Mezarlığı, Nemrut Krater Gölü, Tatvan, Selçuklu kümbetleri. Bina: koyu taş evler, şelaleli dere. Işık: kış sisi, gri-mavi göl. Ağaç: yok.
+
+14 Bolu – Zemin: yüksek, sisli çam dağları, göller, geçit. Simgeler: Abant Gölü, Yedigöller, Bolu Dağı Tüneli, Gölcük, Mudurnu ahşap evleri. Yol: viyadük ve tünel. Bina: ahşap çatılı dağ evleri. Işık: yoğun sis, serin yeşil-gri. Ağaç: orman yalnızca tepe katmanında, yol boyunca boş.
+
+15 Burdur – Zemin: iki gölün arasında bozkır, kireçli beyaz kıyılar. Simgeler: Salda Gölü beyaz kumsalları, Burdur Gölü, Sagalassos, İnsuyu Mağarası, Gölhisar. Yol: göl kenarı düz yol. Palet: beyaz-turkuaz, açık gökyüzü. Ağaç: yok.
+
+16 Bursa – Zemin: Uludağ’ın eteğinde Bursa Ovası, sanayi + tarihî çekirdek karışımı. Simgeler: Ulu Cami, Yeşil Türbe, Koza Han, Tophane Saat Kulesi, Uludağ teleferiği. Bina: kubbeli tarihî çarşı, ova tarafında fabrikalar. Yol: Nilüfer bulvarları, tramvay/metro. Palet: koyu yeşil-gri dağ, çini mavisi detaylar. Ağaç: yalnızca Uludağ yamacı uzak katman.
+
+17 Çanakkale – Zemin: Boğaz kıyısı, Gelibolu’nun yarımada tepeleri. Simgeler: Troya Atı, 1915 Çanakkale Köprüsü, Şehitler Abidesi, Kilitbahir Kalesi, Bozcaada. Yol: feribot iskelesi, kıyı yolu. Bina: sahil kasabası beyazı-taş. Işık: rüzgârlı, boğazda gemi trafiği. Ağaç: yok, anıt çevresinde birkaç çam.
+
+18 Çankırı – Zemin: kırmızımsı kil-tuz toprak, kuru yamaçlar. Simgeler: Tuz Mağarası, Taş Mescit, Ilgaz Dağı eteği, Eldivan, Çankırı Kalesi. Bina: tuz kristali dokulu yapılar, taş evler. Palet: kızıl-pembe toprak, beyaz tuz. Ağaç: yok.
+
+19 Çorum – Zemin: tahıl bozkırı, Hitit höyükleri. Simgeler: Hattuşa Aslanlı Kapı, Yazılıkaya, Alacahöyük, leblebi fabrikaları, Çorum Saat Kulesi. Yol: düz tahıl yolu, siloların ufuk çizgisi. Palet: altın sarısı saman. Ağaç: yok.
+
+20 Denizli – Zemin: Büyük Menderes grabeni, beyaz travertenler. Simgeler: Pamukkale travertenleri, Hierapolis antik tiyatrosu, Laodikeia, Honaz Dağı, tekstil fabrikaları. Bina: sanayi çatıları, tekstil tesisleri. Palet: parlak beyaz kireç, mavi termal havuzlar. Ağaç: yok.
+
+21 Diyarbakır – Zemin: Dicle kıyısında geniş ova, koyu bazalt. Simgeler: siyah bazalt surları, Ulu Cami, Dört Ayaklı Minare, Hasankeyf? yok; On Gözlü Köprü, Hevsel Bahçeleri, Hasan Paşa Hanı. Bina: siyah-beyaz şeritli taş evler. Palet: koyu bazalt-gri, sıcak. Ağaç: yalnızca Hevsel’de.
+
+22 Edirne – Zemin: Trakya’nın ayçiçeği düzlükleri, Meriç-Tunca nehirleri. Simgeler: Selimiye Camii, Eski Cami, Tunca Köprüsü, Uzunköprü, Sarayiçi/Kırkpınar. Yol: Bulgar sınır tırları, Kapıkule. Palet: sarı ayçiçeği, tuğla kırmızısı. Ağaç: yok, çınar sadece Selimiye avlusunda.
+
+23 Elazığ – Zemin: Hazar Gölü ve Keban Barajı çevresi, kuru sarı-bej yamaçlar. Simgeler: Harput Kalesi, Hazar Gölü, Keban Barajı, Ulu Cami, Harput Ulu Cami minaresi. Yol: göl kıyısı virajları. Palet: çivit mavisi göl, kuru kahve. Ağaç: yok.
+
+24 Erzincan – Zemin: çukur ova, yanında karlı yüksek dağlar. Simgeler: Girlevik Şelalesi, Kemah Kalesi, Fırat, Tulum peyniri mağaraları, Erzincan Kalesi. Bina: yeni betonarme, deprem sonrası düzenli plan. Işık: berrak, soğuk. Ağaç: yok.
+
+25 Erzurum – Zemin: 1900 m yayla, uzun kış, kar. Simgeler: Çifte Minareli Medrese, Üç Kümbetler, Palandöken kayak tesisleri, Tortum Şelalesi, Erzurum Kalesi. Yol: kar küreme araçları, sis ve buz. Palet: beyaz-mavi, gün batımı pembesi. Ağaç: yok.
+
+26 Eskişehir – Zemin: Porsuk çayının kıvrıldığı, geniş düz ova. Simgeler: Odunpazarı evleri, Sazova Parkı, Porsuk gondolları, tramvay hattı, lületaşı atölyeleri. Bina: renkli modern bulvar, ahşap tarihî sokak. Palet: pastel, gençlik havası. Ağaç: yalnızca Sazova’da.
+
+27 Gaziantep – Zemin: kireç taşı yamaçlar, fıstık bahçeleri. Simgeler: Gaziantep Kalesi, Zeugma Mozaik Müzesi, Bakırcılar Çarşısı, Emine Göğüş Mutfak Müzesi, Kendirli Kilise. Bina: bal rengi taş avlulu evler. Işık: sıcak, baklava rengi. Ağaç: fıstık ağacı yalnızca bahçe parselinde.
+
+28 Giresun – Zemin: Karadeniz kıyısı, fındık teraslı dik yamaçlar. Simgeler: Giresun Adası, Kümbet Yaylası, Şebinkarahisar Kalesi, liman, fındık işleme tesisi. Yol: kıyı yolu, tünel. Bina: yamaçta üst üste evler. Işık: nemli, yağmur. Ağaç: fındık yalnızca yamaçta.
+
+29 Gümüşhane – Zemin: Zigana Geçidi’nin dik kayalık vadileri, gri-kahve. Simgeler: Torul Cam Seyir Terası, Karaca Mağarası, Zigana Dağı, Kürtün, taş köprüler. Yol: sisli geçit, virajlar. Bina: taş-ahşap evler, maden ocakları. Palet: gri taş, çelik mavisi. Ağaç: yok.
+
+30 Hakkari – Zemin: Cilo-Sat Dağları’nın keskin buzul zirveleri. Simgeler: Cilo Dağı, Zap Vadisi, Yüksekova, Hakkari Kalesi, Şemdinli. Yol: dik viraj, kar bariyeri. Bina: taş-beton, dağ köyleri. Işık: parlak, keskin kontrast. Ağaç: yok.
+
+31 Hatay – Zemin: Asi Nehri vadisi, Amanos dağları, Akdeniz kıyısı. Simgeler: Habib-i Neccar Camii, Titus Tüneli, Uzun Çarşı, Samandağ Vakıflı Köyü, İskenderun sahili. Bina: taş-kemerli sokaklar, yeniden inşa şantiyeleri ve vinçler. Işık: nemli sıcak. Ağaç: yok.
+
+32 Isparta – Zemin: Eğirdir Gölü, Davraz Dağı, gül bahçesi parselleri. Simgeler: Eğirdir Kalesi, Gül Bahçeleri, Davraz kayak merkezi, halı atölyeleri, Kovada Gölü. Palet: gül pembesi, göl mavisi. Yol: göl kenarı viraj. Ağaç: yok, sadece gül tarlaları.
+
+33 Mersin – Zemin: Toros eteği, narenciye ovası, uzun sahil. Simgeler: Kızkalesi, Mersin Limanı konteynerleri, Cennet-Cehennem Çukurları, Tarsus Şelalesi, Silifke Kalesi. Yol: sahil bulvarı, liman tırları. Bina: sahil apartmanları. Işık: nemli sarı. Ağaç: sahil boyunca birkaç palmiye.
+
+34 İstanbul – Zemin: iki kıta, Boğaz, Haliç, dik yokuşlu sokaklar. Simgeler: Ayasofya, Süleymaniye, Galata Kulesi, Kız Kulesi, 15 Temmuz Şehitler Köprüsü, Levent gökdelenleri, vapur. Bina: sıkışık apartman + tarihî yarımada. Işık: martılar, deniz buharı, lodos. Ağaç: yalnızca Gülhane/Yıldız gibi tek park.
+
+35 İzmir – Zemin: körfez çevresi, kızıl-kahve tepeler. Simgeler: Saat Kulesi, Kemeraltı, Asansör, Kordon, Kadifekale, Bayraklı gökdelenleri, rüzgâr türbinleri. Bina: beyaz-pastel Ege evleri, yamaç mahalleleri. Işık: parlak Ege ışığı, deniz esintisi. Ağaç: kordonda birkaç palmiye.
+
+36 Kars – Zemin: yüksek Kafkas platosu, bazalt, kar. Simgeler: Kars Kalesi, Ani Harabeleri, Baltık mimarisi bazalt binalar, Çıldır Gölü, Sarıkamış. Yol: kar fırtınası, kızaklı araç. Palet: gri bazalt, beyaz kar. Ağaç: yok.
+
+37 Kastamonu – Zemin: Küre Dağları vadileri, Karadeniz’e açılan dereler. Simgeler: Kastamonu Kalesi, Nasrullah Köprüsü, Ilgaz Dağı, İnebolu ahşap evleri, Cide sahili. Bina: ahşap konaklar, taş köprüler. Işık: nemli yeşil-gri. Ağaç: sadece uzak dağ katmanı.
+
+38 Kayseri – Zemin: Erciyes’in eteğinde volkanik ova, karlı zirve. Simgeler: Erciyes Dağı, Kayseri Kalesi (siyah bazalt), Çifte Kümbet, Hunat Hatun, mobilya fabrikaları. Bina: bazalt taşlı çarşı, ova tarafında OSB. Palet: siyah-gri bazalt, parlak kar. Ağaç: yok.
+
+39 Kırklareli – Zemin: Trakya düzlüğü ve Istranca tepeleri, Karadeniz kıyı kasabası. Simgeler: Dupnisa Mağarası, Vize Ayasofyası, Kıyıköy, Demirköy, Kırklareli Müzesi. Palet: açık yeşil-sarı tarla, kıyıda gri deniz. Yol: tek şeritli köy yolları. Ağaç: yok, orman sadece Istranca uzağında.
+
+40 Kırşehir – Zemin: Kızılırmak’a yaklaşan bozkır, tarla. Simgeler: Ahi Evran Külliyesi, Cacabey Medresesi (astronomi), Seyfe Gölü, Aşık Paşa Türbesi, Kervansaray. Bina: sade taş, sıcak sarı renk. Palet: bozkır sarısı, termal buhar. Ağaç: yok.
+
+41 Kocaeli – Zemin: İzmit Körfezi, ağır sanayi kuşağı. Simgeler: Osmangazi Köprüsü, Tüpraş rafinerisi, Gebze OSB, Seka Park, Kartepe, İzmit Saat Kulesi. Bina: fabrika, silo, baca, liman vinçleri. Işık: gri-turuncu duman, sodyum lambası. Ağaç: yok.
+
+İL PROMPTLARI (42–81)
+
+42 Konya – Zemin: dümdüz tahıl bozkırı, Tuz Gölü’ne uzanan beyaz çöküntü. Simgeler: Mevlana Müzesi, Alaeddin Tepesi, İnce Minareli Medrese, Çatalhöyük, Selçuklu Köşkü. Yol: ufka giden kilometrelerce düz yol, silolar. Palet: saman sarısı, çok geniş gökyüzü. Ağaç: yok.
+
+43 Kütahya – Zemin: Murat Dağı eteğinde engebeli yayla, çini atölyeleri. Simgeler: Kütahya Kalesi, Aizanoi Zeus Tapınağı, Çini Müzesi, Germiyan Konağı, Kossuth Evi. Bina: çini mavisi-firuze motifli cepheler. Palet: mavi-beyaz çini, serin yayla. Ağaç: yok.
+
+44 Malatya – Zemin: Fırat vadisi, kayısı bahçeleri (pembe-beyaz çiçek). Simgeler: Malatya Kalesi, Battalgazi Ulu Camii, Aslantepe, Beydağı, Kernek Evleri. Bina: kerpiç-taş eski mahalle, yeni bloklar. Palet: pembe çiçek, kuru kahve yamaç. Ağaç: kayısı yalnızca bahçe parselinde.
+
+45 Manisa – Zemin: Gediz ovası, Spil Dağı’nın dik yamacı, üzüm bağları. Simgeler: Sart Antik Kenti (Lidya), Spil Dağı Ağlayan Kaya, Mesir Macunu Festivali alanı, Soma kömür sahası, Kula volkanik tepeleri. Palet: koyu bağ yeşili, siyah volkanik toprak. Ağaç: yok, sadece bağ sıraları.
+
+46 Kahramanmaraş – Zemin: Ahır Dağı eteğinde vadi, kırmızı biber serileri. Simgeler: Kahramanmaraş Kalesi, Ulu Cami, Kapıçam Yaylası, dondurma ve bakır çarşısı, Kızıldağ. Bina: taş-beton, onarım şantiyeleri. Palet: biber kırmızısı, bej taş. Ağaç: yok.
+
+47 Mardin – Zemin: Mezopotamya ovasına bakan sarı kalker yamaç, teraslı taş şehir. Simgeler: Zinciriye Medresesi, Deyrulzafaran Manastırı, Kasımiye, Dara Antik Kenti, Savur. Bina: basamaklanmış bal rengi taş evler, kemerli avlular. Palet: bal-sarı, ovada pamuk beyazı. Ağaç: yok.
+
+48 Muğla – Zemin: çamlık koylar, turkuaz denize inen kayalık sahil. Simgeler: Bodrum Kalesi, Ölüdeniz, Dalyan kaya mezarları, Marmaris Kalesi, Datça. Bina: beyaz badanalı mavi pencereli evler, marina. Yol: virajlı sahil yolu. Palet: turkuaz-beyaz. Ağaç: çam yalnızca arka plan tepelerde.
+
+49 Muş – Zemin: geniş Muş ovası, çevresinde karlı dağlar. Simgeler: Malazgirt Meydan Muharebesi Anıtı, Murat Nehri, Muş Kalesi? hayır, Bulanık, Hasköy Köprüsü, Haskoy. Yol: düz ova yolu, kar. Palet: zümrüt tarla + beyaz dağ, kış sisi. Ağaç: yok.
+
+50 Nevşehir – Zemin: tüf kayalıklar, peri bacaları. Simgeler: Göreme peri bacaları, Uçhisar Kalesi, Derinkuyu yeraltı şehri, Avanos çömlekçileri, balon filosu. Yol: dar bağ yolu, kaya oyma evler. Palet: krem-pembe tüf, gün doğumunda balonlar. Ağaç: yok.
+
+51 Niğde – Zemin: Aladağlar’ın kayalık zirveleri, yüksek plato. Simgeler: Niğde Kalesi, Demirkazık Zirvesi, Eski Gümüşler Manastırı, Narlıgöl, Aladağlar Milli Parkı. Yol: yayla yolu, taş duvarlar. Palet: gri kalker, beyaz kar. Ağaç: yok.
+
+52 Ordu – Zemin: fındık teraslı dik sahil. Simgeler: Boztepe teleferiği, Ünye Kalesi, Fatsa, Perşembe Yaylası, fındık işleme tesisi. Yol: sahil yolu, kıvrımlı tüneller. Palet: nemli yeşil-gri, deniz sisi. Ağaç: fındık yalnızca yamaçta.
+
+53 Rize – Zemin: dik çay terasları, Fırtına Deresi vadisi. Simgeler: Ayder Yaylası, Zil Kale, Çay Fabrikası, Taş Köprüler, Rize Kalesi. Bina: yamaçta tek katlı çay evleri. Yol: yamaç yolu, derin viraj. Palet: parlak çay yeşili, bulutlu. Ağaç: çay çalısı teras düzeni, ağaç yok.
+
+54 Sakarya – Zemin: düz ova, Sapanca Gölü. Simgeler: Sapanca Gölü, Sakarya Nehri, Taraklı ahşap evleri, Karasu sahili, Hendek. Bina: bungalov evler, villalar. Yol: otoyol bağlantıları. Palet: göl mavisi, gri sis. Ağaç: yok.
+
+55 Samsun – Zemin: Kızılırmak Deltası, Bafra ovası, uzun sahil. Simgeler: Bandırma Vapuru, Atatürk Anıtı, Amisos Tepesi, Atakum sahil, Samsun Limanı. Bina: liman vinçleri, sahil apartmanları. Palet: gri-mavi Karadeniz, fırtınalı bulut. Ağaç: yok.
+
+56 Siirt – Zemin: Botan Çayı vadisi, fıstık bahçeleri. Simgeler: Siirt Ulu Camii, Veysel Karani Türbesi, Tillo, Kurtalan, battaniye atölyeleri. Bina: taş evler, kerpiç dokulu. Palet: kuru kahve, fıstık yeşili lekeleri. Ağaç: yok.
+
+57 Sinop – Zemin: dar boyun ile denize uzanan yarımada. Simgeler: Sinop Tarihi Cezaevi, Sinop Kalesi, İnceburun Feneri, Hamsilos Fiyordu, balıkçı limanı. Bina: surlar, ahşap limana bakan evler. Palet: deniz mavisi, fener beyazı. Ağaç: yok.
+
+58 Sivas – Zemin: yüksek kış platosu, Kızılırmak vadisi. Simgeler: Gök Medrese, Çifte Minareli Medrese, Divriği Ulu Camii, Balıklı Kaplıca, Sivas Kongre Binası. Bina: kırmızı taş kümbetler. Palet: kırmızı-kahve taş, beyaz kar. Ağaç: yok.
+
+59 Tekirdağ – Zemin: Trakya’nın ayçiçeği tarlaları, Marmara kıyısı, bağlar. Simgeler: Rakoczi Müzesi, Ganos Dağı, Şarköy sahili, Mürefte şarap evleri, Tekirdağ Rıhtımı. Palet: ayçiçeği sarısı, bağ yeşili, rakı tonu. Yol: ova yolu, silolar. Ağaç: yok.
+
+60 Tokat – Zemin: Yeşilırmak vadisi, yüksek tepeler. Simgeler: Tokat Kalesi, Ali Paşa Camii, Sulusokak Evleri, Ballıca Mağarası, Niksar Kalesi. Bina: ahşap-kerpiç Osmanlı evleri, yazma atölyeleri. Palet: toprak kırmızısı, derin yeşil. Ağaç: yok.
+
+61 Trabzon – Zemin: sahil şeridi + dik dağ, Sümela’ya uzanan vadiler. Simgeler: Sümela Manastırı, Uzungöl, Ayasofya Müzesi, Atatürk Köşkü, Trabzon Limanı. Yol: tüneller, sahil bulvarı. Palet: sisli gri, yeşil dağlar. Ağaç: yalnızca uzak yamaç.
+
+62 Tunceli – Zemin: Munzur Vadisi, kayalık, berrak akarsu. Simgeler: Munzur Gözeleri, Pertek Kalesi, Pülümür Vadisi, Ovacık, Munzur Milli Parkı. Bina: taş köy, yamaçta evler. Palet: turkuaz su, gri kaya. Ağaç: sadece vadi tabanında birkaç.
+
+63 Şanlıurfa – Zemin: Harran ovası, kurak pamuk tarlaları. Simgeler: Balıklıgöl, Göbeklitepe T-sütunları, Harran kümbet evleri, Şanlıurfa Kalesi, Halfeti Rumkale. Bina: kümbet çatılı kerpiç, Urfa taşı sarısı. Palet: bal-sarı toz, pamuk beyazı. Ağaç: yok.
+
+64 Uşak – Zemin: Banaz ovası, hafif dalgalı tarla. Simgeler: Ulubey Kanyonu, Uşak Kalesi, Karun Hazineleri Müzesi, Blaundos, halı fabrikaları. Bina: tekstil ve halı fabrikası çatıları. Palet: toprak-kahve, çatı kırmızısı. Ağaç: yok.
+
+65 Van – Zemin: Van Gölü kıyısı, dev Erek Dağı, yüksek plato. Simgeler: Akdamar Adası Kilisesi, Van Kalesi, Hoşap Kalesi, Çavuştepe, Muradiye Şelalesi. Yol: göl kenarı yolu, rüzgâr. Palet: gölün gümüş mavisi, kuru kahve. Ağaç: yok.
+
+66 Yozgat – Zemin: İç Anadolu bozkırı, Çamlık Dağı. Simgeler: Çamlık Milli Parkı, Sarıkaya Roma Hamamı, Paşa Konağı, Kerkenes Dağı, Yozgat Saat Kulesi. Bina: kerpiç-taş, kırmızı kiremit. Palet: bozkır sarısı, çam yeşili sadece zirvede. Ağaç: yok.
+
+67 Zonguldak – Zemin: Karadeniz kıyısına inen kömür havzası. Simgeler: Maden ocağı vinçleri, Uzun Mehmet heykeli, Kozlu, Gökgöl Mağarası, Eregli Demir Çelik. Bina: bacalar, kömür yığınları, işçi lojmanları. Palet: kömür siyahı, gri sis. Ağaç: yok.
+
+68 Aksaray – Zemin: Hasan Dağı eteğinde volkanik platoda derin vadi. Simgeler: Ihlara Vadisi, Hasan Dağı, Sultanhanı Kervansarayı, Eğri Minare, Selime Katedrali. Bina: kaya oyma yapılar, taş. Palet: krem-gri tüf, mavi gökyüzü. Ağaç: yok, vadi tabanında birkaç.
+
+69 Bayburt – Zemin: yüksek yayla, Çoruh Nehri’nin geniş vadisi. Simgeler: Bayburt Kalesi, Baksı Müzesi, Dede Korkut Anıtı, Kop Dağı, taş köprüler. Bina: kerpiç-taş evler, kışlık. Palet: gri-kahve, karlı. Ağaç: yok.
+
+70 Karaman – Zemin: Toroslar’a açılan kurak platoda elma bahçeleri. Simgeler: Karaman Kalesi, Binbirkilise, Manazan Mağaraları, Taşkale, Karamanoğlu Mehmet Bey Külliyesi. Bina: sade taş, tek katlı. Palet: bej-gri kalker, yayla. Ağaç: yok, sadece elma parselleri.
+
+71 Kırıkkale – Zemin: Kızılırmak kıyısında sanayi şehri, sarı bozkır. Simgeler: MKE silah fabrikası, çelik tesisi, Hirfanlı Barajı, Kalecik, Kırıkkale Rafinerisi. Bina: fabrika, endüstri çatıları. Palet: pas-turuncu, duman grisi. Ağaç: yok.
+
+72 Batman – Zemin: petrol sahası, Dicle kıyısında kuru plato. Simgeler: petrol kuyuları (pompa kollu), Batman Rafinerisi, Hasankeyf, Malabadi Köprüsü, Dicle. Bina: lojman, sanayi. Palet: koyu zemin, turuncu alev. Ağaç: yok.
+
+73 Şırnak – Zemin: Cudi Dağı’nın sarp kayalıkları, Dicle kıyısı. Simgeler: Cudi Dağı, Cizre Ulu Camii, Mem û Zin Türbesi, Silopi, Habur Sınır Kapısı. Yol: sınır tırları, kontrol noktaları. Palet: kuru kahve, toz. Ağaç: yok.
+
+74 Bartın – Zemin: Bartın Irmağı vadisi, Amasra yarımadası. Simgeler: Amasra Kalesi, Tarihi Liman, Küre Dağları, Kurucaşile, Bartın Irmağı. Bina: kıyı kasabası, tarihi sur. Palet: deniz mavisi, bulutlu. Ağaç: yok.
+
+75 Ardahan – Zemin: Kura Nehri yaylaları, geniş kar tarlası. Simgeler: Ardahan Kalesi, Çıldır Gölü, Yalnızçam Dağları, Göle, Posof. Yol: karla kaplı yayla yolu. Palet: beyaz-mavi, güneşte keskin parlama. Ağaç: yok.
+
+76 Iğdır – Zemin: Aras Nehri ovası; kayısı ve pamuk parselleri; ufukta Ağrı Dağı. Simgeler: Ağrı Dağı manzarası, Tuzluca Tuz Mağarası, Aras Nehri, Karakoyunlu. Yol: ova yolu. Palet: açık sarı toprak, mavi dağ silueti. Ağaç: yok.
+
+77 Yalova – Zemin: Marmara kıyısı, termal tepeler. Simgeler: Termal kaplıcalar, Atatürk Köşkü, Çınarcık, Armutlu, Yalova Feribotu. Bina: termal otel, küçük villa. Yol: sahil yolu. Palet: Marmara mavisi, buhar. Ağaç: yok.
+
+78 Karabük – Zemin: Safranbolu vadileri, Karabük Demir-Çelik. Simgeler: Safranbolu Osmanlı evleri, Cinci Hanı, Tokatlı Kanyonu, Kardemir tesisi, Yörük Köyü. Bina: ahşap evler + sanayi bacaları. Palet: bal-kahve ahşap, demir grisi. Ağaç: yok.
+
+79 Kilis – Zemin: zeytin tarlalı kuru ova, Suriye sınırı yakını. Simgeler: Kilis Ulu Camii, Kilis Kalesi, Oruç Bey Hamamı, Sınır Hattı, Zeytin Sokağı. Bina: taş evler, dar sokaklar. Palet: bej-sarı, güneşli. Ağaç: sadece zeytin parseli.
+
+80 Osmaniye – Zemin: Çukurova’nın doğu ucu, Amanos’a bakan ova. Simgeler: Karatepe-Aslantaş Açık Hava Müzesi, Kastabala, Zorkun Yaylası, Düziçi, Toprakkale. Yol: otoyol bağlantısı. Palet: toprak sarısı, Amanos silüeti. Ağaç: yok.
+
+81 Düzce – Zemin: Karadeniz’e açılan vadi, fındık tepeleri. Simgeler: Akçakoca Genovalılar Kalesi, Efteni Gölü, Konuralp Antik Tiyatrosu, Samandere Şelalesi, Gölyaka. Bina: fındık işleme tesisi, ahşap evler. Palet: nemli yeşil, gri sis. Ağaç: fındık yalnızca yamaçta.

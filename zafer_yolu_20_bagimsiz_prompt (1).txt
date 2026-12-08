@@ -1,0 +1,217 @@
+ZAFER YOLU — 20 BAĞIMSIZ GELİŞTİRME PROMPTU Google AI Studio için TXT
+dosyası
+
+KULLANIM Her bölüm bağımsızdır; başka bir ortak talimat eklemene gerek
+yoktur. Promptları sırayla kullan. Her işlem küçük kapsamlı olsun.
+
+ORTAK KORUMA ŞARTLARI Her prompt aşağıdaki şartları kendi içinde
+taşır: - Projenin mevcut mimarisini, çalışan özelliklerini, veritabanını
+ve oyun verilerini koru. - Önce ilgili kodu ve bağımlılıklarını incele;
+sonra yalnızca gerekli dosyalarda küçük değişiklik yap. - Tüm projeyi
+yeniden yazma, büyük refactor yapma, ilgisiz dosyalara dokunma. - Google
+AI Studio işlem kapasitesini aşma; tek seferde yaklaşık 10 MB’ı
+aşabilecek güncelleme veya toplu dosya değişikliği yapma. - Var olmayan
+API, dosya veya fonksiyon uydurma; mevcut teknoloji ve sürümlerle uyumlu
+kal. - Hata durumunda uygulamanın çökmesini önle, güvenli varsayılan
+davranış kullan. - Test etmediğin bir şeyi test edilmiş gibi bildirme. -
+İşlem sonunda değişen dosyaları, yapılan düzeltmeleri ve kontrol
+sonuçlarını belirt.
+
+============================================================ 01 —
+PROJEYİ GÜVENLİ İNCELEME
+============================================================ Zafer Yolu
+otobüs simülasyonunun mimarisini incele. React bileşenlerini, Three.js
+sahne motorunu, DrivingEngine, harita, arazi, trafik, hava durumu, asset
+yükleme ve Firebase bağlantılarını belirle. Bu aşamada büyük kod
+değişikliği yapma. Riskli bağımlılıkları ve olası hata kaynaklarını
+raporla. Mevcut çalışan sistemi koru. Yukarıdaki ortak koruma
+şartlarının tamamına uy.
+
+============================================================ 02 —
+DRIVINGENGINE BAŞLATMA HATASI
+============================================================
+DrivingEngine constructor, initScene ve setWeather başlatma sırasını
+incele. Daha önce setWeather içinde undefined nesnenin visible
+özelliğine erişilmesi hatası oluştu. Sis, yağmur, bulut, parçacık, ışık
+ve diğer efekt nesnelerinin oluşturulma sırasını doğrula. Nesne hazır
+olmadan özelliklerine erişilmesini önle. Eksik opsiyonel efekt güvenli
+şekilde devre dışı kalsın; oyun çökmesin. Sadece ilgili başlatma kodunu
+düzelt. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 03 — ARAZİ
+GEOMETRİSİ BOZULMASI
+============================================================ Arazi
+yüzeylerinde oluşan uzama, kopma, delik ve keskin üçgen bozulmalarının
+kaynağını bul. Vertex koordinatlarında NaN/Infinity, hatalı grid
+indeksleri, üçgen indeksleri, yükseklik örnekleme ve koordinat
+dönüşümlerini kontrol et. Komşu arazi parçalarının sınırlarında
+yükseklik sürekliliğini koru. Hatalı veri gelirse güvenli yükseklik
+kullan. Arazi sistemini sıfırdan yazma. Ortak koruma şartlarının
+tamamına uy.
+
+============================================================ 04 — OTOBÜS
+DURUNCA SAHNENİN DEĞİŞMESİ
+============================================================ Otobüs
+durdurulduğunda arazi veya çevre görünümünün değişmesi sorununu teşhis
+et. Araç hızı sıfıra yaklaştığında terrain, chunk, LOD, culling veya
+çevre nesnelerinin yanlışlıkla yeniden oluşturulup oluşturulmadığını
+incele. Sabit araç konumunda dünya koordinatları sabit kalsın. Delta
+time ve sıfıra bölme risklerini kontrol et. Dur-kalk, geri vites ve uzun
+bekleme durumlarını test et. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 05 — YOL
+AYRIMLARINDA ÇEVRE ÇEŞİTLİLİĞİ
+============================================================ Her yol
+ayrımında benzer çevre görünmesi tekrar hissi oluşturuyor. Çevre
+üretimini bölge, iklim, arazi ve yol türüne göre çeşitlendir: orman,
+tarla, kırsal yerleşim, sanayi, şehir girişi, dağ, vadi ve kıyı. Aynı
+dekor dizilimi sürekli tekrarlanmasın. Rastgelelik sabit seed ile
+deterministik olsun. Yol güvenliği ve görüş mesafesi korunsun. Yeni
+büyük asset paketi ekleme. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 06 — YOL VE
+KAVŞAK GEOMETRİSİ
+============================================================ Yol
+birleşimlerini, ayrımlarını ve kavşak geometrilerini denetle. Kopuk
+bağlantı, üst üste binen yüzey, z-fighting, keskin dönüş, havada kalan
+yol ve banket taşmalarını düzelt. Yol segmentlerinin koordinat,
+genişlik, yükseklik ve şerit bilgileri tutarlı olsun. Mevcut yol ağı
+verisini silme veya yeniden üretme. Ortak koruma şartlarının tamamına
+uy.
+
+============================================================ 07 — HARİTA
+PİKSEL GÜRÜLTÜSÜ
+============================================================ Türkiye yol
+ağı haritasında aşırı yoğun, üst üste binmiş ve renkli piksel gürültüsü
+gibi görünen çizimleri düzelt. Yinelenen koordinatları ve gereksiz
+işaretçileri tespit et. Zoom seviyesine göre ayrıntıyı azaltıp artır.
+Yol, şehir, ilçe ve POI katmanlarını ayır. Harita okunabilirliğini
+artırırken rota oluşturma, seçim ve gezinme işlevlerini koru. Harita
+verisini silme. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 08 — HARİTA
+KOORDİNAT VE ÖLÇEK DOĞRULUĞU
+============================================================ Harita
+koordinat dönüşümlerini incele. Enlem-boylam sırası, projeksiyon,
+metre-kilometre dönüşümü, merkezleme ve ölçekleme tutarlı olsun.
+Geçersiz koordinatları filtrele. Şehir ve yol işaretçilerinin yanlış
+yerde veya üst üste görünmesini önle. Mevcut veri kaynağını değiştirme.
+Ortak koruma şartlarının tamamına uy.
+
+============================================================ 09 — CHUNK
+VE WORLD STREAMING
+============================================================ Dünya
+parçalarının yüklenmesi ve kaldırılması sistemini denetle. Chunk
+sınırlarında arazi/yol boşluğu, tekrar eden nesne ve ani görünüm
+değişimi oluşmasın. Aynı chunk gereksiz yere tekrar oluşturulmasın. Yeni
+chunk hazır olmadan geçerli chunk kaldırılmasın. Geri dönülen bölgeler
+tutarlı yüklensin. Bellek sızıntılarını kontrol et. Ortak koruma
+şartlarının tamamına uy.
+
+============================================================ 10 — DEKOR
+YERLEŞİMİ ============================================================
+Ağaç, kaya, bina, direk ve diğer çevre nesnelerinin konumlarını düzelt.
+Nesneler zemine otursun; havada, yolun içinde veya birbirinin içine
+yerleşmesin. Eğimli arazide taban hizalaması yap. Yol güvenlik alanı ve
+görüş mesafesini koru. Bölgeye uygun kontrollü çeşitlilik kullan. Mevcut
+GLB/GLTF modellerini koru. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 11 —
+GLTF/GLB VE TEXTURE YÜKLEME GÜVENLİĞİ
+============================================================ Asset
+pipeline ve GLTFLoader yükleme sürecini güvenli hale getir. Blob URL
+geçerliliğini ve yaşam döngüsünü denetle. Texture yüklenemezse fallback
+texture veya hata materyali kullan. Bir kaynak hatası render loop’u
+çökertmesin. Object URL’leri uygun zamanda revoke et. Aynı dokunun
+gereksiz tekrar yüklenmesini önle. Başarılı materyalleri değiştirme.
+Ortak koruma şartlarının tamamına uy.
+
+============================================================ 12 — HAVA
+DURUMU VE ATMOSFER
+============================================================ setWeather
+sistemini ve sis, yağmur, bulut, kar, parçacık ve ışık nesnelerini
+incele. Nesneler hazır olmadan visible veya material özelliklerine
+erişilmesin. Hava durumu değişimi sahne geometrisini yeniden
+oluşturmasın. Eksik efekt güvenli şekilde devre dışı kalsın. Görüş
+mesafesi ve ışık geçişleri dengeli olsun. Ortak koruma şartlarının
+tamamına uy.
+
+============================================================ 13 — OTOBÜS
+SÜRÜŞ FİZİĞİ
+============================================================ Hızlanma,
+fren, yavaşlama, geri vites ve durma hesaplarını incele. Delta time,
+ivme, sıfıra yakın hız ve sayısal kararlılığı kontrol et. Araç
+durduğunda konumu sabit kalsın. Fizik FPS değişimlerinden etkilenmesin.
+Mevcut direksiyon ve sürüş hissini koru; kontrol sistemini baştan yazma.
+Ortak koruma şartlarının tamamına uy.
+
+============================================================ 14 — KAMERA
+KARARLILIĞI ============================================================
+Üçüncü şahıs, kokpit ve sinematik kamera modlarını incele. Titreme,
+aracın içine girme, zeminin altına düşme ve ani kadraj kaymalarını
+düzelt. Takip hedefi, kamera mesafesi, near/far clipping ve ekran
+oranlarını kontrol et. Kamera modları ve mevcut kullanıcı kontrolleri
+korunsun. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 15 — TRAFİK
+ARAÇLARI ============================================================
+Trafik araçlarının şerit, yol merkezi ve kavşak takibini incele.
+Araçların birbirinin içine girmesini, yol dışına çıkmasını veya havada
+kalmasını önle. Spawn/despawn işlemlerini güvenli hale getir. Oyuncu
+aracı durduğunda trafik sistemi gereksiz sıfırlanmasın. Trafik yoğunluğu
+performansı aşırı düşürmesin. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 16 —
+PERFORMANS VE BELLEK
+============================================================ Three.js
+render loop, geometry, material, texture, render target ve event
+listener yaşam döngülerini incele. Gereksiz kaynak üretimini, bellek
+sızıntısını ve birden fazla render loop çalışmasını önle. React bileşeni
+kapanırken motor ve renderer temizlensin. Görsel kaliteyi belirgin
+düşürmeden kanıtlanmış performans sorunlarını düzelt. Ortak koruma
+şartlarının tamamına uy.
+
+============================================================ 17 — REACT,
+HMR VE VITE YAŞAM DÖNGÜSÜ
+============================================================ DriveView
+ile DrivingEngine arasındaki useEffect, cleanup ve yeniden başlatma
+ilişkisini incele. Component yeniden render edildiğinde birden fazla
+motor örneği oluşmasın. Unmount sırasında renderer, listener ve
+animation loop temizlensin. Vite HMR/WebSocket hatalarını oyun motoru
+hatalarından ayır. Çalışan port ve sunucu komutlarını gereksiz
+değiştirme. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 18 — MOBİL
+VE TABLET UYUMU
+============================================================ Telefon ve
+tablet ekranlarında HUD, direksiyon, fren, gaz ve vites kontrollerini
+denetle. Ekran oranı ve yönü değişince renderer ve kamera ölçüleri
+güncellensin. Kontroller üst üste binmesin veya ekran dışına taşmasın.
+Dokunma olayları çift tetiklenmesin. Masaüstü işlevlerini ve mevcut
+tasarım dilini koru. Ortak koruma şartlarının tamamına uy.
+
+============================================================ 19 —
+FIREBASE VE VERİ GÜVENLİĞİ
+============================================================
+Firebase/Firestore bağlantılarını, kayıt ve senkronizasyon süreçlerini
+incele. Eksik veya hatalı veriler güvenli varsayılanlarla ele alınsın.
+Ağ kesilince sürüş sahnesi çalışmaya devam etsin. Gereksiz dinleyici ve
+tekrar eden yazma işlemlerini önle. Mevcut veritabanı şemasını izinsiz
+değiştirme ve kullanıcı verisini silme. Ortak koruma şartlarının
+tamamına uy.
+
+============================================================ 20 —
+BÜTÜNLEŞTİRME VE REGRESYON TESTİ
+============================================================ Yeni
+özellik eklemeden önceki düzeltmeleri birlikte test et. Uygulama
+başlangıcı, DrivingEngine, setWeather, arazi, dur-kalk, yol ayrımları,
+harita, GLTF/texture yükleme, kamera, trafik, mobil kontroller ve
+Firebase bağlantısını kontrol et. Otobüs durduğunda arazi değişmemeli;
+farklı yol ayrımlarında çevre çeşitliliği olmalı; harita gürültülü
+görünmemeli. Test edemediğin maddeleri açıkça belirt. Hata bulursan
+yalnızca ilgili küçük düzeltmeyi yap. Ortak koruma şartlarının tamamına
+uy.
+
+DOSYA SONU Bu 20 promptun her biri tek başına kullanılabilir. Her
+promptta görev kapsamı ve proje koruma şartları yer alır; ayrıca
+sonradan eklenecek ortak talimat gerektirmez.
