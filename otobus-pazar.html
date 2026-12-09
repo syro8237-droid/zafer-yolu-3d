@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Garaj — İkinci El Pazarı</title>
+<style>
+:root{--bg:#0a1424;--ln:#2b6cc4;--tx:#eaf2ff;--mu:#8fa6c4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--tx);font:600 14px/1.35 system-ui,sans-serif;background:radial-gradient(ellipse at 75% 0,#2a4f9a55,transparent 60%),radial-gradient(ellipse at 15% 100%,#13305c88,transparent 55%),var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}button{border:0;cursor:pointer}:focus-visible{outline:2px solid #6cf;outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#0b2a5af0;border-bottom:1px solid #fff2;position:sticky;top:0;z-index:5}
+.bk{width:42px;height:42px;border-radius:10px;background:#3a3f48;font-size:22px}.pl{line-height:1.1;font-size:12px}.pl b{color:#5cc3ff;display:block;font-size:14px}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}.nav button{background:none;font-size:10px;padding:2px 8px;color:#dbe7ff;white-space:nowrap}.nav .on{color:#ffd54a}.nav i{display:block;font-style:normal;font-size:20px}
+.cur{display:flex;gap:10px;font-size:14px;white-space:nowrap}
+main{padding:14px;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(#0f4a97,#0a2f63);border:1px solid var(--ln);border-radius:12px;padding:14px;text-align:center;box-shadow:0 6px 20px #0006}
+.card h2{margin:0 0 8px;font-size:20px;letter-spacing:.03em}.card .ic{width:150px;margin:6px auto;display:block}
+.b{padding:10px 22px;border-radius:10px;font-weight:800;font-size:16px;background:linear-gradient(#35a7ff,#0a68d8);box-shadow:0 3px #063a80}.b.g{background:linear-gradient(#4fd24a,#1f8f2a);box-shadow:0 3px #0d5a16}.b.o{background:linear-gradient(#ffb347,#e57a00);box-shadow:0 3px #8a4600}.b.r{background:linear-gradient(#ff6b6b,#c0262d);box-shadow:0 3px #70141a}.b.s{padding:6px 12px;font-size:13px}.b:disabled{opacity:.45}
+.tb{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}.tb .t{width:56px;height:38px;border-radius:8px;background:#27447a;border:1px solid #4a74c0;font-size:18px}.tb .t.on{background:#4a74c0}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+input,select{background:#0b1f40;border:1px solid #3a63a8;border-radius:8px;padding:8px;width:100%}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.it{background:linear-gradient(#0f3f84,#092a58);border:1px solid var(--ln);border-radius:12px;padding:10px}.it svg{width:100%;height:auto}.it h3{margin:4px 0;font-size:16px}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;color:var(--mu);font-size:12px}.ch span{background:#0b1f40;border-radius:6px;padding:2px 6px}
+.pr{font-size:18px;color:#ffd54a;margin:6px 0}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.bd{background:#e57a00;border-radius:6px;padding:2px 6px;font-size:11px}
+.stage{background:radial-gradient(ellipse at 50% 30%,#2a4f9a,#07101f 70%);border-radius:12px;padding:10px}
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.sp div{background:#0b1f40;border-radius:8px;padding:8px}.sp small{display:block;color:var(--mu);font-size:11px}
+.bar{height:8px;border-radius:5px;background:#0b1f40;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e57a00,#4fd24a)}
+#m{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:10px}#m.on{display:flex}
+.mb{background:#0a2250;border:1px solid var(--ln);border-radius:14px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:14px;position:relative}.x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:8px;background:#27447a}
+#t{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111c;border:1px solid #fff4;padding:10px 16px;border-radius:10px;z-index:30;display:none;max-width:90vw}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #fff2;text-align:left;font-size:13px}td.w{color:#6dff8a}.em{color:var(--mu);text-align:center;padding:40px 10px;font-size:16px}
+</style></head><body>
+<header class="top"><button class="bk" data-a="back" aria-label="Geri">‹</button><div class="pl">😀 <b id="pn"></b><span id="pc"></span></div>
+<nav class="nav"><button class="on" data-a="nav"><i>🚌</i>GARAJ</button><button data-a="nav" data-i="Terminal"><i>🚏</i>TERMİNAL</button><button data-a="nav" data-i="Seferler"><i>📍</i>SEFERLER</button><button data-a="nav" data-i="Şoförler"><i>🧑‍✈️</i>ŞOFÖRLER</button><button data-a="nav" data-i="Şirketim"><i>📋</i>ŞİRKETİM</button></nav>
+<div class="cur"><span id="gd"></span><span id="ch"></span><button data-a="gear" aria-label="Test ayarları">⚙️</button></div></header>
+<main id="v"></main><div id="m"></div><div id="t" role="status"></div>
+<script>
+"use strict";
+const KEY='otobus_pazar_db_v1',YEAR=2026,now=()=>Date.now(),fmt=n=>n.toLocaleString('tr-TR'),rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const NPC=['Ahmet T.','Mehmet Turizm','Ayşe Ltd.','Kaan Seyahat','Deniz Tur','Burak A.','Elif Transfer','Cem Otomotiv'],COL=['#e8ecf2','#d33a3a','#2d6fd6','#f2b632','#2fa36b','#444b57','#c7ccd6'];
+const MODELS=[['Temsa','Safir Plus',420,46,24,42000],['Mercedes-Benz','Tourismo',450,50,26,60000],['Setra','S 515 HD',428,49,25,58000],['MAN',"Lion's Coach",440,51,26,55000],['Otokar','Territo U',280,38,21,30000],['Isuzu','Turquoise',300,40,20,32000],['BMC','Probus',300,33,19,26000],['Neoplan','Tourliner',460,55,27,64000]].map(a=>({b:a[0],m:a[1],hp:a[2],cap:a[3],fuel:a[4],base:a[5],gold:Math.round(a[5]/500)}));
+const bn=b=>MODELS[b.mi].b+' '+MODELS[b.mi].m;
+const val=b=>{const M=MODELS[b.mi];return Math.round(M.base*(0.3+0.7*Math.pow(0.88,YEAR-b.year))*Math.max(0.5,1-b.km/1.5e6)*(0.55+0.45*b.cond/100)/100)*100};
+const cf=(n,c)=>(c==='gold'?'🪙 ':'💵 ')+fmt(n),cl=c=>c>=85?'Mükemmel':c>=65?'İyi':c>=45?'Orta':'Bakım gerekli';
+/* ---------- Kalıcı veritabanı (localStorage). Kendi oyununda: load/save'i mevcut DB katmanına bağla ---------- */
+let mem=null;const load=()=>{try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):mem&&JSON.parse(JSON.stringify(mem))}catch{return mem}};
+const save=d=>{mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
+function init(){const d={p:{name:'ZAFER',co:'TURİZM',cash:10700,gold:10},buses:{},garage:[],active:null,listings:[],offers:[],hist:[],seq:1,seed:20260101};
+ const b={id:'B'+d.seq++,mi:0,year:2021,km:184000,cond:78,col:COL[0]};d.buses[b.id]=b;d.garage.push(b.id);d.active=b.id;
+ let s=d.seed;const r=()=>{s=(s+0x6d2b79f5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ for(let i=0;i<120;i++){const year=2008+Math.floor(r()*18),bus={id:'B'+d.seq++,mi:Math.floor(r()*MODELS.length),year,km:Math.round((YEAR-year+.5)*(40000+r()*50000)/1000)*1000,cond:Math.round(35+r()*60),col:COL[Math.floor(r()*COL.length)]};
+  const cur=r()<.15?'gold':'cash',v=val(bus),ask=cur==='gold'?Math.max(1,Math.round(v/500*(.9+r()*.3))):Math.round(v*(.9+r()*.3)/100)*100;
+  d.listings.push({id:'L'+d.seq++,bus,seller:NPC[Math.floor(r()*NPC.length)],price:ask,cur,st:'active',t:now()-Math.floor(r()*864e5),floor:Math.round(ask*(.82+r()*.13))})}
+ save(d);return d}
+const tx=fn=>{const d=load()||init();const r=fn(d);save(d);return r}; /* hata fırlatırsa kayıt YAPILMAZ → atomik */
+const hist=(d,k,t)=>d.hist.unshift({t:now(),k,x:t});
+const refund=(d,o)=>{d.p[o.cur]+=o.amt};
+const own=(d,id)=>d.garage.includes(id);
+function take(d,l){l.st='sold';d.buses[l.bus.id]=l.bus;d.garage.push(l.bus.id);
+ d.offers.forEach(o=>{if(o.lid===l.id&&o.dir==='out'&&o.st==='pending'){o.st='cancelled';refund(d,o)}})}
+/* ---------- Arka plan: NPC teklif cevapları ve gelen teklifler ---------- */
+function tick(d){let ch=false;const t=now();
+ for(const o of d.offers){if(o.st!=='pending')continue;const l=d.listings.find(x=>x.id===o.lid);
+  if(o.dir==='out'){if(!l||l.st!=='active'){o.st='cancelled';refund(d,o);ch=true;continue}
+   if(t>=o.due){ch=true;if(o.amt>=l.floor){o.st='accepted';take(d,l);hist(d,'🤝',bn(l.bus)+' teklifin kabul edildi: '+cf(o.amt,o.cur))}else{o.st='rejected';refund(d,o);hist(d,'✖',bn(l.bus)+' teklifin reddedildi')}}}
+  else if(!l||l.st!=='active'||t>=o.exp){o.st=(!l||l.st!=='active')?'rejected':'expired';ch=true}}
+ for(const l of d.listings)if(l.seller==='me'&&l.st==='active'&&t>=l.next){l.next=t+rnd(30,70)*1e3;
+  if(d.offers.filter(o=>o.lid===l.id&&o.dir==='in'&&o.st==='pending').length<3){d.offers.push({id:'O'+d.seq++,lid:l.id,dir:'in',who:NPC[rnd(0,NPC.length-1)],amt:Math.round(l.price*(.8+Math.random()*.2)),cur:l.cur,st:'pending',t,exp:t+18e4});ch=true}}
+ return ch}
+/* ---------- İşlemler (hepsi tek atomik tx) ---------- */
+const OP={
+ buyNew(mi,cur){return tx(d=>{const M=MODELS[mi],p=cur==='gold'?M.gold:M.base;if(d.p[cur]<p)throw Error('Yetersiz bakiye');d.p[cur]-=p;const b={id:'B'+d.seq++,mi:+mi,year:YEAR,km:0,cond:100,col:COL[rnd(0,COL.length-1)]};d.buses[b.id]=b;d.garage.push(b.id);hist(d,'🛒',M.b+' '+M.m+' (sıfır) satın alındı: '+cf(p,cur))})},
+ buy(lid){return tx(d=>{const l=d.listings.find(x=>x.id===lid);if(!l||l.st!=='active')throw Error('Bu ilan artık satışta değil');if(l.seller==='me')throw Error('Kendi ilanını alamazsın');if(d.p[l.cur]<l.price)throw Error('Yetersiz bakiye');d.p[l.cur]-=l.price;take(d,l);hist(d,'🛒',bn(l.bus)+' satın alındı: '+cf(l.price,l.cur))})},
+ list(id,price,cur){return tx(d=>{const b=d.buses[id];if(!b||!own(d,id))throw Error('Otobüs sana ait değil');if(b.lst)throw Error('Zaten satışta');if(d.active===id)throw Error('Aktif otobüs satılamaz; önce başka otobüsü aktif yap');const v=val(b),ref=cur==='gold'?Math.max(1,Math.round(v/500)):v;if(!(price>=ref*.5&&price<=ref*2))throw Error('Fiyat piyasa değerinin %50–%200 aralığında olmalı');
+  const l={id:'L'+d.seq++,bus:b,seller:'me',price,cur,st:'active',t:now(),floor:0,next:now()+rnd(15,45)*1e3};b.lst=l.id;d.listings.unshift(l);hist(d,'📢',bn(b)+' satışa çıkarıldı: '+cf(price,cur))})},
+ unlist(lid){return tx(d=>{const l=d.listings.find(x=>x.id===lid);if(!l||l.st!=='active'||l.seller!=='me')throw Error('İlan kaldırılamaz');l.st='cancelled';d.buses[l.bus.id].lst=null;d.offers.forEach(o=>{if(o.lid===lid&&o.st==='pending')o.st='rejected'})})},
+ offer(lid,amt){return tx(d=>{const l=d.listings.find(x=>x.id===lid);if(!l||l.st!=='active')throw Error('İlan artık satışta değil');if(l.seller==='me')throw Error('Kendi ilanına teklif veremezsin');if(!(amt>=l.price*.5&&amt<=l.price))throw Error('Teklif, fiyatın %50–%100 aralığında olmalı');if(d.offers.some(o=>o.lid===lid&&o.dir==='out'&&o.st==='pending'))throw Error('Bu ilanda bekleyen teklifin var');if(d.p[l.cur]<amt)throw Error('Yetersiz bakiye');
+  d.p[l.cur]-=amt;d.offers.push({id:'O'+d.seq++,lid,dir:'out',who:l.seller,amt,cur:l.cur,st:'pending',t:now(),due:now()+rnd(8,20)*1e3})})},
+ cancelOffer(oid){return tx(d=>{const o=d.offers.find(x=>x.id===oid);if(!o||o.st!=='pending')throw Error('Teklif artık geçerli değil');o.st='cancelled';if(o.dir==='out')refund(d,o)})},
+ answer(oid,yes){return tx(d=>{const o=d.offers.find(x=>x.id===oid),l=o&&d.listings.find(x=>x.id===o.lid);if(!o||o.st!=='pending'||!l||l.st!=='active')throw Error('Teklif artık geçerli değil');
+  if(!yes){o.st='rejected';return}if(!own(d,l.bus.id))throw Error('Otobüs sana ait değil');
+  o.st='accepted';l.st='sold';d.p[o.cur]+=o.amt;d.garage=d.garage.filter(x=>x!==l.bus.id);delete d.buses[l.bus.id];hist(d,'💰',bn(l.bus)+' satıldı ('+o.who+'): '+cf(o.amt,o.cur));
+  d.offers.forEach(x=>{if(x.lid===l.id&&x.id!==o.id&&x.st==='pending')x.st='rejected'})})},
+ active(id){return tx(d=>{if(!own(d,id)||d.buses[id].lst)throw Error('Bu otobüs aktif yapılamaz');d.active=id})}};
+/* ---------- Arayüz ---------- */
+const $=id=>document.getElementById(id),V={v:'home',tab:'mkt',sel:[],n:30,f:{q:'',br:'',y:'',km:'',pr:'',cur:'',so:'pa'}};
+const front='<svg class="ic" viewBox="0 0 150 120"><rect x="12" y="8" width="126" height="96" rx="18" fill="none" stroke="#7fe3ff" stroke-width="7"/><rect x="26" y="20" width="98" height="40" rx="8" fill="#7fe3ff55" stroke="#7fe3ff" stroke-width="4"/><circle cx="36" cy="82" r="8" fill="#7fe3ff"/><circle cx="114" cy="82" r="8" fill="#7fe3ff"/></svg>';
+const side=c=>`<svg viewBox="0 0 400 130"><ellipse cx="200" cy="122" rx="175" ry="7" fill="#0007"/><rect x="10" y="18" width="380" height="88" rx="20" fill="${c}"/><rect x="26" y="30" width="296" height="34" rx="6" fill="#0d1a2b"/><rect x="332" y="30" width="48" height="50" rx="6" fill="#0d1a2b"/><rect x="10" y="72" width="380" height="8" fill="#0003"/><rect x="60" y="30" width="3" height="34" fill="${c}"/><rect x="150" y="30" width="3" height="34" fill="${c}"/><rect x="240" y="30" width="3" height="34" fill="${c}"/>${[92,300].map(x=>`<circle cx="${x}" cy="106" r="20" fill="#111"/><circle cx="${x}" cy="106" r="8" fill="#9aa"/>`).join('')}<rect x="380" y="82" width="10" height="9" rx="3" fill="#ffe9a6"/></svg>`;
+function toast(m){const t=$('t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+function modal(h){$('m').innerHTML=`<div class="mb"><button class="x" data-a="close" aria-label="Kapat">✕</button>${h}</div>`;$('m').classList.add('on')}
+const close=()=>$('m').classList.remove('on');
+function top(){const d=load()||init(),k=n=>n>=1e4?(n/1e3).toFixed(1)+'K':fmt(n);$('pn').textContent=d.p.name;$('pc').textContent=d.p.co;$('gd').innerHTML='<b>'+d.p.gold+'</b> 🪙';$('ch').innerHTML='<b>'+k(d.p.cash)+'</b> 💵'}
+function spec(b){const M=MODELS[b.mi];return`<div class="sp"><div><small>Motor gücü</small>${M.hp} HP</div><div><small>Yolcu kapasitesi</small>${M.cap} kişi</div><div><small>Yakıt tüketimi</small>${(M.fuel*(1+(100-b.cond)/400)).toFixed(1)} L/100 km</div><div><small>Kilometre</small>${fmt(b.km)} km</div><div><small>Model yılı</small>${b.year}</div><div><small>Araç durumu</small>%${b.cond} · ${cl(b.cond)}<div class="bar"><i style="width:${b.cond}%"></i></div></div></div>`}
+function card(b,price,cur,btns,extra=''){return`<article class="it">${side(b.col)}<h3>${bn(b)}</h3><div class="ch"><span>${b.year}</span><span>${fmt(b.km)} km</span><span>%${b.cond} ${cl(b.cond)}</span><span>${MODELS[b.mi].hp} HP</span></div>${price!=null?`<div class="pr">${cf(price,cur)}</div>`:''}${extra}<div class="row">${btns}</div></article>`}
+function home(){const d=load()||init(),n=d.listings.filter(l=>l.st==='active').length;
+ return`<div class="cards"><div class="card"><h2>OTOBÜSLERİM</h2>${front}<div>TOPLAM <b style="color:#ffd54a">${d.garage.length}</b> OTOBÜS</div><p><button class="b" data-a="go" data-i="mine">GÖSTER</button></p></div>
+<div class="card"><h2>GALERİ</h2>${front}<div>SIFIR OTOBÜSLER</div><p><button class="b g" data-a="go" data-i="gal">SATIN AL</button></p></div>
+<div class="card"><h2>İKİNCİ EL PAZARI</h2>${front}<div><b style="color:#ffd54a">${fmt(n)}</b> OTOBÜS SATIŞTA</div><p><button class="b o" data-a="go" data-i="mkt">GÖSTER</button></p></div></div>`}
+function mine(){const d=load()||init();return`<div class="lst">${d.garage.map(id=>{const b=d.buses[id],l=b.lst&&d.listings.find(x=>x.id===b.lst);
+ return card(b,l?l.price:null,l&&l.cur,`<button class="b s" data-a="det" data-i="m:${id}">Detay</button>`+(l?`<button class="b r s" data-a="unlist" data-i="${l.id}">İlanı kaldır</button>`:`<button class="b o s" data-a="sellf" data-i="${id}">Satışa çıkar</button>`+(d.active===id?'':`<button class="b g s" data-a="act" data-i="${id}">Aktif yap</button>`)),(d.active===id?'<span class="bd">AKTİF</span> ':'')+(l?'<span class="bd">SATIŞTA</span>':''))}).join('')}</div>`}
+function gal(){return`<div class="lst">${MODELS.map((M,i)=>card({mi:i,year:YEAR,km:0,cond:100,col:COL[0]},null,'',`<button class="b s" data-a="det" data-i="n:${i}">Detay</button><button class="b g s" data-a="buyn" data-i="${i}:cash">💵 ${fmt(M.base)}</button><button class="b o s" data-a="buyn" data-i="${i}:gold">🪙 ${M.gold}</button>`)).join('')}</div>`}
+function mkt(){const f=V.f,tabs=[['mkt','🔍'],['pend','🤝'],['done','✅']],ttl={mkt:'İKİNCİ EL PAZARI',pend:'BEKLEYENLER',done:'SONUÇLANANLAR'}[V.tab];
+ let h=`<div class="tb">${tabs.map(t=>`<button class="t ${V.tab===t[0]?'on':''}" data-a="tab" data-i="${t[0]}" aria-label="${t[0]}">${t[1]}</button>`).join('')}<b style="font-size:18px">${ttl}</b></div>`;
+ if(V.tab==='mkt')h+=`<div class="fl"><input id="fq" placeholder="Marka / model ara" value="${f.q}"><select id="fb"><option value="">Tüm markalar</option>${[...new Set(MODELS.map(m=>m.b))].map(b=>`<option ${f.br===b?'selected':''}>${b}</option>`).join('')}</select><input id="fy" type="number" placeholder="Min yıl" value="${f.y}"><input id="fk" type="number" placeholder="Maks km" value="${f.km}"><input id="fp" type="number" placeholder="Maks fiyat" value="${f.pr}"><select id="fc"><option value="">Tüm para birimleri</option><option value="cash" ${f.cur==='cash'?'selected':''}>💵 Oyun parası</option><option value="gold" ${f.cur==='gold'?'selected':''}>🪙 Altın</option></select><select id="fs">${[['pa','Fiyat ↑'],['pd','Fiyat ↓'],['km','Km ↑'],['y','Yıl ↓'],['hp','Güç ↓']].map(o=>`<option value="${o[0]}" ${f.so===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div><div id="cmp"></div><div id="ls"></div>`;
+ else h+=`<div id="ls"></div>`;return h}
+function list(){const d=load()||init(),f=V.f;let a=d.listings.filter(l=>l.st==='active'&&(!f.q||bn(l.bus).toLowerCase().includes(f.q.toLowerCase()))&&(!f.br||MODELS[l.bus.mi].b===f.br)&&(!f.y||l.bus.year>=+f.y)&&(!f.km||l.bus.km<=+f.km)&&(!f.pr||l.price<=+f.pr)&&(!f.cur||l.cur===f.cur));
+ const S={pa:(x,y)=>x.price-y.price,pd:(x,y)=>y.price-x.price,km:(x,y)=>x.bus.km-y.bus.km,y:(x,y)=>y.bus.year-x.bus.year,hp:(x,y)=>MODELS[y.bus.mi].hp-MODELS[x.bus.mi].hp};a.sort((x,y)=>x.cur===y.cur?S[f.so](x,y):(x.cur==='cash'?-1:1));
+ $('ls').innerHTML=a.length?`<div class="lst">${a.slice(0,V.n).map(l=>card(l.bus,l.price,l.cur,`<button class="b s" data-a="det" data-i="l:${l.id}">Detay</button>`+(l.seller==='me'?'<span class="bd">SENİN İLANIN</span>':`<button class="b g s" data-a="buy" data-i="${l.id}">Satın al</button>`),`<div class="ch"><span>Satıcı: ${l.seller==='me'?'Sen':l.seller}</span></div><label><input type="checkbox" data-a="sel" data-i="${l.id}" ${V.sel.includes(l.id)?'checked':''} style="width:auto"> Karşılaştır</label>`)).join('')}</div>${a.length>V.n?`<p style="text-align:center"><button class="b" data-a="more">Daha fazla (${a.length-V.n})</button></p>`:''}`:'<div class="em">Filtrene uyan ilan yok.</div>';
+ const c=$('cmp');if(c)c.innerHTML=V.sel.length?`<p><button class="b o s" data-a="cmp">Karşılaştır (${V.sel.length}/3)</button> <button class="b s" data-a="clr">Temizle</button></p>`:''}
+function pend(){const d=load()||init(),L=id=>d.listings.find(l=>l.id===id),ps=d.offers.filter(o=>o.st==='pending'),o1=ps.filter(o=>o.dir==='out'),o2=ps.filter(o=>o.dir==='in');
+ const rw=(o,btn)=>{const l=L(o.lid);return`<div class="card" style="text-align:left;margin-bottom:10px"><b>${l?bn(l.bus):'?'}</b> · ${cf(o.amt,o.cur)}${l?` <small>(ilan: ${cf(l.price,l.cur)})</small>`:''}<div class="ch"><span>${o.dir==='in'?'Teklif veren: '+o.who:'Satıcı: '+o.who}</span></div><div class="row">${btn}</div></div>`};
+ $('ls').innerHTML=`<h3>Verdiğim teklifler</h3>${o1.map(o=>rw(o,`<button class="b r s" data-a="coff" data-i="${o.id}">Teklifi geri çek</button>`)).join('')||'<div class="em">BEKLEDİĞİNİZ TEKLİFLER BURADA GÖRÜNECEKTİR.</div>'}<h3>Gelen teklifler</h3>${o2.map(o=>rw(o,`<button class="b g s" data-a="ans" data-i="${o.id}:1">Kabul et</button><button class="b r s" data-a="ans" data-i="${o.id}:0">Reddet</button>`)).join('')||'<div class="em">Satıştaki otobüslerin için teklif bekleniyor.</div>'}`}
+function done(){const d=load()||init(),T={rejected:'Reddedildi',cancelled:'İptal',expired:'Süresi doldu',accepted:'Kabul'};
+ const rows=[...d.hist.map(h=>[h.t,h.k+' '+h.x]),...d.offers.filter(o=>o.st!=='pending'&&o.dir==='in'&&o.st!=='accepted').map(o=>{const l=d.listings.find(x=>x.id===o.lid);return[o.t,'✖ '+(l?bn(l.bus):'')+' · '+o.who+' teklifi: '+T[o.st]]})].sort((a,b)=>b[0]-a[0]);
+ $('ls').innerHTML=rows.length?`<table>${rows.map(r=>`<tr><td>${new Date(r[0]).toLocaleString('tr-TR')}</td><td>${r[1]}</td></tr>`).join('')}</table>`:'<div class="em">TAMAMLANAN TEKLİFLER BURADA GÖRÜNECEKTİR.</div>'}
+function render(){top();const t={home:['',home],mine:['OTOBÜSLERİM',mine],gal:['GALERİ',gal],mkt:['',mkt]}[V.v];$('v').innerHTML=(V.v==='home'?'':'')+t[1]();if(V.v==='mkt')({mkt:list,pend,done})[V.tab]()}
+function detail(k){const d=load()||init(),[t,id]=k.split(':');let b,p,c,btn='',who='';
+ if(t==='n'){b={mi:+id,year:YEAR,km:0,cond:100,col:COL[0]};p=MODELS[+id].base;c='cash';btn=`<button class="b g" data-a="buyn" data-i="${id}:cash">💵 ${fmt(MODELS[+id].base)}</button><button class="b o" data-a="buyn" data-i="${id}:gold">🪙 ${MODELS[+id].gold}</button>`}
+ else if(t==='m'){b=d.buses[id];const l=b.lst&&d.listings.find(x=>x.id===b.lst);p=l?l.price:val(b);c=l?l.cur:'cash';btn=l?`<button class="b r" data-a="unlist" data-i="${l.id}">İlanı kaldır</button>`:`<button class="b o" data-a="sellf" data-i="${id}">Satışa çıkar</button>`}
+ else{const l=d.listings.find(x=>x.id===id);b=l.bus;p=l.price;c=l.cur;who=`<div class="ch"><span>Satıcı: ${l.seller==='me'?'Sen':l.seller}</span></div>`;if(l.seller!=='me'&&l.st==='active')btn=`<button class="b g" data-a="buy" data-i="${id}">SATIN AL</button><button class="b" data-a="offf" data-i="${id}">Teklif ver</button>`}
+ modal(`<h2 style="margin:0 0 8px">${bn(b)}</h2><div class="stage">${side(b.col)}</div>${who}${spec(b)}<div class="pr">${t==='m'&&!b.lst?'Tahmini değer: ':'Satış fiyatı: '}${cf(p,c)}</div><div class="row">${btn}</div>`)}
+function cmp(){const d=load()||init(),ls=V.sel.map(id=>d.listings.find(l=>l.id===id)).filter(l=>l&&l.st==='active');if(ls.length<2)return toast('En az 2 aktif ilan seç');
+ const R=[['Fiyat',l=>l.cur==='cash'?l.price:l.price*500,l=>cf(l.price,l.cur),-1],['Yıl',l=>l.bus.year,l=>l.bus.year,1],['Kilometre',l=>l.bus.km,l=>fmt(l.bus.km),-1],['Durum',l=>l.bus.cond,l=>'%'+l.bus.cond,1],['Motor (HP)',l=>MODELS[l.bus.mi].hp,l=>MODELS[l.bus.mi].hp,1],['Kapasite',l=>MODELS[l.bus.mi].cap,l=>MODELS[l.bus.mi].cap,1],['Yakıt L/100km',l=>MODELS[l.bus.mi].fuel,l=>MODELS[l.bus.mi].fuel,-1]];
+ modal(`<h2 style="margin:0 0 8px">Karşılaştırma</h2><div style="overflow:auto"><table><tr><th></th>${ls.map(l=>`<th>${bn(l.bus)}</th>`).join('')}</tr>${R.map(r=>{const v=ls.map(r[1]),best=r[3]>0?Math.max(...v):Math.min(...v);return`<tr><th>${r[0]}</th>${ls.map((l,i)=>`<td class="${v[i]===best?'w':''}">${r[2](l)}</td>`).join('')}</tr>`}).join('')}</table></div>`)}
+function form(kind,id){const d=load()||init(),sell=kind==='sell',l=sell?null:d.listings.find(x=>x.id===id),b=sell?d.buses[id]:l.bus;
+ modal(`<h2 style="margin:0 0 8px">${sell?'Satışa çıkar':'Teklif ver'}: ${bn(b)}</h2><p>${sell?'Tahmini piyasa değeri: '+cf(val(b),'cash')+' (🪙 '+Math.max(1,Math.round(val(b)/500))+')':'İstenen: '+cf(l.price,l.cur)}</p>
+ <input id="amt" type="number" min="1" placeholder="Tutar" value="${sell?val(b):Math.round(l.price*.9)}" inputmode="numeric">${sell?'<p><label><input type="radio" name="cu" value="cash" checked style="width:auto"> 💵 Oyun parası</label> <label><input type="radio" name="cu" value="gold" style="width:auto"> 🪙 Altın</label></p>':'<p><small>Tutar teklif süresince bakiyenden bloke edilir; reddedilirse iade edilir.</small></p>'}
+ <button class="b g" data-a="${sell?'sell':'offer'}" data-i="${id}">Onayla</button>`)}
+const go=v=>{V.v=v;V.tab='mkt';V.n=30;render();scrollTo(0,0)};
+const A={back(){close();if(V.v!=='home')go('home')},close,nav(i){if(i&&window.OtobusPazar.onNavigate)window.OtobusPazar.onNavigate(i);else if(i)toast(i+' bölümü mevcut oyundaki sistemine bağlanır')},go:i=>go(i),
+ tab(i){V.tab=i;render()},more(){V.n+=30;list()},det:i=>detail(i),
+ buy(i){close();OP.buy(i);toast('Satın alındı → garajına eklendi');render()},buyn(i){const[m,c]=i.split(':');OP.buyNew(+m,c);close();toast('Sıfır otobüs garajında');render()},
+ sellf:i=>form('sell',i),offf:i=>form('offer',i),
+ sell(i){const c=document.querySelector('input[name=cu]:checked').value;OP.list(i,Math.round(+$('amt').value),c);close();toast('İlan yayında');render()},
+ offer(i){OP.offer(i,Math.round(+$('amt').value));close();toast('Teklif gönderildi');V.tab='pend';render()},
+ unlist(i){OP.unlist(i);close();toast('İlan kaldırıldı');render()},act(i){OP.active(i);toast('Aktif otobüs değişti');render()},
+ coff(i){OP.cancelOffer(i);toast('Teklif geri çekildi, tutar iade edildi');render()},ans(i){const[o,y]=i.split(':');OP.answer(o,y==='1');toast(y==='1'?'Satış tamamlandı':'Teklif reddedildi');render()},
+ sel(i,el){V.sel=el.checked?[...V.sel,i].slice(-3):V.sel.filter(x=>x!==i);list()},cmp,clr(){V.sel=[];list()},
+ gear(){modal(`<h2>Test ayarları</h2><p>Gerçek oyunda bu panel yoktur.</p><div class="row"><button class="b s" data-a="fund" data-i="cash">+100K 💵</button><button class="b s o" data-a="fund" data-i="gold">+100 🪙</button><button class="b s r" data-a="reset">Veritabanını sıfırla</button></div>`)},
+ fund(i){tx(d=>{d.p[i]+=100000/(i==='gold'?1000:1)});close();toast('Eklendi');render()},reset(){localStorage.removeItem(KEY);mem=null;close();V.sel=[];go('home')}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.type==='checkbox')return;try{A[el.dataset.a]?.(el.dataset.i,el)}catch(x){toast(x.message)}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.a==='sel')try{A.sel(el.dataset.i,el)}catch(x){toast(x.message)}else if(/^f[qbykpcs]$/.test(el.id)){const m={fq:'q',fb:'br',fy:'y',fk:'km',fp:'pr',fc:'cur',fs:'so'};V.f[m[el.id]]=el.value;V.n=30;list()}});
+document.addEventListener('input',e=>{if(e.target.id==='fq'){V.f.q=e.target.value;list()}});
+$('m').addEventListener('click',e=>{if(e.target.id==='m')close()});
+setInterval(()=>{const ch=tx(tick);top();if(ch&&V.v==='mkt'&&V.tab!=='mkt')render();else if(ch&&V.v==='mine')render()},1000);
+addEventListener('storage',e=>{if(e.key===KEY)render()});
+window.OtobusPazar={tx,load,onNavigate:null}; /* entegrasyon: onNavigate = (bolum)=>oyunMenusunuAc(bolum) */
+tx(()=>{});render();
+</script></body></html>
