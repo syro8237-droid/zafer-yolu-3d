@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Otobüs Simülatörü — AAA Render + GitHub Sync</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1220;font:13px/1.4 system-ui,sans-serif;color:#eaf1fb}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));padding:10px 14px;border-radius:12px;background:#0b1220b8;backdrop-filter:blur(6px);border:1px solid #ffffff22;pointer-events:none}
+#spd{font-size:26px;font-weight:700;letter-spacing:.02em}
+#hud div{opacity:.85}#hud .k{opacity:.6;margin-top:6px;font-size:12px}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" role="status">
+  <div id="spd">0 km/sa</div>
+  <div id="fps">— FPS</div>
+  <div id="q">Kalite: high</div>
+  <div id="inst">Instancing: —</div>
+  <div id="sync">GitHub: —</div>
+  <div class="k">W/S gaz-fren • A/D direksiyon • Boşluk el freni • 1/2/3 kalite</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ---------------------------------------------------------------- 0. Sabitler */
+const SUN_DIR = new THREE.Vector3(0.55, 0.62, 0.35).normalize(); // güneş yönü (gökyüzü + ışık + env aynı)
+const SKY = {
+  zenith: new THREE.Color(0x2f6fd6),
+  horizon: new THREE.Color(0xbcd4ec), // FogExp2 rengi ile BİREBİR aynı olmalı
+  ground: new THREE.Color(0x8a8f86),
+};
+const SHADOW_R = 45;          // gölge frustum yarıçapı (m) — otobüs çevresi
+const SHADOW_MAP = 4096;
+
+/* ---------------------------------------------------------------- 1. Renderer */
+function setupRenderer(renderer) {
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;               // ACES'i grade pass'i yapıyor (çift tonemap olmasın)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // Cam (transmission) ikinci geçişi ucuzlat: yeni three sürümlerinde mevcut
+  if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = 0.5;
+}
+
+/* ------------------------------------------------- 2. Gökyüzü + Sis + Ortam haritası */
+function makeSkyMesh() {
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false,
+    uniforms: {
+      zenith: { value: SKY.zenith }, horizon: { value: SKY.horizon },
+      ground: { value: SKY.ground }, sunDir: { value: SUN_DIR },
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vDir;
+      void main(){
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position.z = gl_Position.w * 0.9999; // her zaman en arkada, far-plane'e takılmaz
+      }`,
+    fragmentShader: /* glsl */`
+      varying vec3 vDir; uniform vec3 zenith, horizon, ground, sunDir;
+      void main(){
+        vec3 d = normalize(vDir); float h = d.y;
+        vec3 col = h > 0.0 ? mix(horizon, zenith, pow(clamp(h,0.0,1.0), 0.45))   // atmosferik gradyan
+                           : mix(horizon, ground, pow(clamp(-h*4.0,0.0,1.0), 0.6));
+        float s = max(dot(d, normalize(sunDir)), 0.0);
+        col += vec3(1.0,0.85,0.6) * pow(s, 8.0) * 0.25;   // Mie benzeri hale
+        col += vec3(1.0,0.95,0.8) * pow(s, 900.0) * 12.0; // güneş diski (HDR>1 → bloom yakalar)
+        gl_FragColor = vec4(col, 1.0);
+      }`,
+  });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), mat);
+  mesh.frustumCulled = false; mesh.renderOrder = -1;
+  return mesh;
+}
+
+function createSky(scene) {
+  const mesh = makeSkyMesh();
+  scene.add(mesh);
+  scene.background = null;
+  scene.fog = new THREE.FogExp2(SKY.horizon.clone(), 0.002); // ufuk rengiyle eşleşir, zemin kenarını gizler
+  return { mesh };
+}
+
+function createEnvironment(renderer, scene) {
+  // Prosedürel HDR ortam: aynı gökyüzü shader'ı → PMREM → doğru yansımalar
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.add(makeSkyMesh());
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.7;
+  pmrem.dispose();
+}
+
+/* ------------------------------------------------------------------ 3. Işıklar */
+const _r = new THREE.Vector3(), _u = new THREE.Vector3(), _p = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
+
+function createLighting(scene) {
+  const sun = new THREE.DirectionalLight(0xfff1d6, 3.0);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(SHADOW_MAP, SHADOW_MAP);
+  const c = sun.shadow.camera;
+  c.left = -SHADOW_R; c.right = SHADOW_R; c.top = SHADOW_R; c.bottom = -SHADOW_R;
+  c.near = 1; c.far = 220;                       // frustum sadece otobüs çevresi → maksimum çözünürlük
+  sun.shadow.bias = -0.00005;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun, sun.target);
+  const hemi = new THREE.HemisphereLight(0x9ec9ff, 0x4b4033, 0.45); // gökyüzü mavisi / zemin kahvesi bounce
+  scene.add(hemi);
+  return { sun, hemi };
+}
+
+// Her karede çağır: gölge frustum'u otobüsü takip eder, texel-snap ile titreme (shimmer) yok
+function updateSun(sun, target) {
+  const texel = (2 * SHADOW_R) / SHADOW_MAP;
+  _r.crossVectors(UP, SUN_DIR).normalize();
+  _u.crossVectors(SUN_DIR, _r).normalize();
+  const x = Math.round(target.dot(_r) / texel) * texel;
+  const y = Math.round(target.dot(_u) / texel) * texel;
+  const z = target.dot(SUN_DIR);
+  _p.set(0, 0, 0).addScaledVector(_r, x).addScaledVector(_u, y).addScaledVector(SUN_DIR, z);
+  sun.target.position.copy(_p);
+  sun.position.copy(_p).addScaledVector(SUN_DIR, 100);
+  sun.target.updateMatrixWorld();
+}
+
+/* ------------------------------------------------------- 4. Asfalt (prosedürel PBR) */
+function tileNoise(size, cells, seed) { // dikişsiz (wrap'li) value-noise
+  let s = seed >>> 0;
+  const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const g = new Float32Array(cells * cells);
+  for (let i = 0; i < g.length; i++) g[i] = rnd();
+  const out = new Float32Array(size * size);
+  for (let y = 0; y < size; y++) {
+    const fy = (y / size) * cells, y0 = Math.floor(fy), ty = fy - y0, sy = ty * ty * (3 - 2 * ty);
+    const ya = (y0 % cells) * cells, yb = ((y0 + 1) % cells) * cells;
+    for (let x = 0; x < size; x++) {
+      const fx = (x / size) * cells, x0 = Math.floor(fx), tx = fx - x0, sx = tx * tx * (3 - 2 * tx);
+      const xa = x0 % cells, xb = (x0 + 1) % cells;
+      const top = g[ya + xa] + (g[ya + xb] - g[ya + xa]) * sx;
+      const bot = g[yb + xa] + (g[yb + xb] - g[yb + xa]) * sx;
+      out[y * size + x] = top + (bot - top) * sy;
+    }
+  }
+  return out;
+}
+
+function createAsphaltMaterial({ renderer, repeat = [150, 150] } = {}) {
+  const N = 256, a = tileNoise(N, 8, 11), b = tileNoise(N, 32, 23), c = tileNoise(N, 128, 37);
+  const h = new Float32Array(N * N);
+  for (let i = 0; i < h.length; i++) h[i] = a[i] * 0.25 + b[i] * 0.35 + c[i] * 0.4; // iri taneli agrega
+  const nrm = new Uint8Array(N * N * 4), rgh = new Uint8Array(N * N * 4), S = 3.0;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const xl = h[y * N + ((x - 1 + N) % N)], xr = h[y * N + ((x + 1) % N)];
+    const yu = h[((y - 1 + N) % N) * N + x], yd = h[((y + 1) % N) * N + x];
+    let nx = (xl - xr) * S, ny = (yu - yd) * S, nz = 1; const l = Math.hypot(nx, ny, nz);
+    nx /= l; ny /= l; nz /= l;
+    const i = (y * N + x) * 4;
+    nrm[i] = (nx * 0.5 + 0.5) * 255; nrm[i + 1] = (ny * 0.5 + 0.5) * 255; nrm[i + 2] = (nz * 0.5 + 0.5) * 255; nrm[i + 3] = 255;
+    const r = Math.min(1, Math.max(0, 0.72 + (h[y * N + x] - 0.5) * 0.5 + (a[y * N + x] - 0.5) * 0.25)); // speküler kırılma
+    rgh[i] = rgh[i + 1] = rgh[i + 2] = r * 255; rgh[i + 3] = 255;
+  }
+  const maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? 8;
+  const mk = (data) => {
+    const t = new THREE.DataTexture(data, N, N, THREE.RGBAFormat); // veri dokusu: sRGB değil
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps = true; t.anisotropy = Math.min(8, maxAniso);
+    t.repeat.set(repeat[0], repeat[1]); t.needsUpdate = true;
+    return t;
+  };
+  return new THREE.MeshStandardMaterial({
+    color: 0x303236, metalness: 0, roughness: 1,
+    roughnessMap: mk(rgh), normalMap: mk(nrm), normalScale: new THREE.Vector2(1.4, 1.4),
+  });
+}
+
+/* --------------------------------------------------- 5. Otobüs GLB materyal yükseltmesi */
+const GLASS_RE = /glass|window|windshield|windscreen|cam\b|pencere/i;
+const RUBBER_RE = /tire|tyre|rubber|wheel|lastik|jant/i;
+const LIGHT_RE = /head|lamp|light|far\b|stop|tail|signal/i;
+const BODY_RE = /body|paint|kaporta|exterior|chassis|karoser/i;
+
+function upgradeBus(root, { renderer } = {}) {
+  const volume = new Map(), box = new THREE.Box3(), sz = new THREE.Vector3();
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = true; o.castShadow = true; o.receiveShadow = true;
+    box.setFromObject(o).getSize(sz);
+    for (const m of [].concat(o.material)) volume.set(m, (volume.get(m) || 0) + sz.x * sz.y * sz.z);
+  });
+  // İsimle eşleşme yoksa: cam/lastik olmayan en büyük hacimli materyal = kaporta
+  let fallback = null, best = 0;
+  for (const [m, v] of volume) {
+    if (GLASS_RE.test(m.name) || RUBBER_RE.test(m.name) || m.transparent) continue;
+    if (v > best) { best = v; fallback = m; }
+  }
+  const hasNamedBody = [...volume.keys()].some((m) => BODY_RE.test(m.name));
+  const cache = new Map();
+  const convert = (m) => {
+    if (cache.has(m)) return cache.get(m);
+    let out = m;
+    if (GLASS_RE.test(m.name) || (m.transparent && m.opacity < 0.95)) {
+      out = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff, transmission: 1.0, ior: 1.52, thickness: 0.05, roughness: 0.0, metalness: 0,
+        opacity: 1.0, transparent: true, attenuationColor: new THREE.Color(0xcfe8e4), attenuationDistance: 2.0,
+        side: THREE.FrontSide, name: m.name,
+      });
+    } else if (hasNamedBody ? BODY_RE.test(m.name) : m === fallback) {
+      out = new THREE.MeshPhysicalMaterial({ // otomotiv boyası
+        color: m.color, map: m.map, normalMap: m.normalMap, normalScale: m.normalScale, aoMap: m.aoMap,
+        clearcoat: 1.0, clearcoatRoughness: 0.1, metalness: 0.6, roughness: 0.3, name: m.name,
+      });
+    } else if (RUBBER_RE.test(m.name)) {
+      m.roughness = 0.9; m.metalness = 0;
+    } else if (LIGHT_RE.test(m.name) && m.emissive) { // farlar HDR>1 parlar → bloom yakalar
+      if (m.emissive.getHex() === 0) m.emissive.copy(m.color);
+      m.emissiveIntensity = 4.0;
+    }
+    cache.set(m, out);
+    return out;
+  };
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
+  });
+}
+
+/* ------------------------------------------------ 6. InstancedMesh (draw-call azaltma) */
+// SADECE statik nesneler için (ağaç, tabela, şerit...). Hareketli nesnelere filtreyle dokunma!
+// 'root' dünya matrisi birim olan bir kök olmalı (genelde scene).
+const STATIC_RE = /tree|sign|pole|lamp|cone|line|dash|marking|bush|rock|barrier|agac|tabela|direk/i;
+
+function instanceDuplicates(root, { minCount = 4, filter = (o) => STATIC_RE.test(o.name) } = {}) {
+  root.updateMatrixWorld(true);
+  const groups = new Map();
+  root.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || !filter(o)) return;
+    const k = o.geometry.uuid + '|' + o.material.uuid;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(o);
+  });
+  let removed = 0;
+  for (const list of groups.values()) {
+    if (list.length < minCount) continue;
+    const f = list[0];
+    const im = new THREE.InstancedMesh(f.geometry, f.material, list.length);
+    list.forEach((m, i) => im.setMatrixAt(i, m.matrixWorld));
+    im.instanceMatrix.needsUpdate = true;
+    im.castShadow = f.castShadow; im.receiveShadow = f.receiveShadow;
+    im.computeBoundingSphere?.(); im.computeBoundingBox?.(); // doğru frustum culling
+    im.frustumCulled = true;
+    root.add(im);
+    list.forEach((m) => m.removeFromParent());
+    removed += list.length - 1;
+  }
+  return removed; // kazanılan draw-call sayısı
+}
+
+/* ------------------------------------------------------- 7. Post-processing zinciri */
+const GradeShader = {
+  uniforms: { tDiffuse: { value: null }, exposure: { value: 0.95 }, contrast: { value: 0.35 }, saturation: { value: 1.08 }, vignette: { value: 0.18 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: /* glsl */`
+    uniform sampler2D tDiffuse; uniform float exposure, contrast, saturation, vignette; varying vec2 vUv;
+    vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); } // ACES filmic (Narkowicz)
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb * exposure;      // lineer HDR
+      c = aces(c);
+      float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      c = mix(vec3(l), c, saturation);
+      c *= mix(vec3(0.92,1.02,1.07), vec3(1.07,1.0,0.90), smoothstep(0.15, 0.75, l)); // gölge=teal, ışık=turuncu
+      c = mix(c, c*c*(3.0-2.0*c), contrast);                  // S-eğrisi kontrast
+      vec2 q = vUv - 0.5; c *= 1.0 - vignette * dot(q,q) * 2.2;
+      gl_FragColor = vec4(c, 1.0);                            // lineer çıkış → OutputPass sRGB'ye çevirir
+    }`,
+};
+
+function createComposer(renderer, scene, camera, { quality = 'high' } = {}) {
+  const w = window.innerWidth, h = window.innerHeight, pr = renderer.getPixelRatio();
+  const composer = new EffectComposer(renderer); // varsayılan HalfFloat hedef → HDR bloom için şart
+  composer.setPixelRatio(pr); composer.setSize(w, h);
+
+  composer.addPass(new RenderPass(scene, camera));
+
+  const ssao = new SSAOPass(scene, camera, w, h);     // temas gölgeleri (lastik/asfalt, bina/çim)
+  ssao.kernelRadius = 1.2; ssao.minDistance = 0.0006; ssao.maxDistance = 0.06; // camera near/far'a göre ince ayar
+  composer.addPass(ssao);
+
+  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.35, 0.6, 0.95); // strength, radius, threshold (HDR)
+  composer.addPass(bloom);
+
+  const grade = new ShaderPass(GradeShader);
+  composer.addPass(grade);
+  composer.addPass(new OutputPass());                 // tonemap=None → sadece sRGB dönüşümü
+  composer.addPass(new SMAAPass(w * pr, h * pr));     // AA, sRGB uzayında (son pass)
+
+  const setQuality = (q) => {
+    ssao.enabled = q !== 'low';
+    bloom.strength = q === 'low' ? 0.25 : 0.35;
+    if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = q === 'low' ? 0.35 : 0.5;
+  };
+  setQuality(quality);
+  return { composer, ssao, bloom, grade, setQuality };
+}
+
+/* --------------------------------------------------------------- 8. Tek giriş noktası */
+function initGraphics({ renderer, scene, camera, bus = null, road = null, roadRepeat = [150, 150], instanceFilter, quality = 'high' }) {
+  setupRenderer(renderer);
+  const sky = createSky(scene);
+  createEnvironment(renderer, scene);
+  const { sun } = createLighting(scene);
+
+  if (bus) upgradeBus(bus, { renderer });
+  if (road) {
+    road.material = createAsphaltMaterial({ renderer, repeat: roadRepeat });
+    road.receiveShadow = true;
+  }
+  const savedDrawCalls = instanceDuplicates(scene, { filter: instanceFilter });
+  scene.traverse((o) => { if (o.isMesh && o !== sky.mesh) o.frustumCulled = true; });
+
+  const fx = createComposer(renderer, scene, camera, { quality });
+  const target = new THREE.Vector3();
+
+  return {
+    ...fx, sun, savedDrawCalls,
+    update(busPosition) {                // oyun mantığı değil: sadece görsel takip
+      sky.mesh.position.copy(camera.position);
+      updateSun(sun, target.copy(busPosition));
+    },
+    render() { fx.composer.render(); },  // renderer.render(scene, camera) yerine
+    resize(w, h) {                       // mevcut resize işleyicinin sonuna ekle
+      fx.composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      fx.composer.setSize(w, h);
+    },
+  };
+}
+
+/* ===== github-sync ===== */
+
+const GH = 'https://api.github.com';
+const RAW = 'https://raw.githubusercontent.com';
+
+/* ---------- Basit IndexedDB KV (kullanılamazsa bellek içi yedek) ---------- */
+class MemKV { m = new Map(); async get(k) { return this.m.get(k); } async set(k, v) { this.m.set(k, v); } async del(k) { this.m.delete(k); } }
+class IDBKV {
+  constructor(name) { this.name = name; this.p = null; }
+  open() {
+    return (this.p ??= new Promise((res, rej) => {
+      const r = indexedDB.open(this.name, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+  }
+  async tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const t = db.transaction('kv', mode), rq = fn(t.objectStore('kv'));
+      t.oncomplete = () => res(rq?.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    });
+  }
+  get(k) { return this.tx('readonly', (s) => s.get(k)); }
+  set(k, v) { return this.tx('readwrite', (s) => s.put(v, k)); }
+  del(k) { return this.tx('readwrite', (s) => s.delete(k)); }
+}
+const makeKV = (name) => { try { if (typeof indexedDB !== 'undefined') return new IDBKV(name); } catch { /* özel mod */ } return new MemKV(); };
+
+const globToRe = (g) => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$');
+const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+class GitHubSync extends EventTarget {
+  constructor(opts) {
+    super();
+    this.o = {
+      branch: 'main', basePath: '', pollMs: 60_000, autoApply: false, allowScripts: false,
+      include: /\.(glb|gltf|json|png|jpe?g|webp|ktx2|mp3|ogg|wav|bin|txt)$/i,
+      maxFileBytes: 25 * 1024 * 1024, concurrency: 4, token: null, ...opts,
+    };
+    if (!this.o.owner || !this.o.repo) throw new Error('owner ve repo gerekli');
+    if (this.o.basePath && !this.o.basePath.endsWith('/')) this.o.basePath += '/';
+    this.db = makeKV(`ghsync:${this.o.owner}/${this.o.repo}@${this.o.branch}:${this.o.basePath}`);
+    this.meta = { commit: null, etag: null, tree: {} };   // tree: { rel: {sha,size} }
+    this.files = new Map();                                // rel -> {sha, data:ArrayBuffer}
+    this.handlers = [];                                    // {re, fn}
+    this.pending = null; this.urls = new Map();
+    this.timer = null; this.busy = false; this.fails = 0; this.blockedUntil = 0; this.running = false;
+  }
+
+  /* ---------- Olaylar: status | update | applied | error ---------- */
+  on(type, fn) { const h = (e) => fn(e.detail); this.addEventListener(type, h); return () => this.removeEventListener(type, h); }
+  emit(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
+
+  register(pattern, fn) { this.handlers.push({ re: pattern instanceof RegExp ? pattern : globToRe(pattern), fn }); return this; }
+
+  /* ---------- Yaşam döngüsü ---------- */
+  async start() {
+    this.running = true;
+    try {
+      const m = await this.db.get('meta');
+      if (m) {
+        this.meta = m;
+        await Promise.all(Object.keys(m.tree).map(async (p) => {
+          const rec = await this.db.get('f:' + p);
+          if (rec && rec.sha === m.tree[p].sha) this.files.set(p, rec);
+        }));
+        await this.runHandlers([...this.files.keys()], 'cache');
+        this.emit('status', { state: 'cache-loaded', files: this.files.size });
+      }
+    } catch (e) { this.emit('error', { stage: 'cache', error: e }); }
+    document.addEventListener?.('visibilitychange', this.onVis = () => { if (!document.hidden && this.running) this.check(); });
+    await this.check();
+    this.schedule();
+  }
+  stop() { this.running = false; clearTimeout(this.timer); document.removeEventListener?.('visibilitychange', this.onVis); }
+  schedule() {
+    clearTimeout(this.timer);
+    if (!this.running) return;
+    const delay = Math.max(this.o.pollMs * 2 ** Math.min(this.fails, 4), this.blockedUntil - Date.now(), 1000); // hata → üstel geri çekilme
+    this.timer = setTimeout(async () => { if (!document.hidden) await this.check(); this.schedule(); }, delay);
+  }
+
+  /* ---------- GitHub API ---------- */
+  headers(etag, raw) {
+    const h = { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+    if (etag) h['If-None-Match'] = etag;
+    if (this.o.token) h.Authorization = `Bearer ${this.o.token}`;
+    return h;
+  }
+  async api(url, etag) {
+    const r = await fetch(url, { headers: this.headers(etag) });
+    const left = r.headers.get('x-ratelimit-remaining'), reset = +r.headers.get('x-ratelimit-reset') * 1000;
+    if ((r.status === 403 || r.status === 429) && left === '0') { this.blockedUntil = reset; throw new Error('GitHub hız limiti doldu'); }
+    if (r.status === 304) return { status: 304 };
+    if (!r.ok) throw new Error(`GitHub HTTP ${r.status}`);
+    return { status: r.status, json: await r.json(), etag: r.headers.get('etag') };
+  }
+  async download(rel, commit) {
+    const full = this.o.basePath + rel;
+    const url = this.o.token
+      ? `${GH}/repos/${this.o.owner}/${this.o.repo}/contents/${encPath(full)}?ref=${commit}`
+      : `${RAW}/${this.o.owner}/${this.o.repo}/${commit}/${encPath(full)}`; // commit SHA'ya sabit → CDN önbellek sorunu yok
+    const r = await fetch(url, this.o.token ? { headers: this.headers(null, true) } : undefined);
+    if (!r.ok) throw new Error(`${rel}: HTTP ${r.status}`);
+    return r.arrayBuffer();
+  }
+
+  /* ---------- Güncelleme kontrolü ---------- */
+  async check() {
+    if (this.busy || !navigator.onLine || Date.now() < this.blockedUntil) return;
+    this.busy = true; this.emit('status', { state: 'checking' });
+    try {
+      const { owner, repo, branch, basePath, include, allowScripts, maxFileBytes } = this.o;
+      const c = await this.api(`${GH}/repos/${owner}/${repo}/commits/${encodeURIComponent(branch)}`, this.meta.etag);
+      if (c.status === 304 || c.json.sha === this.meta.commit) { this.fails = 0; return this.emit('status', { state: 'up-to-date', commit: this.meta.commit }); }
+      const commit = c.json.sha;
+      const t = await this.api(`${GH}/repos/${owner}/${repo}/git/trees/${commit}?recursive=1`);
+      if (t.json.truncated) this.emit('error', { stage: 'tree', error: new Error('Dosya ağacı kırpıldı (çok büyük depo); basePath daralt.') });
+
+      const remote = {};
+      for (const e of t.json.tree) {
+        if (e.type !== 'blob' || !e.path.startsWith(basePath)) continue;
+        const rel = e.path.slice(basePath.length);
+        if (!include.test(rel) && !(allowScripts && /\.m?js$/i.test(rel))) continue;
+        if (e.size > maxFileBytes) continue;
+        remote[rel] = { sha: e.sha, size: e.size };
+      }
+      const changed = Object.keys(remote).filter((p) => this.meta.tree[p]?.sha !== remote[p].sha || !this.files.has(p));
+      const removed = Object.keys(this.meta.tree).filter((p) => !(p in remote));
+
+      // Sadece değişenleri indir (sınırlı eşzamanlılık)
+      const data = new Map(); let i = 0;
+      await Promise.all(Array.from({ length: Math.min(this.o.concurrency, changed.length) }, async () => {
+        while (i < changed.length) { const p = changed[i++]; data.set(p, await this.download(p, commit)); }
+      }));
+      this.pending = { commit, etag: c.etag, remote, changed, removed, data };
+      this.fails = 0;
+      this.emit('update', { commit, message: c.json.commit?.message?.split('\n')[0], changed, removed });
+      if (this.o.autoApply) await this.apply();
+    } catch (e) { this.fails++; this.emit('error', { stage: 'check', error: e }); }
+    finally { this.busy = false; }
+  }
+  async forceCheck() { this.meta.etag = null; this.meta.commit = this.pending?.commit ?? this.meta.commit; return this.check(); }
+
+  /* ---------- Uygulama ---------- */
+  async apply() {
+    const p = this.pending; if (!p) return false;
+    this.pending = null;
+    for (const rel of p.changed) {
+      const rec = { sha: p.remote[rel].sha, data: p.data.get(rel) };
+      await this.db.set('f:' + rel, rec).catch(() => {});
+      this.files.set(rel, rec); this.revoke(rel);
+    }
+    for (const rel of p.removed) { await this.db.del('f:' + rel).catch(() => {}); this.files.delete(rel); this.revoke(rel); }
+    this.meta = { commit: p.commit, etag: p.etag, tree: p.remote };
+    await this.db.set('meta', this.meta).catch(() => {});   // meta en son yazılır: yarım kalırsa tekrar indirilir
+    await this.runHandlers(p.changed, 'update', p.removed);
+    this.emit('applied', { commit: p.commit, changed: p.changed, removed: p.removed });
+    return true;
+  }
+
+  /* ---------- Dosya erişimi ---------- */
+  fileObj(rel) {
+    const rec = this.files.get(rel); if (!rec) return null;
+    const self = this;
+    return {
+      path: rel, sha: rec.sha, data: rec.data,
+      text: () => new TextDecoder().decode(rec.data),
+      json: () => JSON.parse(new TextDecoder().decode(rec.data)),
+      url: () => self.url(rel),
+      module: () => self.importModule(rel),
+    };
+  }
+  get(rel) { return this.fileObj(rel); }
+  url(rel) { // GLTFLoader.load / TextureLoader.load için blob URL
+    if (this.urls.has(rel)) return this.urls.get(rel);
+    const rec = this.files.get(rel); if (!rec) return null;
+    const u = URL.createObjectURL(new Blob([rec.data])); this.urls.set(rel, u); return u;
+  }
+  revoke(rel) { const u = this.urls.get(rel); if (u) { URL.revokeObjectURL(u); this.urls.delete(rel); } }
+  async importModule(rel) {
+    if (!this.o.allowScripts) throw new Error('allowScripts:true gerekli');
+    const rec = this.files.get(rel); if (!rec) throw new Error(rel + ' yok');
+    const u = URL.createObjectURL(new Blob([rec.data], { type: 'text/javascript' }));
+    try { return await import(/* @vite-ignore */ u); } finally { URL.revokeObjectURL(u); } // not: modül içi göreli import çözülmez
+  }
+  async runHandlers(paths, reason, removed = []) {
+    for (const h of this.handlers) {
+      for (const rel of paths) {
+        if (!h.re.test(rel)) continue;
+        const f = this.fileObj(rel); if (!f) continue;
+        try { await h.fn(f, { reason }); } catch (error) { this.emit('error', { stage: 'handler', path: rel, error }); }
+      }
+      for (const rel of removed) if (h.re.test(rel)) { try { await h.fn(null, { reason: 'removed', path: rel }); } catch (error) { this.emit('error', { stage: 'handler', path: rel, error }); } }
+    }
+  }
+}
+
+/* ---------- Küçük güncelleme rozeti (isteğe bağlı) ---------- */
+function createUpdateBadge(sync, { parent = document.body } = {}) {
+  const el = document.createElement('button');
+  el.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;display:none;padding:10px 14px;border:0;border-radius:10px;background:#2f6fd6;color:#fff;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 18px #0006';
+  el.setAttribute('aria-live', 'polite');
+  parent.appendChild(el);
+  sync.on('update', (d) => { if (sync.o.autoApply) return; el.textContent = `⬇ Güncelleme hazır (${d.changed.length + d.removed.length} dosya) — Uygula`; el.style.display = 'block'; });
+  sync.on('applied', () => { el.textContent = '✔ Güncellendi'; setTimeout(() => (el.style.display = 'none'), 2500); });
+  el.onclick = () => sync.apply();
+  return el;
+}
+
+/* ================= OYUN (YER TUTUCU) =================
+ * Bu bölüm sadece çalışan bir demo. KENDİ OYUN KODUNLA DEĞİŞTİR:
+ * fizik/kontrol/döngü sende kalır; grafik katmanı yalnızca initGraphics + (update, render, resize) çağrılarıyla bağlanır. */
+const gameConfig = { accel: 7, brake: 14, maxSpeed: 28, steerRate: 0.55 }; // GitHub'daki config/*.json ile güncellenebilir
+const $ = (id) => document.getElementById(id);
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' }); // AA'yı SMAA yapıyor
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 3000);
+renderer.setSize(innerWidth, innerHeight);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: 0x4d6b34, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.name = 'ground'; scene.add(ground);
+
+const ROAD_LEN = 3000;
+const road = new THREE.Mesh(new THREE.PlaneGeometry(12, ROAD_LEN), new THREE.MeshStandardMaterial({ color: 0x303236 }));
+road.rotation.x = -Math.PI / 2; road.position.set(0, 0, -ROAD_LEN / 2 + 200); road.name = 'road'; scene.add(road);
+
+const dashGeo = new THREE.PlaneGeometry(0.2, 4), dashMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.6 });
+for (let z = 190; z > -2800; z -= 12) { // 250 şerit → instancing ile tek draw-call
+  const d = new THREE.Mesh(dashGeo, dashMat); d.name = 'dash'; d.rotation.x = -Math.PI / 2; d.position.set(0, 0.01, z); scene.add(d);
+}
+const trunkGeo = new THREE.CylinderGeometry(0.25, 0.35, 3), crownGeo = new THREE.ConeGeometry(2, 6, 8);
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a3d26, roughness: 1 }), crownMat = new THREE.MeshStandardMaterial({ color: 0x2f6b34, roughness: 0.9 });
+for (let i = 0; i < 150; i++) for (const side of [-1, 1]) {
+  const x = side * (12 + ((i * 37) % 7)), z = 150 - i * 20 - ((i * 13) % 6);
+  const t = new THREE.Mesh(trunkGeo, trunkMat); t.name = 'tree_trunk'; t.position.set(x, 1.5, z); t.castShadow = true;
+  const c = new THREE.Mesh(crownGeo, crownMat); c.name = 'tree_crown'; c.position.set(x, 6, z); c.castShadow = true;
+  scene.add(t, c);
+}
+
+// Yer tutucu otobüs: materyal isimleri (Body/Glass/Tire/Headlight) upgradeBus tarafından tanınır
+function buildPlaceholderBus() {
+  const g = new THREE.Group(), M = (o) => new THREE.MeshStandardMaterial(o);
+  const body = M({ color: 0xc8232c, name: 'Body' }), glass = M({ color: 0x88aacc, transparent: true, opacity: 0.45, name: 'Glass' });
+  const tire = M({ color: 0x111111, roughness: 0.9, name: 'Tire' }), lamp = M({ color: 0xfff2cc, emissive: 0xfff2cc, name: 'Headlight' });
+  const add = (geo, mat, x, y, z, rz) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (rz) m.rotation.z = rz; g.add(m); return m; };
+  add(new THREE.BoxGeometry(2.5, 2.4, 11), body, 0, 1.9, 0);
+  add(new THREE.BoxGeometry(2.54, 0.9, 9), glass, 0, 2.5, 0);
+  const wheel = new THREE.CylinderGeometry(0.5, 0.5, 0.3, 20);
+  for (const x of [-1.25, 1.25]) for (const z of [-3.5, 3.5]) add(wheel, tire, x, 0.5, z, Math.PI / 2);
+  for (const x of [-0.9, 0.9]) add(new THREE.BoxGeometry(0.4, 0.25, 0.1), lamp, x, 1.2, -5.52);
+  return g;
+}
+const busRoot = new THREE.Group(); let busModel = buildPlaceholderBus(); busRoot.add(busModel);
+busRoot.position.set(0, 0, 150); scene.add(busRoot);
+
+/* ================= GRAFİK KATMANI BAĞLANTISI ================= */
+const gfx = initGraphics({
+  renderer, scene, camera, bus: busRoot, road, roadRepeat: [6, ROAD_LEN / 2], quality: 'high',
+  instanceFilter: (o) => /tree|dash/i.test(o.name),
+});
+renderer.setSize(innerWidth, innerHeight);
+$('inst').textContent = `Instancing: -${gfx.savedDrawCalls} draw-call`;
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); gfx.resize(innerWidth, innerHeight);
+});
+
+/* ================= GITHUB SENKRONİZASYONU ================= */
+const SYNC_CONFIG = { owner: '', repo: '', branch: 'main', basePath: 'game/' }; // owner + repo doldurunca etkinleşir
+if (SYNC_CONFIG.owner && SYNC_CONFIG.repo) {
+  const sync = new GitHubSync({ ...SYNC_CONFIG, pollMs: 60000, autoApply: false });
+  const gltfLoader = new GLTFLoader();
+  sync.register('models/bus.glb', async (f) => {
+    if (!f) return;
+    const gltf = await gltfLoader.parseAsync(f.data, '');
+    upgradeBus(gltf.scene, { renderer });
+    busRoot.remove(busModel); busModel = gltf.scene; busRoot.add(busModel);
+  });
+  sync.register('config/*.json', (f) => f && Object.assign(gameConfig, f.json()));
+  createUpdateBadge(sync);
+  sync.on('status', (s) => { $('sync').textContent = 'GitHub: ' + s.state; });
+  sync.on('update', (d) => { $('sync').textContent = `GitHub: güncelleme (${d.changed.length} dosya)`; });
+  sync.on('applied', (d) => { $('sync').textContent = 'GitHub: ' + d.commit.slice(0, 7) + ' uygulandı'; });
+  sync.on('error', (e) => { console.warn('[sync]', e.stage, e.error); $('sync').textContent = 'GitHub: hata (' + e.stage + ')'; });
+  sync.start().catch(console.warn);
+} else $('sync').textContent = 'GitHub: kapalı (SYNC_CONFIG doldur)';
+
+/* ================= YER TUTUCU FİZİK + KONTROLLER + DÖNGÜ ================= */
+const keys = new Set(); let yaw = 0, v = 0; const names = ['high', 'medium', 'low'];
+addEventListener('keydown', (e) => {
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  keys.add(e.code);
+  const q = { Digit1: 0, Digit2: 1, Digit3: 2 }[e.code];
+  if (q !== undefined) { gfx.setQuality(names[q]); $('q').textContent = 'Kalite: ' + names[q]; }
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+const down = (a, b) => keys.has(a) || keys.has(b);
+
+function tick(dt) {
+  const gas = down('KeyW', 'ArrowUp'), rev = down('KeyS', 'ArrowDown'), brk = keys.has('Space');
+  if (gas) v += gameConfig.accel * dt;
+  if (rev) v -= (v > 0 ? gameConfig.brake : gameConfig.accel * 0.6) * dt;
+  if (brk) v -= Math.sign(v) * Math.min(Math.abs(v), gameConfig.brake * dt);
+  v -= (v * 0.02 + Math.sign(v) * 0.4) * dt;
+  if (!gas && !rev && Math.abs(v) < 0.05) v = 0;
+  v = Math.max(-6, Math.min(gameConfig.maxSpeed, v));
+  yaw += ((down('KeyA', 'ArrowLeft') ? 1 : 0) - (down('KeyD', 'ArrowRight') ? 1 : 0)) * gameConfig.steerRate * dt * Math.max(-1, Math.min(1, v / 6));
+  busRoot.position.x += -Math.sin(yaw) * v * dt; busRoot.position.z += -Math.cos(yaw) * v * dt; busRoot.rotation.y = yaw;
+  const want = new THREE.Vector3(busRoot.position.x + Math.sin(yaw) * 14, 5.5, busRoot.position.z + Math.cos(yaw) * 14);
+  camera.position.lerp(want, 1 - Math.exp(-4 * dt));
+  camera.lookAt(busRoot.position.x - Math.sin(yaw) * 6, 2, busRoot.position.z - Math.cos(yaw) * 6);
+}
+
+let last = performance.now(), frames = 0, acc = 0;
+camera.position.set(0, 5.5, 164);
+requestAnimationFrame(function loop(t) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((t - last) / 1000, 0.05); last = t;
+  tick(dt);
+  gfx.update(busRoot.position);  // yalnızca görsel takip (gölge/gökyüzü)
+  gfx.render();                  // renderer.render(scene, camera) yerine
+  frames++; acc += dt;
+  if (acc >= 0.5) { $('fps').textContent = Math.round(frames / acc) + ' FPS'; $('spd').textContent = Math.round(Math.abs(v) * 3.6) + ' km/sa'; frames = 0; acc = 0; }
+});
+
+</script>
+</body>
+</html>
