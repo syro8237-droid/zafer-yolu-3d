@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şehir bina önizleme</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9fc3e0; font-family: system-ui, sans-serif; }
+  #info {
+    position: fixed; top: 8px; left: 8px; z-index: 2;
+    background: #000a; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.5;
+  }
+  #info select { font: inherit; }
+  #error { color: #ffb3b3; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="info">
+  <div>
+    Şehir:
+    <select id="city"></select>
+  </div>
+  <div id="stats">yükleniyor…</div>
+  <div id="error"></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createCityBuildings } from './src/world/cityBuildings.js';
+
+const statsEl = document.getElementById('stats');
+const errEl = document.getElementById('error');
+const selectEl = document.getElementById('city');
+
+try {
+  const profiles = await (await fetch('./data/city_profiles.json')).json();
+  const ids = Object.keys(profiles);
+  for (const id of ids) {
+    const o = document.createElement('option');
+    o.value = id;
+    o.textContent = id;
+    selectEl.appendChild(o);
+  }
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9fc3e0);
+  scene.fog = new THREE.Fog(0x9fc3e0, 900, 3200);
+
+  const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 1, 6000);
+  camera.position.set(260, 220, 380);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0, 0);
+  controls.maxDistance = 2500;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x886644, 1.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+  sun.position.set(300, 500, 200);
+  scene.add(sun);
+
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(8000, 8000).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0x7c9a5a })
+  );
+  scene.add(ground);
+
+  // Demo yol ağı. Gerçek projede mevcut yol grafiğinizi kullanın.
+  const roads = [];
+  for (let i = -8; i <= 8; i++) {
+    roads.push([{ x: i * 300, z: -2400 }, { x: i * 300, z: 2400 }]);
+    roads.push([{ x: -2400, z: i * 300 }, { x: 2400, z: i * 300 }]);
+  }
+
+  let layer = null;
+  const build = (cityId) => {
+    layer?.dispose();
+    const profile = profiles[cityId];
+    layer = createCityBuildings({
+      scene,
+      cityId,
+      center: { x: 0, z: 0 },
+      roads,
+      profile,
+      styles: profile.styles,
+      keepOut: [{ x: 0, z: 0, r: 60 }],
+    });
+    const s = layer.stats();
+    statsEl.textContent = `${cityId} · ${profile.region} · ${layer.count} bina · ${s.cells} hücre`;
+  };
+
+  selectEl.addEventListener('change', () => build(selectEl.value));
+  const initial = new URLSearchParams(location.search).get('city') ?? ids[0];
+  selectEl.value = initial;
+  build(initial);
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = clock.getDelta();
+    controls.update();
+    layer?.update(dt, camera.position);
+    renderer.render(scene, camera);
+  });
+
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+} catch (e) {
+  errEl.textContent = 'Hata: ' + e.message + ' (sunucu üzerinden açtığınızdan emin olun: python -m http.server)';
+  console.error(e);
+}
+</script>
+</body>
+</html>

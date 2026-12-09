@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Otobüs Simülatörü: İstanbul → Antalya</title>
+<meta name="claude:search" content="Türkçe 3B otobüs sürüş simülatörü. İstanbul'dan Antalya'ya otoyolda yolcu taşırsınız; gaz, fren, vites, sinyal, silecek, far ve kamera seçenekleri vardır. Koyu arayüz, yağmur ve trafik içerir; Bus Simulator Ultimate benzeri.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a0e18;--fg:#e8edf7;--mut:#8b96ab;--acc:#f5b53d;--ok:#3ddc97;--bad:#e5384f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#000;color:var(--fg);font-family:system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.p{position:fixed;background:rgba(10,14,24,.82);border:1px solid #243049;border-radius:14px;backdrop-filter:blur(6px)}
+#top{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));padding:8px 12px;display:flex;gap:10px;flex-wrap:wrap;font-size:14px;align-items:center}
+#top b{color:var(--acc)}#top .r{color:#6cc4ff}
+#btns{position:fixed;right:8px;top:calc(56px + env(safe-area-inset-top,0px));display:flex;gap:6px}
+.b{background:rgba(10,14,24,.85);border:1px solid #2a3855;color:var(--fg);border-radius:12px;min-width:44px;height:40px;font-size:13px;cursor:pointer}
+.b.on{border-color:var(--acc);color:var(--acc)}
+#cam{right:8px;top:calc(104px + env(safe-area-inset-top,0px));display:flex;padding:4px;gap:4px}
+#cam .b{border:0;background:none;padding:0 10px}#cam .b.on{background:var(--bad);color:#fff}
+#left{left:8px;top:calc(56px + env(safe-area-inset-top,0px));width:230px;padding:10px;font-size:12px}
+#left h4{margin:0 0 4px;color:var(--ok);font-size:12px}
+#ikram{left:8px;top:calc(56px + env(safe-area-inset-top,0px));padding:6px 12px;font-size:13px;color:var(--acc);border-color:#6b5320;display:none}
+#traffic{right:8px;top:calc(150px + env(safe-area-inset-top,0px));width:230px;padding:10px;font-size:12px}
+#toast{left:50%;transform:translateX(-50%);top:30%;padding:8px 14px;font-size:14px;display:none;border-color:var(--bad);text-align:center;max-width:80%}
+#dash{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px 12px;display:flex;gap:6px;align-items:center}
+#spd{text-align:center;min-width:110px}#spd .n{font-size:38px;font-weight:700;line-height:1}#spd small{color:var(--mut)}
+.bar{height:5px;background:#1a2336;border-radius:3px;margin-top:3px}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px;width:97%}
+#gear{right:8px;bottom:calc(150px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;padding:4px;gap:4px}
+#gear .b{min-width:40px;height:36px;border:0;background:none}#gear .b.on{background:var(--ok);color:#000}
+#pedals{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.pd{width:76px;height:100px;border-radius:12px;background:#0d1424;border:1px solid #2a3855;color:var(--fg);font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+#wheel{left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:96px;height:96px;border-radius:50%;border:6px solid #2a3855;display:flex;align-items:center;justify-content:center}
+#wheel i{width:50px;height:50px;border-radius:50%;border:3px solid #fff;display:block}
+#steer{left:12px;bottom:calc(120px + env(safe-area-inset-bottom,0px));padding:5px 10px;font-size:12px}
+#hint{left:50%;transform:translateX(-50%);bottom:90px;font-size:11px;color:var(--mut);background:none;border:0}
+#start{position:fixed;inset:0;background:rgba(5,8,14,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;z-index:9}
+#start h1{margin:0;font-size:30px}#start p{color:var(--mut);max-width:420px;font-size:14px;margin:0}
+#start button{background:var(--acc);color:#000;border:0;border-radius:12px;padding:12px 28px;font-size:16px;font-weight:700}
+@media (max-width:700px){#left,#traffic{display:none}#ikram{top:calc(100px + env(safe-area-inset-top,0px))}}
+</style></head><body>
+<div id="start"><h1>İstanbul → Antalya</h1><p>Terminalden yola çık, 42 yolcuyu 651 km taşı. Klavye: W/↑ gaz, S/↓ fren, A/D direksiyon, Boşluk el freni, Q/E sinyal, L far, V silecek, H korna, C kamera, 1-4 vites (P R N D). Dokunmatik: ekran düğmeleri.</p><button id="go">Yola çık</button></div>
+<div id="top" class="p"><span>İstanbul → Antalya</span><b id="rem">651 km</b><span class="r">Menzil: <span id="rng">813</span> km</span><span id="pax">42/42 yolcu</span><span id="wx" style="color:var(--mut)"></span></div>
+<div id="btns"><button class="b" id="bRain">Yağmur</button><button class="b" id="bWip">Silecek</button><button class="b" id="bNight">Gece</button><button class="b" id="bPause">II</button></div>
+<div id="cam" class="p"><button class="b on" data-c="0">3. Şahıs</button><button class="b" data-c="1">Kokpit</button><button class="b" data-c="2">Sinematik</button></div>
+<div id="ikram" class="p">İKRAM SERVİSİ <b id="ikN">2 Talep</b></div>
+<div id="left" class="p"><h4 id="exT">DÖNÜŞ YAKLAŞIYOR</h4><div>Ayrım / Çıkış: <b id="exN" style="color:var(--ok)">KAVŞAK</b></div><div style="color:var(--mut)">Limit: <span id="lim">100</span> · Mesafe: <span id="exD">-</span> m</div></div>
+<div id="traffic" class="p"><b>Otoyol Akıcı</b> <span id="trN" style="float:right;color:#6cc4ff">(12 Araç)</span><div id="trS" style="margin-top:6px;color:var(--ok)">Yol güvenli · Aktif tehlike yok</div></div>
+<div id="toast" class="p"></div>
+<div id="steer" class="p">Direksiyon: <span id="stm">Simit</span> <b id="deg">0°</b></div>
+<div id="wheel" class="p"><i></i></div>
+<div id="dash" class="p">
+<button class="b" id="bHaz">⚠</button><button class="b" id="bL">◀</button>
+<div id="spd"><small id="gr">D · 1 · 760 RPM</small><div class="n" id="kmh">0</div><small>KM/SA · <span id="zone">Otoyol</span></small><small style="display:block;text-align:left">YAKIT <span id="fuel" style="float:right">%97</span></small><div class="bar"><i id="fb"></i></div></div>
+<button class="b" id="bR">▶</button><button class="b" id="bLt">Far</button><button class="b" id="bHorn">Korna</button><button class="b" id="bDoor">Kapı</button><button class="b" id="bRet">Retarder</button></div>
+<div id="gear" class="p"><button class="b" data-g="P">P</button><button class="b" data-g="R">R</button><button class="b" data-g="N">N</button><button class="b on" data-g="D">D</button></div>
+<div id="pedals"><div class="pd" id="brk">FREN</div><div class="pd" id="gas">GAZ</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const S={v:0,ang:0,z:0,x:0,gear:'D',steer:0,gas:0,brk:0,hand:false,sig:0,hz:false,lights:true,wip:false,rain:false,night:false,cam:0,door:false,ret:false,paused:false,dist:0,total:651,fuel:97,pax:42,started:false,t:0};
+const K={};
+// ---------- scene ----------
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);document.body.prepend(R.domElement);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.5,900);
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(40,80,30);scene.add(sun);const amb=new THREE.HemisphereLight(0xcfe2ff,0x556644,.7);scene.add(amb);
+const mat=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
+function box(w,h,d,c,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);(p||scene).add(m);return m}
+// ground + road (road runs along -Z, gentle curves via x offset function)
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),mat(0x5a7a3c));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const roadX=z=>Math.sin(z/260)*40+Math.sin(z/97)*8;
+const LW=3.6,LANES=3;
+const SEG=140,SL=6;const segs=[],lines=[];
+const roadMat=mat(0x2b2d33);
+for(let i=0;i<SEG;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(LW*LANES*2+2,.2,SL+.3),roadMat);scene.add(m);segs.push(m)}
+const dashGeo=new THREE.BoxGeometry(.18,.22,2.2),dashMat=mat(0xffffff),edgeMat=mat(0xf5b53d),medMat=mat(0xb5b8c0);
+const items=[];function mk(g,m){const o=new THREE.Mesh(g,m);scene.add(o);items.push(o);return o}
+const marks=[];for(let i=0;i<SEG;i++){const a=[];for(let l=1;l<LANES;l++){a.push(mk(dashGeo,dashMat))}for(let l=1;l<LANES;l++){a.push(mk(dashGeo,dashMat))}a.push(mk(new THREE.BoxGeometry(.3,.5,SL),medMat));a.push(mk(new THREE.BoxGeometry(.2,.22,SL),edgeMat));a.push(mk(new THREE.BoxGeometry(.2,.22,SL),edgeMat));marks.push(a)}
+// road occupies x center = roadX(z); lanes: forward lanes on positive x side? bus drives -Z; right side is +x. lane index 0..2 right-to-left in bus view
+const laneX=l=>(l+.5)*LW+1; // from median toward right
+function placeRoad(zc){const base=Math.floor(zc/SL)*SL;for(let i=0;i<SEG;i++){const z=base-(i-12)*SL;const cx=roadX(z),nz=roadX(z-SL),ang=Math.atan2(nz-cx,SL);const s=segs[i];s.position.set(cx,.1,z-SL/2);s.rotation.y=ang;
+const mk=marks[i];const put=(o,off,y,dz)=>{o.position.set(cx+off*Math.cos(ang),y,z-SL/2+dz);o.rotation.y=ang};let n=0;
+for(let l=1;l<LANES;l++){const o=mk[n++];o.visible=((z/SL)|0)%2==0;put(o,l*LW+1,.22,0)}
+for(let l=1;l<LANES;l++){const o=mk[n++];o.visible=((z/SL)|0)%2==0;put(o,-l*LW-1,.22,0)}
+put(mk[n++],0,.35,0);put(mk[n++],LANES*LW+1,.22,0);put(mk[n++],-LANES*LW-1,.22,0)}}
+// scenery
+const scen=[];const rnd=(a,b)=>a+Math.random()*(b-a);
+for(let i=0;i<110;i++){const g=new THREE.Group();const t=Math.random();
+if(t<.5){box(.5,3,.5,0x5b3a1e,0,1.5,0,g);const c=new THREE.Mesh(new THREE.ConeGeometry(2.4,6,6),mat(0x1f5a2c));c.position.y=5;g.add(c)}
+else if(t<.8){box(rnd(8,14),rnd(12,26),rnd(8,12),[0xd8c7a8,0xb9b3a6,0x9aa4b0][i%3],0,10,0,g);for(let f=0;f<5;f++)box(10,1.2,.1,0x233044,0,3+f*4,6.1,g)}
+else{box(.4,9,.4,0x333,0,4.5,0,g);box(3,.3,.3,0x333,-1.5,9,0,g);box(1,.3,.5,0xffe9a0,-3,8.9,0,g)}
+g.userData={z:-rnd(0,700),side:Math.random()<.5?-1:1,off:rnd(14,70),t};scene.add(g);scen.push(g)}
+function placeScen(zc){for(const g of scen){const u=g.userData;while(u.z>zc+60)u.z-=700;while(u.z<zc-640)u.z+=700;g.position.set(roadX(u.z)+u.side*(LANES*LW+u.off),0,u.z)}}
+// vehicles
+function mkCar(c,type){const g=new THREE.Group();
+if(type==='bus'){box(2.6,2.6,11,c,0,1.9,0,g);box(2.62,1,9.5,0x1b2433,0,2.4,0,g);box(2.7,.3,11,0xffffff,0,3.3,0,g)}
+else if(type==='truck'){box(2.4,3,9,c,0,2,-1,g);box(2.4,2,2.2,0xeeeeee,0,1.6,4.2,g)}
+else{box(1.9,.8,4.3,c,0,.8,0,g);box(1.6,.7,2.2,0x1b2433,0,1.5,-.2,g)}
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.3,10),mat(0x111));w.rotation.z=Math.PI/2;w.position.set(p[0]*(type==='car'?.95:1.25),.45,p[1]*(type==='car'?1.4:3));g.add(w)});
+const tl=box(.5,.3,.1,0xff2020,.7,1,type==='car'?2.15:5.5,g),tl2=tl.clone();tl2.position.x=-.7;g.add(tl2);g.userData.tail=[tl,tl2];scene.add(g);return g}
+// player bus
+const bus=mkCar(0xf2f2f2,'bus');bus.rotation.order='YXZ';
+const hl=new THREE.SpotLight(0xfff2c0,1.4,90,.5,.4);hl.position.set(0,1.5,-5);hl.target.position.set(0,0,-40);bus.add(hl,hl.target);
+const brkL=box(2.2,.35,.1,0xff1010,0,1.2,5.55,bus);const sigL=box(.4,.4,.2,0xffa000,-1.4,1.2,-5.5,bus),sigR=box(.4,.4,.2,0xffa000,1.4,1.2,-5.5,bus);sigL.visible=sigR.visible=false;
+const TR=[];const cols=[0xcc2222,0x2255cc,0xf5c518,0x228844,0x888888,0xffffff,0x111111];
+for(let i=0;i<13;i++){const ty=i%7===0?'truck':i%11===0?'bus':'car';const c=ty==='car'&&i%3==0?0xf5c518:cols[i%7];const m=mkCar(c,ty);m.userData.lane=i%LANES;m.userData.z=-60-i*55;m.userData.sp=(18+Math.random()*10)/3.6*3.6;m.userData.ty=ty;m.userData.x=0;TR.push(m)}
+// terminal start area: yellow taxis, bus stop at start
+const taxis=[];for(let i=0;i<6;i++){const t=mkCar(0xf5c518,'car');t.position.set(roadX(-20)+22+(i%2)*5,0,10-i*9);t.rotation.y=Math.PI/2*.1;taxis.push(t)}
+const stop=new THREE.Group();box(5,3,.2,0x9fd1e8,0,2,0,stop);box(5.4,.2,2,0x444,0,3.5,.8,stop);stop.position.set(roadX(-5)-14,0,-10);scene.add(stop);
+// rain
+const RN=1500;const rg=new THREE.BufferGeometry();const rp=new Float32Array(RN*3);for(let i=0;i<RN;i++){rp[i*3]=rnd(-30,30);rp[i*3+1]=rnd(0,25);rp[i*3+2]=rnd(-30,30)}rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
+const rain=new THREE.Points(rg,new THREE.PointsMaterial({color:0xaabbdd,size:.12,transparent:true,opacity:.7}));rain.visible=false;scene.add(rain);
+// ---------- sky / weather ----------
+function applySky(){const night=S.night;const c=night?0x120a06:S.rain?0x8a929c:0xa9c8e8;scene.background=new THREE.Color(c);scene.fog=new THREE.Fog(c,night?60:S.rain?90:200,night?260:S.rain?380:600);sun.intensity=night?.12:S.rain?.55:.95;amb.intensity=night?.25:.7;hl.visible=night||S.lights;rain.visible=S.rain;
+$('wx').textContent=(night?'Gece':S.rain?'Yağmurlu':'Güneşli')+' · Görüş: '+(night?900:S.rain?1100:1600)+'m · Tutuş: %'+(S.rain?93:100)}
+applySky();
+// ---------- UI ----------
+function toast(t,ms=3200){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',ms)}
+$('go').onclick=()=>{$('start').style.display='none';S.started=true;beep(0)};
+const tog=(id,fn)=>$(id).onclick=fn;
+tog('bRain',()=>{S.rain=!S.rain;if(S.rain&&!S.wip){S.wip=true}$('bRain').classList.toggle('on',S.rain);$('bWip').classList.toggle('on',S.wip);applySky()});
+tog('bWip',()=>{S.wip=!S.wip;$('bWip').classList.toggle('on',S.wip)});
+tog('bNight',()=>{S.night=!S.night;$('bNight').classList.toggle('on',S.night);applySky()});
+tog('bPause',()=>{S.paused=!S.paused;$('bPause').textContent=S.paused?'▶':'II'});
+tog('bHaz',()=>{S.hz=!S.hz;$('bHaz').classList.toggle('on',S.hz)});
+tog('bL',()=>sig(-1));tog('bR',()=>sig(1));
+tog('bLt',()=>{S.lights=!S.lights;$('bLt').classList.toggle('on',S.lights);applySky()});
+tog('bHorn',()=>beep(1));
+tog('bDoor',()=>{if(S.v>1)return toast('Kapıyı açmak için dur!');S.door=!S.door;$('bDoor').classList.toggle('on',S.door);toast(S.door?'Kapılar açık':'Kapılar kapalı')});
+tog('bRet',()=>{S.ret=!S.ret;$('bRet').classList.toggle('on',S.ret)});
+function sig(d){S.sig=S.sig===d?0:d;$('bL').classList.toggle('on',S.sig<0);$('bR').classList.toggle('on',S.sig>0)}
+document.querySelectorAll('#gear .b').forEach(b=>b.onclick=()=>setGear(b.dataset.g));
+function setGear(g){if(S.v>2&&(g==='R'||g==='P'))return toast('Önce dur!');S.gear=g;document.querySelectorAll('#gear .b').forEach(b=>b.classList.toggle('on',b.dataset.g===g))}
+document.querySelectorAll('#cam .b').forEach(b=>b.onclick=()=>setCam(+b.dataset.c));
+function setCam(i){S.cam=i;document.querySelectorAll('#cam .b').forEach(b=>b.classList.toggle('on',+b.dataset.c===i))}
+const hold=(id,k)=>{const e=$(id);['pointerdown'].forEach(ev=>e.addEventListener(ev,()=>K[k]=1));['pointerup','pointerleave','pointercancel'].forEach(ev=>e.addEventListener(ev,()=>K[k]=0))};hold('gas','gas');hold('brk','brk');
+// steering wheel drag
+let drag=null;$('wheel').addEventListener('pointerdown',e=>{drag=e.clientX;$('wheel').setPointerCapture(e.pointerId)});
+$('wheel').addEventListener('pointermove',e=>{if(drag!==null)S.steer=Math.max(-1,Math.min(1,(e.clientX-drag)/50))});
+['pointerup','pointercancel'].forEach(ev=>$('wheel').addEventListener(ev,()=>{drag=null;S.steer=0}));
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=1;if(k===' ')S.hand=!S.hand;if(k==='q')sig(-1);if(k==='e')sig(1);if(k==='l')$('bLt').click();if(k==='v')$('bWip').click();if(k==='h')beep(1);if(k==='c')setCam((S.cam+1)%3);if(k==='1')setGear('P');if(k==='2')setGear('R');if(k==='3')setGear('N');if(k==='4')setGear('D');if(k==='p')$('bPause').click()});
+addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
+// audio
+let AC;function beep(t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!t)return;const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.value=t===1?330:880;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(t===1?.5:.2))}catch(e){}}
+// ---------- route events ----------
+const EVENTS=[
+{at:.03,t:'DÖNÜŞ YAKLAŞIYOR',n:'KESKİN SAĞA DÖNÜŞ',lim:100,z:'Otoyol'},
+{at:.10,t:'KAVŞAK / ÇIKIŞ',n:'ESKİ GEÇİT VİRAJLARI',lim:100,z:'Bölge İçi'},
+{at:.22,t:'DİNLENME TESİSİ',n:'MOLA NOKTASI',lim:50,z:'Tesis'},
+{at:.40,t:'TÜNEL',n:'TÜNEL HIZLI HAT',lim:80,z:'Tünel'},
+{at:.60,t:'ÜCRETLİ GEÇİŞ',n:'KÖPRÜ GİŞESİ',lim:60,z:'Gişe'},
+{at:.85,t:'VARIŞ',n:'ANTALYA OTOGAR',lim:50,z:'Şehir'}];
+const MSG=['Camlardaki buğuyu gidermek için klimayı açın','Bu otobüste WiFi özelliği yoktur. Garajdan satın alabilirsin.','Yolcular ikram istiyor','Sinyal vermeden şerit değiştirdin!','Hız limitini aşıyorsun!'];
+let evI=-1,msgT=0;
+// ---------- loop ----------
+let last=performance.now(),wiper=0;
+function update(dt){S.t+=dt;
+const up=K.w||K.arrowup||K.gas,dn=K.s||K.arrowdown||K.brk;
+S.gas+=((up?1:0)-S.gas)*Math.min(1,dt*4);S.brk+=((dn?1:0)-S.brk)*Math.min(1,dt*6);
+let st=S.steer;if(K.a||K.arrowleft)st=-1;if(K.d||K.arrowright)st=1;
+let a=0,ms=S.gear==='R'?-6:S.gear==='D'?33:0;
+if(S.gear==='D'||S.gear==='R'){a=S.gas*(S.gear==='R'?2:4.5)*(1-Math.abs(S.v)/ (ms||1))*(S.gear==='R'?-1:1)}
+a-=Math.sign(S.v)*(S.brk*14+(S.ret?2.5:0)+.4+S.v*S.v*.0009+(S.gear==='N'||S.gear==='P'?.5:0));
+if(S.hand||S.gear==='P')a-=Math.sign(S.v)*12;
+const ov=S.v;S.v+=a*dt;if(ov*S.v<0&&!S.gas)S.v=0;if(Math.abs(S.v)<.05&&!S.gas)S.v=0;
+const kmh=Math.abs(S.v)*3.6;
+S.ang-=st*Math.min(1,Math.abs(S.v)/6)*.45*dt*(S.v>=0?1:-1)*(1-Math.min(.6,kmh/200));
+// local forward direction (-Z at ang=0)
+S.x+=Math.sin(S.ang)*-S.v*dt*-1;S.z-=Math.cos(S.ang)*S.v*dt;
+// keep on-road: soft push back from grass
+const rx=roadX(S.z),lat=S.x-rx,half=LW*LANES+2.5;
+if(Math.abs(lat)>half){S.v*=1-dt*2;S.x-=Math.sign(lat)*(Math.abs(lat)-half)*dt*2;if(!S.off){S.off=1;toast('Yoldan çıktın! Yavaşla')}}else S.off=0;
+S.dist+=Math.abs(S.v)*dt/1000;S.fuel=Math.max(0,97-S.dist*.07);
+// bus mesh
+bus.position.set(S.x,0,S.z);bus.rotation.y=-S.ang;
+brkL.material.color.setHex(S.brk>.1||S.hand?0xff1010:0x550808);
+const bl=Math.floor(S.t*2.5)%2===0;sigL.visible=(S.sig<0||S.hz)&&bl;sigR.visible=(S.sig>0||S.hz)&&bl;
+// auto-cancel signal after turn
+if(S.sig&&Math.abs(st)>.5)S.sigT=S.t;
+// traffic
+let near=999;
+for(const c of TR){const u=c.userData;const tx=roadX(u.z);u.z-=u.sp/3.6*dt*(c===TR[0]?1:1);
+// loop traffic around player
+if(u.z>S.z+40)u.z=S.z-500-Math.random()*200;if(u.z<S.z-700)u.z=S.z+30;
+// slow to avoid bus ahead
+const dz=S.z-u.z;
+c.position.set(roadX(u.z)+laneX(u.lane),0,u.z);const nz=roadX(u.z-3)-roadX(u.z);c.rotation.y=Math.atan2(-nz,3);
+const dx=Math.abs(c.position.x-S.x);
+if(dz>-8&&dz<8&&dx<2.5){const rel=Math.abs(S.v-u.sp/3.6);if(rel>3&&!u.hit){u.hit=1;S.v*=.4;toast('Çarpışma! Dikkat et');navigator.vibrate&&navigator.vibrate(120)}}else u.hit=0;
+if(dx<3&&u.z<S.z-4)near=Math.min(near,S.z-u.z-4)}
+// events
+const prog=S.dist/S.total;let ei=-1;EVENTS.forEach((e,i)=>{if(prog>=e.at-.02)ei=i});
+if(ei!==evI&&ei>=0){evI=ei;const e=EVENTS[ei];$('exT').textContent=e.t;$('exN').textContent=e.n;$('lim').textContent=e.lim;$('zone').textContent=e.z;toast(e.t+': '+e.n)}
+$('exD').textContent=Math.max(0,Math.round((EVENTS[Math.max(0,evI+1)%EVENTS.length].at-prog)*S.total*1000));
+// messages & ikram
+msgT-=dt;if(msgT<=0&&S.started){msgT=25+Math.random()*20;const m=MSG[(Math.random()*3)|0];toast(m,4500);if(m.includes('ikram')){$('ikram').style.display='block';$('ikN').textContent=(1+(Math.random()*3|0))+' Talep'}}
+if(Math.random()<.002)$('ikram').style.display=$('ikram').style.display==='block'?'none':'block';
+// speed limit warn
+const lim=+$('lim').textContent;$('kmh').style.color=kmh>lim+5?'#e5384f':'#fff';
+// camera
+const fwd=new THREE.Vector3(Math.sin(S.ang),0,-Math.cos(S.ang));
+const sm=(v,t,k)=>v+(t-v)*Math.min(1,dt*k);
+let tp,lk;
+if(S.cam===0){tp=new THREE.Vector3(S.x-fwd.x*22,13,S.z-fwd.z*22);lk=new THREE.Vector3(S.x+fwd.x*18,2,S.z+fwd.z*18)}
+else if(S.cam===1){tp=new THREE.Vector3(S.x+fwd.x*3+fwd.z*.7,3.6,S.z+fwd.z*3-fwd.x*.7);lk=new THREE.Vector3(S.x+fwd.x*40,2.8,S.z+fwd.z*40)}
+else{const t=S.t*.08;tp=new THREE.Vector3(S.x+Math.cos(t)*24,6,S.z+Math.sin(t)*24);lk=new THREE.Vector3(S.x,2,S.z)}
+cam.position.lerp(tp,Math.min(1,dt*(S.cam===1?20:5)));cam.lookAt(lk);
+// rain follow
+if(S.rain){rain.position.set(cam.position.x,0,cam.position.z);const p=rg.attributes.position.array;for(let i=0;i<RN;i++){p[i*3+1]-=30*dt;if(p[i*3+1]<0)p[i*3+1]=25}rg.attributes.position.needsUpdate=true}
+placeRoad(S.z);placeScen(S.z);
+taxis.forEach(t=>t.visible=S.z>-140);stop.visible=S.z>-140;
+// HUD
+$('kmh').textContent=Math.round(kmh);
+const rpm=Math.round(700+Math.min(1,kmh/110)*1400*(S.gear==='D'?1:.3)+S.gas*300);
+const gearN=S.gear==='D'?Math.min(6,1+Math.floor(kmh/20)):0;
+$('gr').textContent=`${S.gear}${S.gear==='D'?' · '+gearN:''} · ${rpm} RPM`;
+$('rem').textContent=Math.max(0,(S.total-S.dist)).toFixed(0)+' km';$('rng').textContent=Math.round(S.fuel*8.4);
+$('fuel').textContent='%'+Math.round(S.fuel);$('fb').style.width=S.fuel+'%';
+const ang=Math.round((st+0)*450);$('deg').textContent=ang+'°';$('wheel').style.transform=`rotate(${ang*.6}deg)`;
+$('trN').textContent='('+TR.length+' Araç)';
+$('trS').textContent=near<35?'Önünde araç var · mesafe '+Math.round(near)+' m':'Yol güvenli · Aktif tehlike yok';$('trS').style.color=near<35?'#f5b53d':'#3ddc97';
+if(prog>=1){toast('Antalya\'ya vardın! Yolcular teşekkür ediyor.',8000);S.dist=0}
+}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.started&&!S.paused)update(dt);else placeRoad(S.z),placeScen(S.z),(cam.position.set(S.x,13,S.z+22),cam.lookAt(S.x,2,S.z-18));R.render(scene,cam);requestAnimationFrame(loop)}
+bus.position.set(0,0,0);requestAnimationFrame(loop);
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+</script></body></html>

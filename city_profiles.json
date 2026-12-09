@@ -1,0 +1,8588 @@
+{
+  "adana": {
+    "id": "adana",
+    "region": "akdeniz",
+    "gridAngle": 1.308,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "adana-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.0,
+            "d": 18.6,
+            "h": 17.4,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.35
+          },
+          {
+            "w": 13.8,
+            "d": 16.7,
+            "h": 12.3,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.14
+          },
+          {
+            "w": 20.5,
+            "d": 19.0,
+            "h": 21.3,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.27
+          }
+        ]
+      },
+      {
+        "name": "adana-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.6,
+            "d": 11.8,
+            "h": 7.4,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.32
+          },
+          {
+            "w": 8.6,
+            "d": 10.1,
+            "h": 5.1,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.21
+          },
+          {
+            "w": 10.9,
+            "d": 8.5,
+            "h": 5.3,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.41
+          }
+        ]
+      },
+      {
+        "name": "adana-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.4,
+            "d": 41.6,
+            "h": 8.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.85
+          },
+          {
+            "w": 36.5,
+            "d": 43.2,
+            "h": 8.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.78
+          }
+        ]
+      }
+    ]
+  },
+  "adiyaman": {
+    "id": "adiyaman",
+    "region": "guneydogu",
+    "gridAngle": 1.881,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "adiyaman-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.1,
+            "d": 13.6,
+            "h": 12.5,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.64
+          },
+          {
+            "w": 18.3,
+            "d": 16.2,
+            "h": 12.2,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.53
+          },
+          {
+            "w": 21.8,
+            "d": 18.6,
+            "h": 6.9,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "name": "adiyaman-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.1,
+            "d": 10.3,
+            "h": 6.9,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.13
+          },
+          {
+            "w": 10.1,
+            "d": 11.4,
+            "h": 6.7,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.63
+          },
+          {
+            "w": 7.6,
+            "d": 11.7,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.19
+          }
+        ]
+      },
+      {
+        "name": "adiyaman-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 34.8,
+            "d": 34.8,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.22
+          },
+          {
+            "w": 28.3,
+            "d": 39.3,
+            "h": 11.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.15
+          }
+        ]
+      }
+    ]
+  },
+  "afyonkarahisar": {
+    "id": "afyonkarahisar",
+    "region": "ege",
+    "gridAngle": 0.239,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "afyonkarahisar-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.1,
+            "d": 16.7,
+            "h": 16.4,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.52
+          },
+          {
+            "w": 19.1,
+            "d": 17.6,
+            "h": 13.7,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.36
+          },
+          {
+            "w": 14.4,
+            "d": 19.7,
+            "h": 21.7,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.36
+          }
+        ]
+      },
+      {
+        "name": "afyonkarahisar-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.5,
+            "d": 8.2,
+            "h": 4.2,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.05
+          },
+          {
+            "w": 10.5,
+            "d": 8.0,
+            "h": 4.7,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.1
+          },
+          {
+            "w": 10.1,
+            "d": 10.4,
+            "h": 4.1,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "name": "afyonkarahisar-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 39.3,
+            "d": 37.8,
+            "h": 9.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.11
+          },
+          {
+            "w": 37.3,
+            "d": 39.6,
+            "h": 10.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.38
+          }
+        ]
+      }
+    ]
+  },
+  "agri": {
+    "id": "agri",
+    "region": "dogu",
+    "gridAngle": 1.612,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "agri-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.1,
+            "d": 17.5,
+            "h": 6.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.55
+          },
+          {
+            "w": 18.9,
+            "d": 12.4,
+            "h": 12.7,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.47
+          },
+          {
+            "w": 18.2,
+            "d": 16.1,
+            "h": 15.5,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.32
+          }
+        ]
+      },
+      {
+        "name": "agri-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.6,
+            "d": 9.6,
+            "h": 4.3,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.02
+          },
+          {
+            "w": 11.6,
+            "d": 10.0,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.15
+          },
+          {
+            "w": 10.6,
+            "d": 9.1,
+            "h": 5.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.35
+          }
+        ]
+      },
+      {
+        "name": "agri-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 25.6,
+            "d": 41.9,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.23
+          },
+          {
+            "w": 28.3,
+            "d": 38.3,
+            "h": 10.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.33
+          }
+        ]
+      }
+    ]
+  },
+  "amasya": {
+    "id": "amasya",
+    "region": "karadeniz",
+    "gridAngle": 1.737,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2522,
+    "centerCount": 662,
+    "roadDensity": 0.7,
+    "roadSpacing": 28,
+    "heightScale": 1.41,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "amasya-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.6,
+            "d": 19.6,
+            "h": 10.5,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.65
+          },
+          {
+            "w": 16.6,
+            "d": 13.3,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.97
+          },
+          {
+            "w": 20.5,
+            "d": 18.2,
+            "h": 12.6,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.23
+          }
+        ]
+      },
+      {
+        "name": "amasya-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.4,
+            "d": 11.7,
+            "h": 4.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.23
+          },
+          {
+            "w": 10.2,
+            "d": 12.0,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.33
+          },
+          {
+            "w": 11.7,
+            "d": 11.0,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.64
+          }
+        ]
+      },
+      {
+        "name": "amasya-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.2,
+            "d": 42.2,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.98
+          },
+          {
+            "w": 27.7,
+            "d": 39.1,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.89
+          }
+        ]
+      }
+    ]
+  },
+  "ankara": {
+    "id": "ankara",
+    "region": "ic_anadolu",
+    "gridAngle": 1.89,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "ankara-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.2,
+            "d": 17.6,
+            "h": 14.9,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.64
+          },
+          {
+            "w": 17.7,
+            "d": 15.1,
+            "h": 12.5,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.33
+          },
+          {
+            "w": 21.7,
+            "d": 14.3,
+            "h": 13.2,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.87
+          }
+        ]
+      },
+      {
+        "name": "ankara-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.9,
+            "d": 10.9,
+            "h": 4.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.9
+          },
+          {
+            "w": 10.2,
+            "d": 8.1,
+            "h": 6.9,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.26
+          },
+          {
+            "w": 11.8,
+            "d": 10.8,
+            "h": 8.4,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.35
+          }
+        ]
+      },
+      {
+        "name": "ankara-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 34.0,
+            "d": 30.2,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.59
+          },
+          {
+            "w": 25.5,
+            "d": 49.5,
+            "h": 10.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.38
+          }
+        ]
+      }
+    ]
+  },
+  "antalya": {
+    "id": "antalya",
+    "region": "akdeniz",
+    "gridAngle": 1.844,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "antalya-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.4,
+            "d": 18.1,
+            "h": 20.2,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.18
+          },
+          {
+            "w": 17.0,
+            "d": 14.9,
+            "h": 12.1,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.48
+          },
+          {
+            "w": 16.4,
+            "d": 16.3,
+            "h": 10.9,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.57
+          }
+        ]
+      },
+      {
+        "name": "antalya-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.8,
+            "d": 10.8,
+            "h": 6.5,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.52
+          },
+          {
+            "w": 11.3,
+            "d": 11.6,
+            "h": 7.6,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.72
+          },
+          {
+            "w": 10.6,
+            "d": 8.7,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "name": "antalya-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 38.4,
+            "d": 33.7,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.75
+          },
+          {
+            "w": 31.1,
+            "d": 36.6,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.57
+          }
+        ]
+      }
+    ]
+  },
+  "artvin": {
+    "id": "artvin",
+    "region": "karadeniz",
+    "gridAngle": 0.862,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2321,
+    "centerCount": 587,
+    "roadDensity": 0.65,
+    "roadSpacing": 28,
+    "heightScale": 1.31,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "artvin-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 17.7,
+            "d": 19.4,
+            "h": 6.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.57
+          },
+          {
+            "w": 17.1,
+            "d": 15.8,
+            "h": 12.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.34
+          },
+          {
+            "w": 16.7,
+            "d": 14.6,
+            "h": 15.8,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.21
+          }
+        ]
+      },
+      {
+        "name": "artvin-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.5,
+            "d": 10.3,
+            "h": 8.4,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.05
+          },
+          {
+            "w": 9.2,
+            "d": 9.6,
+            "h": 5.1,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.94
+          },
+          {
+            "w": 9.8,
+            "d": 11.5,
+            "h": 4.4,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.49
+          }
+        ]
+      },
+      {
+        "name": "artvin-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.0,
+            "d": 30.3,
+            "h": 11.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.93
+          },
+          {
+            "w": 31.2,
+            "d": 39.8,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.1
+          }
+        ]
+      }
+    ]
+  },
+  "aydin": {
+    "id": "aydin",
+    "region": "ege",
+    "gridAngle": 1.674,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "aydin-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.0,
+            "d": 13.5,
+            "h": 20.6,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.75
+          },
+          {
+            "w": 13.7,
+            "d": 14.2,
+            "h": 12.6,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.63
+          },
+          {
+            "w": 21.2,
+            "d": 12.0,
+            "h": 17.6,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.9
+          }
+        ]
+      },
+      {
+        "name": "aydin-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.8,
+            "d": 9.3,
+            "h": 6.0,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.53
+          },
+          {
+            "w": 11.3,
+            "d": 9.7,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.53
+          },
+          {
+            "w": 7.3,
+            "d": 9.0,
+            "h": 6.6,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.08
+          }
+        ]
+      },
+      {
+        "name": "aydin-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.2,
+            "d": 47.7,
+            "h": 11.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.09
+          },
+          {
+            "w": 26.7,
+            "d": 40.7,
+            "h": 8.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.26
+          }
+        ]
+      }
+    ]
+  },
+  "balikesir": {
+    "id": "balikesir",
+    "region": "marmara",
+    "gridAngle": 2.595,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "balikesir-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.5,
+            "d": 13.4,
+            "h": 40.7,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.93
+          },
+          {
+            "w": 15.9,
+            "d": 13.5,
+            "h": 52.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.59
+          },
+          {
+            "w": 16.1,
+            "d": 18.5,
+            "h": 52.8,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.09
+          }
+        ]
+      },
+      {
+        "name": "balikesir-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.5,
+            "d": 8.8,
+            "h": 9.5,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.21
+          },
+          {
+            "w": 7.8,
+            "d": 9.4,
+            "h": 6.4,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.56
+          },
+          {
+            "w": 11.5,
+            "d": 9.1,
+            "h": 8.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.07
+          }
+        ]
+      },
+      {
+        "name": "balikesir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.0,
+            "d": 41.3,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.19
+          },
+          {
+            "w": 34.9,
+            "d": 46.6,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.67
+          }
+        ]
+      }
+    ]
+  },
+  "bilecik": {
+    "id": "bilecik",
+    "region": "marmara",
+    "gridAngle": 2.525,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2405,
+    "centerCount": 619,
+    "roadDensity": 0.67,
+    "roadSpacing": 28,
+    "heightScale": 1.35,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bilecik-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.8,
+            "d": 19.3,
+            "h": 53.3,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.73
+          },
+          {
+            "w": 21.7,
+            "d": 13.5,
+            "h": 33.6,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.95
+          },
+          {
+            "w": 12.5,
+            "d": 19.1,
+            "h": 50.2,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.4
+          }
+        ]
+      },
+      {
+        "name": "bilecik-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.8,
+            "d": 10.4,
+            "h": 12.0,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.69
+          },
+          {
+            "w": 10.1,
+            "d": 9.2,
+            "h": 9.1,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.07
+          },
+          {
+            "w": 9.9,
+            "d": 11.5,
+            "h": 9.8,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.74
+          }
+        ]
+      },
+      {
+        "name": "bilecik-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.8,
+            "d": 48.4,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.59
+          },
+          {
+            "w": 32.4,
+            "d": 43.0,
+            "h": 10.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.84
+          }
+        ]
+      }
+    ]
+  },
+  "bingol": {
+    "id": "bingol",
+    "region": "dogu",
+    "gridAngle": 1.88,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2473,
+    "centerCount": 644,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.39,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bingol-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.4,
+            "d": 15.9,
+            "h": 13.1,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.38
+          },
+          {
+            "w": 17.5,
+            "d": 17.0,
+            "h": 15.1,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.46
+          },
+          {
+            "w": 17.3,
+            "d": 15.8,
+            "h": 10.2,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.67
+          }
+        ]
+      },
+      {
+        "name": "bingol-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.9,
+            "d": 8.4,
+            "h": 5.8,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.62
+          },
+          {
+            "w": 8.4,
+            "d": 11.8,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.1
+          },
+          {
+            "w": 9.2,
+            "d": 8.7,
+            "h": 3.1,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.67
+          }
+        ]
+      },
+      {
+        "name": "bingol-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.3,
+            "d": 41.6,
+            "h": 9.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.22
+          },
+          {
+            "w": 27.9,
+            "d": 37.2,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.61
+          }
+        ]
+      }
+    ]
+  },
+  "bitlis": {
+    "id": "bitlis",
+    "region": "dogu",
+    "gridAngle": 0.756,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2540,
+    "centerCount": 669,
+    "roadDensity": 0.7,
+    "roadSpacing": 28,
+    "heightScale": 1.42,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bitlis-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.2,
+            "d": 14.4,
+            "h": 13.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.31
+          },
+          {
+            "w": 18.8,
+            "d": 14.2,
+            "h": 7.7,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.25
+          },
+          {
+            "w": 14.6,
+            "d": 14.5,
+            "h": 12.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.61
+          }
+        ]
+      },
+      {
+        "name": "bitlis-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.9,
+            "d": 8.7,
+            "h": 6.1,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.94
+          },
+          {
+            "w": 11.2,
+            "d": 10.0,
+            "h": 6.5,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.79
+          },
+          {
+            "w": 11.6,
+            "d": 8.0,
+            "h": 4.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.11
+          }
+        ]
+      },
+      {
+        "name": "bitlis-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 27.0,
+            "d": 48.7,
+            "h": 9.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.32
+          },
+          {
+            "w": 39.2,
+            "d": 44.5,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.22
+          }
+        ]
+      }
+    ]
+  },
+  "bolu": {
+    "id": "bolu",
+    "region": "karadeniz",
+    "gridAngle": 2.131,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2513,
+    "centerCount": 659,
+    "roadDensity": 0.7,
+    "roadSpacing": 28,
+    "heightScale": 1.41,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bolu-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.6,
+            "d": 14.4,
+            "h": 11.9,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.35
+          },
+          {
+            "w": 19.6,
+            "d": 19.6,
+            "h": 13.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.6
+          },
+          {
+            "w": 16.3,
+            "d": 13.2,
+            "h": 14.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.13
+          }
+        ]
+      },
+      {
+        "name": "bolu-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.2,
+            "d": 10.7,
+            "h": 5.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.56
+          },
+          {
+            "w": 9.3,
+            "d": 10.9,
+            "h": 8.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.56
+          },
+          {
+            "w": 7.3,
+            "d": 9.7,
+            "h": 5.8,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.45
+          }
+        ]
+      },
+      {
+        "name": "bolu-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 34.8,
+            "d": 36.6,
+            "h": 12.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.54
+          },
+          {
+            "w": 37.9,
+            "d": 44.7,
+            "h": 9.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  "burdur": {
+    "id": "burdur",
+    "region": "akdeniz",
+    "gridAngle": 2.709,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2473,
+    "centerCount": 644,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.39,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "burdur-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.7,
+            "d": 18.6,
+            "h": 20.2,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.69
+          },
+          {
+            "w": 19.6,
+            "d": 17.4,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.45
+          },
+          {
+            "w": 15.5,
+            "d": 19.2,
+            "h": 16.2,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.24
+          }
+        ]
+      },
+      {
+        "name": "burdur-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.5,
+            "d": 11.5,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.53
+          },
+          {
+            "w": 9.5,
+            "d": 11.8,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.58
+          },
+          {
+            "w": 8.4,
+            "d": 9.6,
+            "h": 6.0,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.13
+          }
+        ]
+      },
+      {
+        "name": "burdur-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 39.8,
+            "d": 39.2,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.42
+          },
+          {
+            "w": 30.9,
+            "d": 36.7,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.38
+          }
+        ]
+      }
+    ]
+  },
+  "bursa": {
+    "id": "bursa",
+    "region": "marmara",
+    "gridAngle": 0.756,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bursa-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 17.9,
+            "d": 15.3,
+            "h": 26.9,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.25
+          },
+          {
+            "w": 18.5,
+            "d": 17.2,
+            "h": 54.2,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.74
+          },
+          {
+            "w": 18.6,
+            "d": 18.5,
+            "h": 35.8,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.47
+          }
+        ]
+      },
+      {
+        "name": "bursa-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.0,
+            "d": 10.7,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.84
+          },
+          {
+            "w": 8.7,
+            "d": 8.3,
+            "h": 11.2,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.92
+          },
+          {
+            "w": 8.5,
+            "d": 11.3,
+            "h": 6.6,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "name": "bursa-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 31.5,
+            "d": 43.9,
+            "h": 11.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.04
+          },
+          {
+            "w": 31.7,
+            "d": 36.1,
+            "h": 11.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.06
+          }
+        ]
+      }
+    ]
+  },
+  "canakkale": {
+    "id": "canakkale",
+    "region": "marmara",
+    "gridAngle": 1.594,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "canakkale-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 17.4,
+            "d": 12.8,
+            "h": 19.5,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.16
+          },
+          {
+            "w": 12.6,
+            "d": 18.2,
+            "h": 22.4,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.57
+          },
+          {
+            "w": 20.6,
+            "d": 13.9,
+            "h": 52.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.84
+          }
+        ]
+      },
+      {
+        "name": "canakkale-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.7,
+            "d": 9.1,
+            "h": 10.7,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.29
+          },
+          {
+            "w": 10.3,
+            "d": 9.1,
+            "h": 7.1,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.22
+          },
+          {
+            "w": 10.0,
+            "d": 8.9,
+            "h": 7.5,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.11
+          }
+        ]
+      },
+      {
+        "name": "canakkale-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.9,
+            "d": 39.7,
+            "h": 8.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.46
+          },
+          {
+            "w": 37.4,
+            "d": 43.2,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.98
+          }
+        ]
+      }
+    ]
+  },
+  "cankiri": {
+    "id": "cankiri",
+    "region": "ic_anadolu",
+    "gridAngle": 2.209,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2363,
+    "centerCount": 603,
+    "roadDensity": 0.66,
+    "roadSpacing": 28,
+    "heightScale": 1.33,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "cankiri-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.3,
+            "d": 13.6,
+            "h": 9.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.6
+          },
+          {
+            "w": 21.5,
+            "d": 17.8,
+            "h": 18.6,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.78
+          },
+          {
+            "w": 13.5,
+            "d": 12.4,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.56
+          }
+        ]
+      },
+      {
+        "name": "cankiri-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.6,
+            "d": 10.7,
+            "h": 6.5,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.14
+          },
+          {
+            "w": 8.1,
+            "d": 10.4,
+            "h": 5.9,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.68
+          },
+          {
+            "w": 9.2,
+            "d": 11.3,
+            "h": 4.6,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.69
+          }
+        ]
+      },
+      {
+        "name": "cankiri-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 38.3,
+            "d": 32.9,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.46
+          },
+          {
+            "w": 25.2,
+            "d": 30.3,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.72
+          }
+        ]
+      }
+    ]
+  },
+  "corum": {
+    "id": "corum",
+    "region": "ic_anadolu",
+    "gridAngle": 0.117,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "corum-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 12.5,
+            "d": 16.3,
+            "h": 15.6,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.99
+          },
+          {
+            "w": 21.5,
+            "d": 18.4,
+            "h": 19.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.39
+          },
+          {
+            "w": 15.7,
+            "d": 12.4,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.03
+          }
+        ]
+      },
+      {
+        "name": "corum-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.5,
+            "d": 9.4,
+            "h": 4.4,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.06
+          },
+          {
+            "w": 8.3,
+            "d": 8.3,
+            "h": 7.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.6
+          },
+          {
+            "w": 8.7,
+            "d": 11.1,
+            "h": 6.4,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.3
+          }
+        ]
+      },
+      {
+        "name": "corum-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 32.6,
+            "d": 49.0,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.86
+          },
+          {
+            "w": 26.3,
+            "d": 44.7,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.1
+          }
+        ]
+      }
+    ]
+  },
+  "denizli": {
+    "id": "denizli",
+    "region": "ege",
+    "gridAngle": 0.917,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "denizli-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 12.6,
+            "d": 13.3,
+            "h": 20.5,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.62
+          },
+          {
+            "w": 15.3,
+            "d": 14.7,
+            "h": 16.6,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.11
+          },
+          {
+            "w": 21.1,
+            "d": 18.3,
+            "h": 21.9,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.54
+          }
+        ]
+      },
+      {
+        "name": "denizli-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.5,
+            "d": 11.0,
+            "h": 7.3,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.9
+          },
+          {
+            "w": 8.8,
+            "d": 8.3,
+            "h": 5.5,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.87
+          },
+          {
+            "w": 8.3,
+            "d": 8.6,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.41
+          }
+        ]
+      },
+      {
+        "name": "denizli-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.5,
+            "d": 47.8,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.07
+          },
+          {
+            "w": 30.9,
+            "d": 41.6,
+            "h": 8.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.17
+          }
+        ]
+      }
+    ]
+  },
+  "diyarbakir": {
+    "id": "diyarbakir",
+    "region": "guneydogu",
+    "gridAngle": 0.112,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "diyarbakir-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 15.9,
+            "d": 18.2,
+            "h": 9.2,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.5
+          },
+          {
+            "w": 16.6,
+            "d": 17.7,
+            "h": 10.2,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.22
+          },
+          {
+            "w": 13.8,
+            "d": 12.2,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.02
+          }
+        ]
+      },
+      {
+        "name": "diyarbakir-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.0,
+            "d": 10.9,
+            "h": 6.5,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.78
+          },
+          {
+            "w": 7.3,
+            "d": 11.7,
+            "h": 4.6,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.64
+          },
+          {
+            "w": 7.4,
+            "d": 9.8,
+            "h": 6.5,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.14
+          }
+        ]
+      },
+      {
+        "name": "diyarbakir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.8,
+            "d": 39.8,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.35
+          },
+          {
+            "w": 26.7,
+            "d": 49.9,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.85
+          }
+        ]
+      }
+    ]
+  },
+  "duzce": {
+    "id": "duzce",
+    "region": "karadeniz",
+    "gridAngle": 2.658,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2581,
+    "centerCount": 684,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.44,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "duzce-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.9,
+            "d": 16.0,
+            "h": 7.6,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.03
+          },
+          {
+            "w": 17.7,
+            "d": 18.6,
+            "h": 10.0,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.77
+          },
+          {
+            "w": 13.5,
+            "d": 14.8,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.21
+          }
+        ]
+      },
+      {
+        "name": "duzce-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.3,
+            "d": 10.4,
+            "h": 7.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.88
+          },
+          {
+            "w": 8.9,
+            "d": 8.4,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.01
+          },
+          {
+            "w": 10.6,
+            "d": 8.8,
+            "h": 5.9,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.19
+          }
+        ]
+      },
+      {
+        "name": "duzce-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.0,
+            "d": 34.2,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.76
+          },
+          {
+            "w": 33.4,
+            "d": 38.6,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.8
+          }
+        ]
+      }
+    ]
+  },
+  "edirne": {
+    "id": "edirne",
+    "region": "marmara",
+    "gridAngle": 1.011,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2588,
+    "centerCount": 687,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.44,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "edirne-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.4,
+            "d": 18.5,
+            "h": 43.1,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.52
+          },
+          {
+            "w": 13.2,
+            "d": 15.7,
+            "h": 26.5,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.62
+          },
+          {
+            "w": 15.0,
+            "d": 14.9,
+            "h": 18.1,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.82
+          }
+        ]
+      },
+      {
+        "name": "edirne-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.8,
+            "d": 8.4,
+            "h": 7.9,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.16
+          },
+          {
+            "w": 10.6,
+            "d": 10.4,
+            "h": 11.2,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.24
+          },
+          {
+            "w": 10.3,
+            "d": 11.0,
+            "h": 10.2,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.87
+          }
+        ]
+      },
+      {
+        "name": "edirne-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 36.8,
+            "d": 43.4,
+            "h": 9.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.65
+          },
+          {
+            "w": 26.4,
+            "d": 30.8,
+            "h": 11.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.86
+          }
+        ]
+      }
+    ]
+  },
+  "elazig": {
+    "id": "elazig",
+    "region": "dogu",
+    "gridAngle": 0.774,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "elazig-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.5,
+            "d": 14.7,
+            "h": 14.3,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.72
+          },
+          {
+            "w": 21.0,
+            "d": 16.9,
+            "h": 11.8,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.47
+          },
+          {
+            "w": 13.5,
+            "d": 13.4,
+            "h": 15.5,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "name": "elazig-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.5,
+            "d": 10.9,
+            "h": 3.3,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.96
+          },
+          {
+            "w": 11.8,
+            "d": 11.3,
+            "h": 4.0,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.55
+          },
+          {
+            "w": 7.1,
+            "d": 9.5,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.73
+          }
+        ]
+      },
+      {
+        "name": "elazig-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.3,
+            "d": 44.3,
+            "h": 8.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.76
+          },
+          {
+            "w": 32.6,
+            "d": 49.3,
+            "h": 9.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.07
+          }
+        ]
+      }
+    ]
+  },
+  "erzincan": {
+    "id": "erzincan",
+    "region": "dogu",
+    "gridAngle": 1.186,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2426,
+    "centerCount": 626,
+    "roadDensity": 0.68,
+    "roadSpacing": 28,
+    "heightScale": 1.36,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "erzincan-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.0,
+            "d": 15.2,
+            "h": 14.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.46
+          },
+          {
+            "w": 15.4,
+            "d": 16.5,
+            "h": 7.6,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.2
+          },
+          {
+            "w": 21.2,
+            "d": 19.8,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.06
+          }
+        ]
+      },
+      {
+        "name": "erzincan-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.9,
+            "d": 11.2,
+            "h": 6.4,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.2
+          },
+          {
+            "w": 7.3,
+            "d": 9.6,
+            "h": 6.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.51
+          },
+          {
+            "w": 9.1,
+            "d": 8.7,
+            "h": 5.7,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.76
+          }
+        ]
+      },
+      {
+        "name": "erzincan-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 25.2,
+            "d": 41.7,
+            "h": 9.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.54
+          },
+          {
+            "w": 35.7,
+            "d": 47.0,
+            "h": 11.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.82
+          }
+        ]
+      }
+    ]
+  },
+  "erzurum": {
+    "id": "erzurum",
+    "region": "dogu",
+    "gridAngle": 2.046,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "erzurum-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.2,
+            "d": 13.1,
+            "h": 13.0,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.28
+          },
+          {
+            "w": 15.5,
+            "d": 16.5,
+            "h": 13.6,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.6
+          },
+          {
+            "w": 21.5,
+            "d": 16.4,
+            "h": 12.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.28
+          }
+        ]
+      },
+      {
+        "name": "erzurum-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.8,
+            "d": 10.2,
+            "h": 5.9,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.78
+          },
+          {
+            "w": 8.3,
+            "d": 10.9,
+            "h": 4.7,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.77
+          },
+          {
+            "w": 11.0,
+            "d": 10.6,
+            "h": 5.6,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.79
+          }
+        ]
+      },
+      {
+        "name": "erzurum-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.2,
+            "d": 30.9,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.88
+          },
+          {
+            "w": 38.9,
+            "d": 41.0,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.55
+          }
+        ]
+      }
+    ]
+  },
+  "eskisehir": {
+    "id": "eskisehir",
+    "region": "ic_anadolu",
+    "gridAngle": 0.439,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "eskisehir-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.8,
+            "d": 14.7,
+            "h": 13.1,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.24
+          },
+          {
+            "w": 13.0,
+            "d": 17.2,
+            "h": 15.5,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.82
+          },
+          {
+            "w": 18.2,
+            "d": 17.6,
+            "h": 13.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.02
+          }
+        ]
+      },
+      {
+        "name": "eskisehir-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.8,
+            "d": 10.1,
+            "h": 6.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.72
+          },
+          {
+            "w": 7.1,
+            "d": 11.6,
+            "h": 4.5,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.72
+          },
+          {
+            "w": 7.7,
+            "d": 10.3,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.19
+          }
+        ]
+      },
+      {
+        "name": "eskisehir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 39.6,
+            "d": 30.4,
+            "h": 10.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.11
+          },
+          {
+            "w": 27.2,
+            "d": 32.9,
+            "h": 10.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.84
+          }
+        ]
+      }
+    ]
+  },
+  "gaziantep": {
+    "id": "gaziantep",
+    "region": "guneydogu",
+    "gridAngle": 1.584,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "gaziantep-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.6,
+            "d": 16.6,
+            "h": 14.1,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.33
+          },
+          {
+            "w": 15.2,
+            "d": 17.2,
+            "h": 12.5,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.73
+          },
+          {
+            "w": 14.4,
+            "d": 16.7,
+            "h": 15.8,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.74
+          }
+        ]
+      },
+      {
+        "name": "gaziantep-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.3,
+            "d": 10.0,
+            "h": 5.9,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.32
+          },
+          {
+            "w": 9.6,
+            "d": 9.7,
+            "h": 5.3,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.76
+          },
+          {
+            "w": 7.6,
+            "d": 11.4,
+            "h": 3.1,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "name": "gaziantep-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.6,
+            "d": 45.0,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.4
+          },
+          {
+            "w": 27.7,
+            "d": 38.0,
+            "h": 10.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.29
+          }
+        ]
+      }
+    ]
+  },
+  "giresun": {
+    "id": "giresun",
+    "region": "karadeniz",
+    "gridAngle": 0.856,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2617,
+    "centerCount": 697,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.46,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "giresun-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.1,
+            "d": 20.0,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.35
+          },
+          {
+            "w": 12.6,
+            "d": 17.4,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.49
+          },
+          {
+            "w": 15.9,
+            "d": 15.5,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.78
+          }
+        ]
+      },
+      {
+        "name": "giresun-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.1,
+            "d": 11.8,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.29
+          },
+          {
+            "w": 10.0,
+            "d": 8.4,
+            "h": 7.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.13
+          },
+          {
+            "w": 10.9,
+            "d": 11.6,
+            "h": 6.6,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "name": "giresun-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 29.7,
+            "d": 40.3,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.26
+          },
+          {
+            "w": 29.2,
+            "d": 37.4,
+            "h": 11.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.98
+          }
+        ]
+      }
+    ]
+  },
+  "gumushane": {
+    "id": "gumushane",
+    "region": "karadeniz",
+    "gridAngle": 0.576,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2312,
+    "centerCount": 584,
+    "roadDensity": 0.65,
+    "roadSpacing": 28,
+    "heightScale": 1.31,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "gumushane-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.9,
+            "d": 13.4,
+            "h": 14.8,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.41
+          },
+          {
+            "w": 16.3,
+            "d": 12.3,
+            "h": 13.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.35
+          },
+          {
+            "w": 20.3,
+            "d": 16.5,
+            "h": 17.6,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.27
+          }
+        ]
+      },
+      {
+        "name": "gumushane-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.7,
+            "d": 8.6,
+            "h": 7.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.98
+          },
+          {
+            "w": 10.4,
+            "d": 9.7,
+            "h": 6.7,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.48
+          },
+          {
+            "w": 8.0,
+            "d": 9.4,
+            "h": 6.3,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.21
+          }
+        ]
+      },
+      {
+        "name": "gumushane-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.8,
+            "d": 43.1,
+            "h": 8.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.35
+          },
+          {
+            "w": 38.7,
+            "d": 38.9,
+            "h": 9.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.75
+          }
+        ]
+      }
+    ]
+  },
+  "hakkari": {
+    "id": "hakkari",
+    "region": "dogu",
+    "gridAngle": 1.706,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2483,
+    "centerCount": 648,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.39,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "hakkari-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 12.1,
+            "d": 13.1,
+            "h": 10.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.03
+          },
+          {
+            "w": 19.6,
+            "d": 19.1,
+            "h": 15.5,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.41
+          },
+          {
+            "w": 21.3,
+            "d": 13.1,
+            "h": 7.9,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.42
+          }
+        ]
+      },
+      {
+        "name": "hakkari-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.2,
+            "d": 9.8,
+            "h": 4.0,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.78
+          },
+          {
+            "w": 9.2,
+            "d": 10.2,
+            "h": 4.7,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.68
+          },
+          {
+            "w": 10.5,
+            "d": 8.3,
+            "h": 6.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.56
+          }
+        ]
+      },
+      {
+        "name": "hakkari-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 29.4,
+            "d": 41.4,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.83
+          },
+          {
+            "w": 35.6,
+            "d": 39.9,
+            "h": 11.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.93
+          }
+        ]
+      }
+    ]
+  },
+  "hatay": {
+    "id": "hatay",
+    "region": "akdeniz",
+    "gridAngle": 0.87,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "hatay-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 12.6,
+            "d": 12.7,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.57
+          },
+          {
+            "w": 14.9,
+            "d": 19.4,
+            "h": 21.1,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.53
+          },
+          {
+            "w": 14.6,
+            "d": 13.7,
+            "h": 17.0,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.29
+          }
+        ]
+      },
+      {
+        "name": "hatay-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.4,
+            "d": 9.3,
+            "h": 5.4,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.59
+          },
+          {
+            "w": 11.6,
+            "d": 11.4,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.47
+          },
+          {
+            "w": 10.8,
+            "d": 10.5,
+            "h": 5.0,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.7
+          }
+        ]
+      },
+      {
+        "name": "hatay-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.4,
+            "d": 40.8,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.33
+          },
+          {
+            "w": 31.4,
+            "d": 37.1,
+            "h": 10.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.96
+          }
+        ]
+      }
+    ]
+  },
+  "isparta": {
+    "id": "isparta",
+    "region": "akdeniz",
+    "gridAngle": 2.945,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2610,
+    "centerCount": 695,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.46,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "isparta-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.9,
+            "d": 18.9,
+            "h": 20.4,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.41
+          },
+          {
+            "w": 15.3,
+            "d": 16.6,
+            "h": 15.3,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.03
+          },
+          {
+            "w": 20.9,
+            "d": 19.3,
+            "h": 19.4,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.66
+          }
+        ]
+      },
+      {
+        "name": "isparta-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.1,
+            "d": 10.6,
+            "h": 6.7,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.04
+          },
+          {
+            "w": 7.2,
+            "d": 11.4,
+            "h": 5.1,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.42
+          },
+          {
+            "w": 10.5,
+            "d": 11.4,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.22
+          }
+        ]
+      },
+      {
+        "name": "isparta-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 31.1,
+            "d": 49.7,
+            "h": 8.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.22
+          },
+          {
+            "w": 27.3,
+            "d": 40.4,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.54
+          }
+        ]
+      }
+    ]
+  },
+  "mersin": {
+    "id": "mersin",
+    "region": "akdeniz",
+    "gridAngle": 0.375,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "mersin-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 15.0,
+            "d": 19.2,
+            "h": 8.1,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.59
+          },
+          {
+            "w": 12.4,
+            "d": 13.1,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.09
+          },
+          {
+            "w": 15.0,
+            "d": 16.8,
+            "h": 16.2,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.01
+          }
+        ]
+      },
+      {
+        "name": "mersin-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.2,
+            "d": 11.5,
+            "h": 4.8,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.96
+          },
+          {
+            "w": 9.8,
+            "d": 9.8,
+            "h": 7.6,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.39
+          },
+          {
+            "w": 8.8,
+            "d": 11.9,
+            "h": 7.5,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.98
+          }
+        ]
+      },
+      {
+        "name": "mersin-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.6,
+            "d": 32.4,
+            "h": 11.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.78
+          },
+          {
+            "w": 35.3,
+            "d": 31.2,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.24
+          }
+        ]
+      }
+    ]
+  },
+  "istanbul": {
+    "id": "istanbul",
+    "region": "marmara",
+    "gridAngle": 0.877,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "istanbul-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.4,
+            "d": 12.4,
+            "h": 28.5,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.68
+          },
+          {
+            "w": 19.9,
+            "d": 19.6,
+            "h": 53.5,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.81
+          },
+          {
+            "w": 12.4,
+            "d": 13.9,
+            "h": 35.2,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.26
+          }
+        ]
+      },
+      {
+        "name": "istanbul-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.1,
+            "d": 9.7,
+            "h": 8.8,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.35
+          },
+          {
+            "w": 8.0,
+            "d": 10.1,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.08
+          },
+          {
+            "w": 10.7,
+            "d": 10.1,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.49
+          }
+        ]
+      },
+      {
+        "name": "istanbul-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 29.0,
+            "d": 45.0,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.29
+          },
+          {
+            "w": 28.8,
+            "d": 47.9,
+            "h": 10.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.06
+          }
+        ]
+      }
+    ]
+  },
+  "izmir": {
+    "id": "izmir",
+    "region": "ege",
+    "gridAngle": 0.411,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "izmir-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 15.4,
+            "d": 14.4,
+            "h": 14.0,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.2
+          },
+          {
+            "w": 21.7,
+            "d": 12.5,
+            "h": 10.5,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.91
+          },
+          {
+            "w": 15.8,
+            "d": 19.3,
+            "h": 19.5,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.25
+          }
+        ]
+      },
+      {
+        "name": "izmir-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.9,
+            "d": 10.4,
+            "h": 5.7,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.53
+          },
+          {
+            "w": 8.4,
+            "d": 9.3,
+            "h": 7.0,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.01
+          },
+          {
+            "w": 10.8,
+            "d": 9.1,
+            "h": 7.6,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.63
+          }
+        ]
+      },
+      {
+        "name": "izmir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 29.4,
+            "d": 30.1,
+            "h": 11.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.67
+          },
+          {
+            "w": 32.9,
+            "d": 32.7,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.11
+          }
+        ]
+      }
+    ]
+  },
+  "kars": {
+    "id": "kars",
+    "region": "dogu",
+    "gridAngle": 1.258,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2473,
+    "centerCount": 644,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.39,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kars-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.0,
+            "d": 16.1,
+            "h": 12.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.87
+          },
+          {
+            "w": 20.9,
+            "d": 13.3,
+            "h": 9.0,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.6
+          },
+          {
+            "w": 17.2,
+            "d": 15.7,
+            "h": 7.7,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.84
+          }
+        ]
+      },
+      {
+        "name": "kars-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.4,
+            "d": 8.2,
+            "h": 6.6,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.53
+          },
+          {
+            "w": 10.2,
+            "d": 8.5,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.85
+          },
+          {
+            "w": 10.0,
+            "d": 11.2,
+            "h": 5.6,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.48
+          }
+        ]
+      },
+      {
+        "name": "kars-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 31.6,
+            "d": 46.7,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.32
+          },
+          {
+            "w": 33.7,
+            "d": 39.4,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.5
+          }
+        ]
+      }
+    ]
+  },
+  "kastamonu": {
+    "id": "kastamonu",
+    "region": "karadeniz",
+    "gridAngle": 1.867,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2557,
+    "centerCount": 675,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.43,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kastamonu-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.4,
+            "d": 15.1,
+            "h": 15.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.63
+          },
+          {
+            "w": 17.8,
+            "d": 17.1,
+            "h": 14.8,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.6
+          },
+          {
+            "w": 19.3,
+            "d": 16.3,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.6
+          }
+        ]
+      },
+      {
+        "name": "kastamonu-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.6,
+            "d": 11.5,
+            "h": 7.9,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.03
+          },
+          {
+            "w": 7.0,
+            "d": 10.5,
+            "h": 6.0,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.96
+          },
+          {
+            "w": 11.6,
+            "d": 11.0,
+            "h": 6.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.61
+          }
+        ]
+      },
+      {
+        "name": "kastamonu-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 34.2,
+            "d": 43.1,
+            "h": 12.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.39
+          },
+          {
+            "w": 32.6,
+            "d": 44.3,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.17
+          }
+        ]
+      }
+    ]
+  },
+  "kayseri": {
+    "id": "kayseri",
+    "region": "ic_anadolu",
+    "gridAngle": 0.311,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kayseri-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.8,
+            "d": 16.9,
+            "h": 18.3,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.55
+          },
+          {
+            "w": 19.9,
+            "d": 13.1,
+            "h": 13.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.87
+          },
+          {
+            "w": 19.3,
+            "d": 12.6,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.43
+          }
+        ]
+      },
+      {
+        "name": "kayseri-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.8,
+            "d": 8.1,
+            "h": 4.7,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.52
+          },
+          {
+            "w": 10.4,
+            "d": 11.8,
+            "h": 7.8,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.06
+          },
+          {
+            "w": 7.7,
+            "d": 8.1,
+            "h": 7.5,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.42
+          }
+        ]
+      },
+      {
+        "name": "kayseri-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.1,
+            "d": 44.3,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.16
+          },
+          {
+            "w": 32.5,
+            "d": 49.5,
+            "h": 11.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.62
+          }
+        ]
+      }
+    ]
+  },
+  "kirklareli": {
+    "id": "kirklareli",
+    "region": "marmara",
+    "gridAngle": 0.87,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2557,
+    "centerCount": 675,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.43,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kirklareli-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 17.2,
+            "d": 16.6,
+            "h": 52.4,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.16
+          },
+          {
+            "w": 16.9,
+            "d": 14.6,
+            "h": 33.3,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.79
+          },
+          {
+            "w": 17.0,
+            "d": 13.8,
+            "h": 22.4,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.11
+          }
+        ]
+      },
+      {
+        "name": "kirklareli-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.2,
+            "d": 11.7,
+            "h": 9.9,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.61
+          },
+          {
+            "w": 10.1,
+            "d": 11.7,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.02
+          },
+          {
+            "w": 11.6,
+            "d": 9.0,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.28
+          }
+        ]
+      },
+      {
+        "name": "kirklareli-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 34.6,
+            "d": 34.0,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.1
+          },
+          {
+            "w": 29.0,
+            "d": 37.9,
+            "h": 8.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.84
+          }
+        ]
+      }
+    ]
+  },
+  "kirsehir": {
+    "id": "kirsehir",
+    "region": "ic_anadolu",
+    "gridAngle": 2.876,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2432,
+    "centerCount": 629,
+    "roadDensity": 0.68,
+    "roadSpacing": 28,
+    "heightScale": 1.37,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kirsehir-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 15.8,
+            "d": 13.0,
+            "h": 19.6,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.55
+          },
+          {
+            "w": 16.9,
+            "d": 14.4,
+            "h": 14.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.43
+          },
+          {
+            "w": 16.3,
+            "d": 15.9,
+            "h": 13.8,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.8
+          }
+        ]
+      },
+      {
+        "name": "kirsehir-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.5,
+            "d": 10.2,
+            "h": 5.8,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.16
+          },
+          {
+            "w": 8.1,
+            "d": 9.3,
+            "h": 5.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.07
+          },
+          {
+            "w": 8.4,
+            "d": 11.5,
+            "h": 5.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "name": "kirsehir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.6,
+            "d": 42.1,
+            "h": 8.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.09
+          },
+          {
+            "w": 27.9,
+            "d": 37.7,
+            "h": 9.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.55
+          }
+        ]
+      }
+    ]
+  },
+  "kocaeli": {
+    "id": "kocaeli",
+    "region": "marmara",
+    "gridAngle": 1.607,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kocaeli-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 17.0,
+            "d": 15.7,
+            "h": 53.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.0
+          },
+          {
+            "w": 20.5,
+            "d": 16.3,
+            "h": 19.6,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.25
+          },
+          {
+            "w": 17.9,
+            "d": 17.1,
+            "h": 50.1,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.19
+          }
+        ]
+      },
+      {
+        "name": "kocaeli-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.9,
+            "d": 10.5,
+            "h": 8.8,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.86
+          },
+          {
+            "w": 8.3,
+            "d": 10.2,
+            "h": 11.3,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.25
+          },
+          {
+            "w": 11.8,
+            "d": 11.7,
+            "h": 11.4,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.54
+          }
+        ]
+      },
+      {
+        "name": "kocaeli-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.2,
+            "d": 44.2,
+            "h": 9.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.61
+          },
+          {
+            "w": 34.1,
+            "d": 32.1,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  "konya": {
+    "id": "konya",
+    "region": "ic_anadolu",
+    "gridAngle": 2.928,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "konya-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.4,
+            "d": 13.6,
+            "h": 13.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.82
+          },
+          {
+            "w": 19.8,
+            "d": 19.9,
+            "h": 11.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.06
+          },
+          {
+            "w": 15.4,
+            "d": 17.6,
+            "h": 16.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.03
+          }
+        ]
+      },
+      {
+        "name": "konya-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.3,
+            "d": 8.5,
+            "h": 4.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.84
+          },
+          {
+            "w": 11.9,
+            "d": 8.5,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.22
+          },
+          {
+            "w": 11.1,
+            "d": 10.8,
+            "h": 4.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.36
+          }
+        ]
+      },
+      {
+        "name": "konya-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 39.5,
+            "d": 37.0,
+            "h": 8.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.45
+          },
+          {
+            "w": 36.8,
+            "d": 38.5,
+            "h": 11.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.12
+          }
+        ]
+      }
+    ]
+  },
+  "kutahya": {
+    "id": "kutahya",
+    "region": "ege",
+    "gridAngle": 1.731,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kutahya-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.6,
+            "d": 16.0,
+            "h": 11.2,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.91
+          },
+          {
+            "w": 13.4,
+            "d": 17.8,
+            "h": 12.8,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.91
+          },
+          {
+            "w": 15.2,
+            "d": 19.5,
+            "h": 18.3,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.86
+          }
+        ]
+      },
+      {
+        "name": "kutahya-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.5,
+            "d": 10.4,
+            "h": 4.8,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.52
+          },
+          {
+            "w": 7.9,
+            "d": 12.0,
+            "h": 7.3,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.27
+          },
+          {
+            "w": 9.2,
+            "d": 10.1,
+            "h": 6.4,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.75
+          }
+        ]
+      },
+      {
+        "name": "kutahya-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 27.3,
+            "d": 32.7,
+            "h": 9.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.23
+          },
+          {
+            "w": 28.7,
+            "d": 34.3,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.98
+          }
+        ]
+      }
+    ]
+  },
+  "malatya": {
+    "id": "malatya",
+    "region": "dogu",
+    "gridAngle": 2.015,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "malatya-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 13.9,
+            "d": 18.8,
+            "h": 6.5,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.18
+          },
+          {
+            "w": 14.3,
+            "d": 15.8,
+            "h": 15.1,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.14
+          },
+          {
+            "w": 14.8,
+            "d": 13.8,
+            "h": 11.5,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.28
+          }
+        ]
+      },
+      {
+        "name": "malatya-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.0,
+            "d": 8.2,
+            "h": 6.8,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.62
+          },
+          {
+            "w": 10.1,
+            "d": 8.4,
+            "h": 6.6,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.64
+          },
+          {
+            "w": 7.5,
+            "d": 8.9,
+            "h": 4.1,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.25
+          }
+        ]
+      },
+      {
+        "name": "malatya-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.3,
+            "d": 48.2,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.82
+          },
+          {
+            "w": 36.0,
+            "d": 40.9,
+            "h": 10.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.8
+          }
+        ]
+      }
+    ]
+  },
+  "manisa": {
+    "id": "manisa",
+    "region": "ege",
+    "gridAngle": 2.996,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "manisa-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 13.9,
+            "d": 13.9,
+            "h": 21.9,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.04
+          },
+          {
+            "w": 22.0,
+            "d": 18.9,
+            "h": 22.9,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.66
+          },
+          {
+            "w": 17.5,
+            "d": 14.8,
+            "h": 14.6,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.42
+          }
+        ]
+      },
+      {
+        "name": "manisa-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.8,
+            "d": 9.7,
+            "h": 6.7,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.97
+          },
+          {
+            "w": 8.1,
+            "d": 11.6,
+            "h": 6.9,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.57
+          },
+          {
+            "w": 7.9,
+            "d": 10.9,
+            "h": 7.6,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.93
+          }
+        ]
+      },
+      {
+        "name": "manisa-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.0,
+            "d": 31.4,
+            "h": 9.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.64
+          },
+          {
+            "w": 27.9,
+            "d": 49.2,
+            "h": 8.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.89
+          }
+        ]
+      }
+    ]
+  },
+  "kahramanmaras": {
+    "id": "kahramanmaras",
+    "region": "akdeniz",
+    "gridAngle": 2.572,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kahramanmaras-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.9,
+            "d": 13.9,
+            "h": 9.1,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.48
+          },
+          {
+            "w": 17.1,
+            "d": 19.7,
+            "h": 12.8,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.2
+          },
+          {
+            "w": 13.1,
+            "d": 14.1,
+            "h": 8.2,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.24
+          }
+        ]
+      },
+      {
+        "name": "kahramanmaras-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.0,
+            "d": 10.1,
+            "h": 7.2,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.06
+          },
+          {
+            "w": 7.7,
+            "d": 8.4,
+            "h": 7.6,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 0.8
+          },
+          {
+            "w": 9.7,
+            "d": 9.6,
+            "h": 4.5,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.89
+          }
+        ]
+      },
+      {
+        "name": "kahramanmaras-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 25.7,
+            "d": 47.7,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.65
+          },
+          {
+            "w": 28.5,
+            "d": 40.0,
+            "h": 9.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  "mardin": {
+    "id": "mardin",
+    "region": "guneydogu",
+    "gridAngle": 2.166,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "mardin-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.2,
+            "d": 12.5,
+            "h": 14.5,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.03
+          },
+          {
+            "w": 12.7,
+            "d": 12.6,
+            "h": 10.9,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.14
+          },
+          {
+            "w": 21.3,
+            "d": 17.7,
+            "h": 9.5,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.57
+          }
+        ]
+      },
+      {
+        "name": "mardin-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.5,
+            "d": 12.0,
+            "h": 5.5,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.92
+          },
+          {
+            "w": 11.7,
+            "d": 8.4,
+            "h": 6.7,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.37
+          },
+          {
+            "w": 9.0,
+            "d": 9.6,
+            "h": 6.9,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.22
+          }
+        ]
+      },
+      {
+        "name": "mardin-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.8,
+            "d": 47.4,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.8
+          },
+          {
+            "w": 28.6,
+            "d": 36.3,
+            "h": 11.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.87
+          }
+        ]
+      }
+    ]
+  },
+  "mugla": {
+    "id": "mugla",
+    "region": "ege",
+    "gridAngle": 2.283,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "mugla-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 13.0,
+            "d": 19.9,
+            "h": 13.1,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.49
+          },
+          {
+            "w": 19.1,
+            "d": 15.4,
+            "h": 16.2,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.47
+          },
+          {
+            "w": 18.4,
+            "d": 12.7,
+            "h": 16.5,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.33
+          }
+        ]
+      },
+      {
+        "name": "mugla-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.7,
+            "d": 8.2,
+            "h": 6.2,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.52
+          },
+          {
+            "w": 9.3,
+            "d": 8.9,
+            "h": 7.6,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.81
+          },
+          {
+            "w": 11.4,
+            "d": 8.0,
+            "h": 7.4,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.28
+          }
+        ]
+      },
+      {
+        "name": "mugla-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 26.0,
+            "d": 46.4,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.36
+          },
+          {
+            "w": 34.7,
+            "d": 44.2,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.31
+          }
+        ]
+      }
+    ]
+  },
+  "mus": {
+    "id": "mus",
+    "region": "dogu",
+    "gridAngle": 0.659,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2588,
+    "centerCount": 687,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.44,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "mus-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 15.1,
+            "d": 16.4,
+            "h": 8.0,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.49
+          },
+          {
+            "w": 21.8,
+            "d": 13.0,
+            "h": 12.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.15
+          },
+          {
+            "w": 13.5,
+            "d": 16.9,
+            "h": 11.8,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.94
+          }
+        ]
+      },
+      {
+        "name": "mus-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.9,
+            "d": 11.0,
+            "h": 4.8,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.66
+          },
+          {
+            "w": 8.0,
+            "d": 8.6,
+            "h": 4.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.01
+          },
+          {
+            "w": 7.4,
+            "d": 11.4,
+            "h": 3.1,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.53
+          }
+        ]
+      },
+      {
+        "name": "mus-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.3,
+            "d": 46.8,
+            "h": 8.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.77
+          },
+          {
+            "w": 25.0,
+            "d": 37.1,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.93
+          }
+        ]
+      }
+    ]
+  },
+  "nevsehir": {
+    "id": "nevsehir",
+    "region": "ic_anadolu",
+    "gridAngle": 0.792,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2493,
+    "centerCount": 652,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.4,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "nevsehir-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.5,
+            "d": 14.1,
+            "h": 13.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.39
+          },
+          {
+            "w": 15.2,
+            "d": 16.3,
+            "h": 14.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.69
+          },
+          {
+            "w": 14.7,
+            "d": 12.1,
+            "h": 17.7,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.26
+          }
+        ]
+      },
+      {
+        "name": "nevsehir-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 12.0,
+            "d": 8.3,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.83
+          },
+          {
+            "w": 8.9,
+            "d": 9.1,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.88
+          },
+          {
+            "w": 7.5,
+            "d": 11.8,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.18
+          }
+        ]
+      },
+      {
+        "name": "nevsehir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 39.8,
+            "d": 37.6,
+            "h": 10.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.68
+          },
+          {
+            "w": 35.0,
+            "d": 43.4,
+            "h": 10.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.64
+          }
+        ]
+      }
+    ]
+  },
+  "nigde": {
+    "id": "nigde",
+    "region": "ic_anadolu",
+    "gridAngle": 1.015,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2553,
+    "centerCount": 674,
+    "roadDensity": 0.7,
+    "roadSpacing": 28,
+    "heightScale": 1.43,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "nigde-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 17.8,
+            "d": 13.7,
+            "h": 17.1,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.67
+          },
+          {
+            "w": 12.0,
+            "d": 18.9,
+            "h": 12.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.83
+          },
+          {
+            "w": 14.4,
+            "d": 12.3,
+            "h": 8.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.83
+          }
+        ]
+      },
+      {
+        "name": "nigde-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.3,
+            "d": 8.5,
+            "h": 4.5,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.85
+          },
+          {
+            "w": 7.7,
+            "d": 11.5,
+            "h": 8.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.83
+          },
+          {
+            "w": 7.0,
+            "d": 9.9,
+            "h": 8.7,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.07
+          }
+        ]
+      },
+      {
+        "name": "nigde-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.4,
+            "d": 37.6,
+            "h": 9.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.44
+          },
+          {
+            "w": 33.6,
+            "d": 37.4,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.89
+          }
+        ]
+      }
+    ]
+  },
+  "ordu": {
+    "id": "ordu",
+    "region": "karadeniz",
+    "gridAngle": 1.799,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "ordu-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.9,
+            "d": 12.4,
+            "h": 12.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.59
+          },
+          {
+            "w": 15.7,
+            "d": 18.5,
+            "h": 10.5,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.83
+          },
+          {
+            "w": 14.6,
+            "d": 16.6,
+            "h": 13.5,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.8
+          }
+        ]
+      },
+      {
+        "name": "ordu-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.4,
+            "d": 11.2,
+            "h": 4.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.71
+          },
+          {
+            "w": 7.2,
+            "d": 8.2,
+            "h": 7.1,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.24
+          },
+          {
+            "w": 9.3,
+            "d": 10.8,
+            "h": 8.1,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.92
+          }
+        ]
+      },
+      {
+        "name": "ordu-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 26.0,
+            "d": 45.4,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.54
+          },
+          {
+            "w": 38.2,
+            "d": 38.8,
+            "h": 10.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.62
+          }
+        ]
+      }
+    ]
+  },
+  "rize": {
+    "id": "rize",
+    "region": "karadeniz",
+    "gridAngle": 0.966,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2540,
+    "centerCount": 669,
+    "roadDensity": 0.7,
+    "roadSpacing": 28,
+    "heightScale": 1.42,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "rize-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.3,
+            "d": 15.1,
+            "h": 7.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.96
+          },
+          {
+            "w": 12.4,
+            "d": 15.1,
+            "h": 10.1,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.58
+          },
+          {
+            "w": 21.5,
+            "d": 14.9,
+            "h": 6.7,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.93
+          }
+        ]
+      },
+      {
+        "name": "rize-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.4,
+            "d": 11.9,
+            "h": 8.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.68
+          },
+          {
+            "w": 9.4,
+            "d": 12.0,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.94
+          },
+          {
+            "w": 8.7,
+            "d": 10.6,
+            "h": 4.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.72
+          }
+        ]
+      },
+      {
+        "name": "rize-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.6,
+            "d": 40.3,
+            "h": 11.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.85
+          },
+          {
+            "w": 35.1,
+            "d": 42.6,
+            "h": 9.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.86
+          }
+        ]
+      }
+    ]
+  },
+  "sakarya": {
+    "id": "sakarya",
+    "region": "marmara",
+    "gridAngle": 1.373,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "sakarya-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.6,
+            "d": 20.0,
+            "h": 27.8,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.78
+          },
+          {
+            "w": 16.7,
+            "d": 12.6,
+            "h": 41.5,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.98
+          },
+          {
+            "w": 15.1,
+            "d": 12.6,
+            "h": 53.4,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.79
+          }
+        ]
+      },
+      {
+        "name": "sakarya-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.9,
+            "d": 11.7,
+            "h": 10.5,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.88
+          },
+          {
+            "w": 9.7,
+            "d": 8.9,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.0
+          },
+          {
+            "w": 11.9,
+            "d": 10.5,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.69
+          }
+        ]
+      },
+      {
+        "name": "sakarya-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.7,
+            "d": 42.1,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.71
+          },
+          {
+            "w": 29.7,
+            "d": 40.6,
+            "h": 11.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.47
+          }
+        ]
+      }
+    ]
+  },
+  "samsun": {
+    "id": "samsun",
+    "region": "karadeniz",
+    "gridAngle": 2.661,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "samsun-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.2,
+            "d": 18.5,
+            "h": 8.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.26
+          },
+          {
+            "w": 21.0,
+            "d": 17.7,
+            "h": 17.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.95
+          },
+          {
+            "w": 13.7,
+            "d": 12.5,
+            "h": 17.4,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.23
+          }
+        ]
+      },
+      {
+        "name": "samsun-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.1,
+            "d": 11.7,
+            "h": 5.7,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.3
+          },
+          {
+            "w": 7.9,
+            "d": 12.0,
+            "h": 7.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.79
+          },
+          {
+            "w": 7.8,
+            "d": 9.6,
+            "h": 7.8,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.75
+          }
+        ]
+      },
+      {
+        "name": "samsun-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 31.6,
+            "d": 49.6,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.64
+          },
+          {
+            "w": 28.3,
+            "d": 47.1,
+            "h": 9.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  "siirt": {
+    "id": "siirt",
+    "region": "guneydogu",
+    "gridAngle": 0.801,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2532,
+    "centerCount": 666,
+    "roadDensity": 0.7,
+    "roadSpacing": 28,
+    "heightScale": 1.42,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "siirt-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.8,
+            "d": 18.2,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.45
+          },
+          {
+            "w": 21.7,
+            "d": 15.5,
+            "h": 15.9,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.62
+          },
+          {
+            "w": 13.0,
+            "d": 17.2,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.43
+          }
+        ]
+      },
+      {
+        "name": "siirt-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.8,
+            "d": 11.6,
+            "h": 6.8,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.49
+          },
+          {
+            "w": 9.8,
+            "d": 11.0,
+            "h": 3.6,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.38
+          },
+          {
+            "w": 12.0,
+            "d": 8.4,
+            "h": 4.6,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.7
+          }
+        ]
+      },
+      {
+        "name": "siirt-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 29.9,
+            "d": 44.8,
+            "h": 11.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.73
+          },
+          {
+            "w": 26.8,
+            "d": 30.9,
+            "h": 9.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.39
+          }
+        ]
+      }
+    ]
+  },
+  "sinop": {
+    "id": "sinop",
+    "region": "karadeniz",
+    "gridAngle": 2.215,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2399,
+    "centerCount": 617,
+    "roadDensity": 0.67,
+    "roadSpacing": 28,
+    "heightScale": 1.35,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "sinop-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.8,
+            "d": 13.5,
+            "h": 11.2,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.17
+          },
+          {
+            "w": 18.6,
+            "d": 14.7,
+            "h": 13.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.5
+          },
+          {
+            "w": 20.9,
+            "d": 14.0,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.65
+          }
+        ]
+      },
+      {
+        "name": "sinop-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.7,
+            "d": 11.2,
+            "h": 8.5,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.75
+          },
+          {
+            "w": 8.3,
+            "d": 10.7,
+            "h": 4.3,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.3
+          },
+          {
+            "w": 9.0,
+            "d": 11.8,
+            "h": 5.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.41
+          }
+        ]
+      },
+      {
+        "name": "sinop-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 35.8,
+            "d": 38.8,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.0
+          },
+          {
+            "w": 36.6,
+            "d": 40.9,
+            "h": 10.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.68
+          }
+        ]
+      }
+    ]
+  },
+  "sivas": {
+    "id": "sivas",
+    "region": "ic_anadolu",
+    "gridAngle": 0.332,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "sivas-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.7,
+            "d": 13.8,
+            "h": 13.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.73
+          },
+          {
+            "w": 16.4,
+            "d": 15.6,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.29
+          },
+          {
+            "w": 21.4,
+            "d": 16.1,
+            "h": 9.6,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.67
+          }
+        ]
+      },
+      {
+        "name": "sivas-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.1,
+            "d": 10.4,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.1
+          },
+          {
+            "w": 9.7,
+            "d": 9.2,
+            "h": 5.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.56
+          },
+          {
+            "w": 7.9,
+            "d": 9.7,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.7
+          }
+        ]
+      },
+      {
+        "name": "sivas-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 30.5,
+            "d": 31.5,
+            "h": 10.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.07
+          },
+          {
+            "w": 27.9,
+            "d": 33.1,
+            "h": 9.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.72
+          }
+        ]
+      }
+    ]
+  },
+  "tekirdag": {
+    "id": "tekirdag",
+    "region": "marmara",
+    "gridAngle": 2.009,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "tekirdag-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.7,
+            "d": 19.8,
+            "h": 32.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.51
+          },
+          {
+            "w": 13.9,
+            "d": 12.9,
+            "h": 43.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.57
+          },
+          {
+            "w": 15.2,
+            "d": 16.6,
+            "h": 21.4,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.69
+          }
+        ]
+      },
+      {
+        "name": "tekirdag-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.2,
+            "d": 8.0,
+            "h": 10.4,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.52
+          },
+          {
+            "w": 11.2,
+            "d": 9.9,
+            "h": 9.2,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.37
+          },
+          {
+            "w": 9.6,
+            "d": 8.6,
+            "h": 10.4,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.95
+          }
+        ]
+      },
+      {
+        "name": "tekirdag-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.5,
+            "d": 37.0,
+            "h": 9.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.26
+          },
+          {
+            "w": 32.6,
+            "d": 40.6,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.04
+          }
+        ]
+      }
+    ]
+  },
+  "tokat": {
+    "id": "tokat",
+    "region": "karadeniz",
+    "gridAngle": 0.07,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "tokat-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 13.7,
+            "d": 16.3,
+            "h": 16.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.08
+          },
+          {
+            "w": 18.6,
+            "d": 17.4,
+            "h": 13.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.18
+          },
+          {
+            "w": 16.3,
+            "d": 19.0,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.9
+          }
+        ]
+      },
+      {
+        "name": "tokat-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.3,
+            "d": 11.7,
+            "h": 8.0,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.28
+          },
+          {
+            "w": 11.7,
+            "d": 8.9,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.39
+          },
+          {
+            "w": 9.8,
+            "d": 11.4,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.24
+          }
+        ]
+      },
+      {
+        "name": "tokat-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.7,
+            "d": 46.8,
+            "h": 10.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.4
+          },
+          {
+            "w": 30.6,
+            "d": 36.2,
+            "h": 8.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.8
+          }
+        ]
+      }
+    ]
+  },
+  "trabzon": {
+    "id": "trabzon",
+    "region": "karadeniz",
+    "gridAngle": 1.229,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "trabzon-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.3,
+            "d": 13.3,
+            "h": 10.6,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.23
+          },
+          {
+            "w": 15.7,
+            "d": 15.4,
+            "h": 6.8,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.61
+          },
+          {
+            "w": 21.1,
+            "d": 15.3,
+            "h": 15.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.43
+          }
+        ]
+      },
+      {
+        "name": "trabzon-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.1,
+            "d": 10.1,
+            "h": 6.3,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.73
+          },
+          {
+            "w": 8.0,
+            "d": 10.8,
+            "h": 4.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.98
+          },
+          {
+            "w": 10.3,
+            "d": 11.6,
+            "h": 6.0,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.92
+          }
+        ]
+      },
+      {
+        "name": "trabzon-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 39.4,
+            "d": 33.0,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.18
+          },
+          {
+            "w": 37.7,
+            "d": 46.6,
+            "h": 11.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.83
+          }
+        ]
+      }
+    ]
+  },
+  "tunceli": {
+    "id": "tunceli",
+    "region": "dogu",
+    "gridAngle": 1.558,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2110,
+    "centerCount": 509,
+    "roadDensity": 0.61,
+    "roadSpacing": 28,
+    "heightScale": 1.21,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "tunceli-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.6,
+            "d": 15.7,
+            "h": 11.8,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.86
+          },
+          {
+            "w": 14.9,
+            "d": 18.4,
+            "h": 12.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.41
+          },
+          {
+            "w": 17.6,
+            "d": 16.2,
+            "h": 15.9,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.82
+          }
+        ]
+      },
+      {
+        "name": "tunceli-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.3,
+            "d": 8.6,
+            "h": 4.2,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.58
+          },
+          {
+            "w": 7.2,
+            "d": 11.3,
+            "h": 4.5,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.04
+          },
+          {
+            "w": 9.2,
+            "d": 8.7,
+            "h": 3.6,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.49
+          }
+        ]
+      },
+      {
+        "name": "tunceli-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.2,
+            "d": 47.1,
+            "h": 8.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.45
+          },
+          {
+            "w": 29.2,
+            "d": 47.7,
+            "h": 9.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.92
+          }
+        ]
+      }
+    ]
+  },
+  "sanliurfa": {
+    "id": "sanliurfa",
+    "region": "guneydogu",
+    "gridAngle": 1.082,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "sanliurfa-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.7,
+            "d": 18.7,
+            "h": 12.8,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.02
+          },
+          {
+            "w": 19.8,
+            "d": 16.8,
+            "h": 7.1,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.16
+          },
+          {
+            "w": 12.8,
+            "d": 15.8,
+            "h": 15.9,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.92
+          }
+        ]
+      },
+      {
+        "name": "sanliurfa-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.6,
+            "d": 11.1,
+            "h": 4.6,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.84
+          },
+          {
+            "w": 11.0,
+            "d": 10.8,
+            "h": 3.8,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.96
+          },
+          {
+            "w": 8.1,
+            "d": 8.3,
+            "h": 5.0,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.04
+          }
+        ]
+      },
+      {
+        "name": "sanliurfa-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.7,
+            "d": 34.4,
+            "h": 9.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.17
+          },
+          {
+            "w": 27.1,
+            "d": 34.0,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  "usak": {
+    "id": "usak",
+    "region": "ege",
+    "gridAngle": 1.448,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2565,
+    "centerCount": 678,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.43,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "usak-core",
+        "wall": "#f4f1ea",
+        "glass": "#2d5f7a",
+        "farColor": "#e9e2d0",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.6,
+            "d": 18.2,
+            "h": 11.5,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.6
+          },
+          {
+            "w": 15.3,
+            "d": 14.3,
+            "h": 9.3,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 0.66
+          },
+          {
+            "w": 15.3,
+            "d": 14.7,
+            "h": 12.4,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.34
+          }
+        ]
+      },
+      {
+        "name": "usak-suburb",
+        "wall": "#e9e2d0",
+        "glass": "#2d5f7a",
+        "farColor": "#dcd3bf",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.5,
+            "d": 9.1,
+            "h": 7.6,
+            "roof": "pyramid",
+            "roofColor": "#c9582f",
+            "weight": 1.09
+          },
+          {
+            "w": 7.4,
+            "d": 8.0,
+            "h": 6.9,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 0.93
+          },
+          {
+            "w": 7.9,
+            "d": 10.4,
+            "h": 5.4,
+            "roof": "flat",
+            "roofColor": "#c9582f",
+            "weight": 1.22
+          }
+        ]
+      },
+      {
+        "name": "usak-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 31.4,
+            "d": 41.7,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.67
+          },
+          {
+            "w": 38.7,
+            "d": 39.5,
+            "h": 10.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  "van": {
+    "id": "van",
+    "region": "dogu",
+    "gridAngle": 1.664,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "van-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 16.0,
+            "d": 18.0,
+            "h": 7.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.93
+          },
+          {
+            "w": 19.7,
+            "d": 15.6,
+            "h": 10.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.34
+          },
+          {
+            "w": 19.9,
+            "d": 17.6,
+            "h": 9.0,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.58
+          }
+        ]
+      },
+      {
+        "name": "van-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.1,
+            "d": 8.0,
+            "h": 3.3,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.4
+          },
+          {
+            "w": 9.0,
+            "d": 11.7,
+            "h": 3.8,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.47
+          },
+          {
+            "w": 8.6,
+            "d": 9.6,
+            "h": 5.7,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.93
+          }
+        ]
+      },
+      {
+        "name": "van-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 31.4,
+            "d": 39.6,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.25
+          },
+          {
+            "w": 30.1,
+            "d": 31.5,
+            "h": 11.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.33
+          }
+        ]
+      }
+    ]
+  },
+  "yozgat": {
+    "id": "yozgat",
+    "region": "ic_anadolu",
+    "gridAngle": 1.202,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2588,
+    "centerCount": 687,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.44,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "yozgat-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 19.4,
+            "d": 19.4,
+            "h": 18.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.74
+          },
+          {
+            "w": 14.4,
+            "d": 15.5,
+            "h": 14.5,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.75
+          },
+          {
+            "w": 14.3,
+            "d": 16.1,
+            "h": 10.4,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.9
+          }
+        ]
+      },
+      {
+        "name": "yozgat-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.9,
+            "d": 10.0,
+            "h": 5.9,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.83
+          },
+          {
+            "w": 11.1,
+            "d": 9.3,
+            "h": 7.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.27
+          },
+          {
+            "w": 10.4,
+            "d": 11.0,
+            "h": 8.0,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.44
+          }
+        ]
+      },
+      {
+        "name": "yozgat-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 32.8,
+            "d": 44.9,
+            "h": 10.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.96
+          },
+          {
+            "w": 33.8,
+            "d": 45.8,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.71
+          }
+        ]
+      }
+    ]
+  },
+  "zonguldak": {
+    "id": "zonguldak",
+    "region": "karadeniz",
+    "gridAngle": 1.692,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "zonguldak-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.0,
+            "d": 19.5,
+            "h": 15.6,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.67
+          },
+          {
+            "w": 16.2,
+            "d": 17.7,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.14
+          },
+          {
+            "w": 21.4,
+            "d": 19.6,
+            "h": 6.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.98
+          }
+        ]
+      },
+      {
+        "name": "zonguldak-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.9,
+            "d": 10.9,
+            "h": 8.7,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.81
+          },
+          {
+            "w": 9.3,
+            "d": 10.9,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.46
+          },
+          {
+            "w": 7.3,
+            "d": 11.4,
+            "h": 5.5,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.72
+          }
+        ]
+      },
+      {
+        "name": "zonguldak-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.5,
+            "d": 35.7,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.8
+          },
+          {
+            "w": 36.8,
+            "d": 42.3,
+            "h": 10.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.73
+          }
+        ]
+      }
+    ]
+  },
+  "aksaray": {
+    "id": "aksaray",
+    "region": "ic_anadolu",
+    "gridAngle": 2.992,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2596,
+    "centerCount": 690,
+    "roadDensity": 0.71,
+    "roadSpacing": 28,
+    "heightScale": 1.45,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "aksaray-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.7,
+            "d": 19.3,
+            "h": 9.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.8
+          },
+          {
+            "w": 13.5,
+            "d": 19.9,
+            "h": 14.8,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.3
+          },
+          {
+            "w": 12.1,
+            "d": 13.9,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.5
+          }
+        ]
+      },
+      {
+        "name": "aksaray-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.7,
+            "d": 8.3,
+            "h": 4.1,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.67
+          },
+          {
+            "w": 7.3,
+            "d": 10.8,
+            "h": 7.1,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.5
+          },
+          {
+            "w": 11.2,
+            "d": 11.3,
+            "h": 4.4,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.2
+          }
+        ]
+      },
+      {
+        "name": "aksaray-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 25.3,
+            "d": 47.5,
+            "h": 8.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.28
+          },
+          {
+            "w": 38.0,
+            "d": 36.6,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.91
+          }
+        ]
+      }
+    ]
+  },
+  "bayburt": {
+    "id": "bayburt",
+    "region": "karadeniz",
+    "gridAngle": 0.908,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2106,
+    "centerCount": 508,
+    "roadDensity": 0.61,
+    "roadSpacing": 28,
+    "heightScale": 1.2,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bayburt-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.8,
+            "d": 13.0,
+            "h": 14.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.4
+          },
+          {
+            "w": 14.6,
+            "d": 16.0,
+            "h": 10.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.55
+          },
+          {
+            "w": 18.0,
+            "d": 17.1,
+            "h": 14.3,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.31
+          }
+        ]
+      },
+      {
+        "name": "bayburt-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.5,
+            "d": 8.2,
+            "h": 8.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.21
+          },
+          {
+            "w": 10.0,
+            "d": 9.3,
+            "h": 6.2,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.77
+          },
+          {
+            "w": 8.8,
+            "d": 8.6,
+            "h": 7.7,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 0.96
+          }
+        ]
+      },
+      {
+        "name": "bayburt-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 26.8,
+            "d": 33.2,
+            "h": 9.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.82
+          },
+          {
+            "w": 30.6,
+            "d": 46.7,
+            "h": 8.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.53
+          }
+        ]
+      }
+    ]
+  },
+  "karaman": {
+    "id": "karaman",
+    "region": "ic_anadolu",
+    "gridAngle": 0.664,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2450,
+    "centerCount": 635,
+    "roadDensity": 0.68,
+    "roadSpacing": 28,
+    "heightScale": 1.38,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "karaman-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.6,
+            "d": 16.3,
+            "h": 10.8,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.23
+          },
+          {
+            "w": 16.8,
+            "d": 15.6,
+            "h": 17.8,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 0.75
+          },
+          {
+            "w": 13.1,
+            "d": 14.7,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.81
+          }
+        ]
+      },
+      {
+        "name": "karaman-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.2,
+            "d": 9.8,
+            "h": 6.0,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.72
+          },
+          {
+            "w": 8.8,
+            "d": 10.5,
+            "h": 8.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.15
+          },
+          {
+            "w": 10.6,
+            "d": 10.6,
+            "h": 5.8,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.35
+          }
+        ]
+      },
+      {
+        "name": "karaman-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.5,
+            "d": 30.5,
+            "h": 11.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.48
+          },
+          {
+            "w": 30.0,
+            "d": 33.6,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.18
+          }
+        ]
+      }
+    ]
+  },
+  "kirikkale": {
+    "id": "kirikkale",
+    "region": "ic_anadolu",
+    "gridAngle": 0.815,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2483,
+    "centerCount": 648,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.39,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kirikkale-core",
+        "wall": "#c28b5c",
+        "glass": "#4a4a4a",
+        "farColor": "#b9a58a",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 18.9,
+            "d": 17.5,
+            "h": 14.2,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.41
+          },
+          {
+            "w": 13.6,
+            "d": 16.2,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 1.09
+          },
+          {
+            "w": 21.0,
+            "d": 15.2,
+            "h": 10.5,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.99
+          }
+        ]
+      },
+      {
+        "name": "kirikkale-suburb",
+        "wall": "#b9a58a",
+        "glass": "#4a4a4a",
+        "farColor": "#d6c6a8",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.3,
+            "d": 11.2,
+            "h": 7.1,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.08
+          },
+          {
+            "w": 8.0,
+            "d": 9.3,
+            "h": 4.5,
+            "roof": "flat",
+            "roofColor": "#7b3b2b",
+            "weight": 0.73
+          },
+          {
+            "w": 11.2,
+            "d": 10.0,
+            "h": 6.9,
+            "roof": "pyramid",
+            "roofColor": "#7b3b2b",
+            "weight": 1.14
+          }
+        ]
+      },
+      {
+        "name": "kirikkale-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 37.0,
+            "d": 38.4,
+            "h": 9.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.37
+          },
+          {
+            "w": 33.8,
+            "d": 50.0,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.96
+          }
+        ]
+      }
+    ]
+  },
+  "batman": {
+    "id": "batman",
+    "region": "guneydogu",
+    "gridAngle": 2.924,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "batman-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 21.2,
+            "d": 19.3,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.64
+          },
+          {
+            "w": 17.7,
+            "d": 13.0,
+            "h": 15.4,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.22
+          },
+          {
+            "w": 12.8,
+            "d": 13.6,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.94
+          }
+        ]
+      },
+      {
+        "name": "batman-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.3,
+            "d": 10.8,
+            "h": 6.2,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.32
+          },
+          {
+            "w": 11.7,
+            "d": 8.3,
+            "h": 5.5,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.91
+          },
+          {
+            "w": 9.5,
+            "d": 9.4,
+            "h": 4.8,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.58
+          }
+        ]
+      },
+      {
+        "name": "batman-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.5,
+            "d": 34.1,
+            "h": 11.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.21
+          },
+          {
+            "w": 25.2,
+            "d": 49.0,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.84
+          }
+        ]
+      }
+    ]
+  },
+  "sirnak": {
+    "id": "sirnak",
+    "region": "guneydogu",
+    "gridAngle": 2.784,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "sirnak-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 13.6,
+            "d": 17.7,
+            "h": 14.4,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.41
+          },
+          {
+            "w": 14.3,
+            "d": 14.2,
+            "h": 12.9,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.39
+          },
+          {
+            "w": 16.9,
+            "d": 15.1,
+            "h": 14.6,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 1.43
+          }
+        ]
+      },
+      {
+        "name": "sirnak-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 10.9,
+            "d": 8.7,
+            "h": 5.0,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.63
+          },
+          {
+            "w": 9.1,
+            "d": 8.2,
+            "h": 5.3,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.95
+          },
+          {
+            "w": 11.6,
+            "d": 8.0,
+            "h": 5.7,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.93
+          }
+        ]
+      },
+      {
+        "name": "sirnak-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 38.6,
+            "d": 45.6,
+            "h": 11.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.42
+          },
+          {
+            "w": 34.5,
+            "d": 47.0,
+            "h": 9.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.86
+          }
+        ]
+      }
+    ]
+  },
+  "bartin": {
+    "id": "bartin",
+    "region": "karadeniz",
+    "gridAngle": 2.749,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2370,
+    "centerCount": 606,
+    "roadDensity": 0.67,
+    "roadSpacing": 28,
+    "heightScale": 1.34,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "bartin-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.9,
+            "d": 17.1,
+            "h": 13.3,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.32
+          },
+          {
+            "w": 17.3,
+            "d": 14.7,
+            "h": 11.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.39
+          },
+          {
+            "w": 14.3,
+            "d": 15.8,
+            "h": 13.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.96
+          }
+        ]
+      },
+      {
+        "name": "bartin-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.9,
+            "d": 10.2,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.43
+          },
+          {
+            "w": 10.6,
+            "d": 9.9,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.87
+          },
+          {
+            "w": 10.1,
+            "d": 10.9,
+            "h": 4.4,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.28
+          }
+        ]
+      },
+      {
+        "name": "bartin-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 34.3,
+            "d": 37.5,
+            "h": 9.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.36
+          },
+          {
+            "w": 25.1,
+            "d": 32.3,
+            "h": 11.1,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.81
+          }
+        ]
+      }
+    ]
+  },
+  "ardahan": {
+    "id": "ardahan",
+    "region": "dogu",
+    "gridAngle": 1.649,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2160,
+    "centerCount": 528,
+    "roadDensity": 0.62,
+    "roadSpacing": 28,
+    "heightScale": 1.23,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "ardahan-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 14.1,
+            "d": 16.7,
+            "h": 10.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.47
+          },
+          {
+            "w": 19.8,
+            "d": 17.8,
+            "h": 10.6,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.89
+          },
+          {
+            "w": 12.7,
+            "d": 16.7,
+            "h": 11.5,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.43
+          }
+        ]
+      },
+      {
+        "name": "ardahan-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 8.8,
+            "d": 8.4,
+            "h": 5.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.12
+          },
+          {
+            "w": 11.7,
+            "d": 10.9,
+            "h": 6.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.1
+          },
+          {
+            "w": 9.0,
+            "d": 10.0,
+            "h": 6.9,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 1.29
+          }
+        ]
+      },
+      {
+        "name": "ardahan-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 32.9,
+            "d": 40.9,
+            "h": 8.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.38
+          },
+          {
+            "w": 37.3,
+            "d": 32.2,
+            "h": 8.2,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.11
+          }
+        ]
+      }
+    ]
+  },
+  "igdir": {
+    "id": "igdir",
+    "region": "dogu",
+    "gridAngle": 2.154,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2370,
+    "centerCount": 606,
+    "roadDensity": 0.67,
+    "roadSpacing": 28,
+    "heightScale": 1.34,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "igdir-core",
+        "wall": "#b8a68a",
+        "glass": "#3d3d3d",
+        "farColor": "#d2c09d",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 12.4,
+            "d": 13.4,
+            "h": 15.1,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.95
+          },
+          {
+            "w": 20.1,
+            "d": 12.5,
+            "h": 14.2,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 0.56
+          },
+          {
+            "w": 14.7,
+            "d": 18.4,
+            "h": 12.4,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.37
+          }
+        ]
+      },
+      {
+        "name": "igdir-suburb",
+        "wall": "#d2c09d",
+        "glass": "#3d3d3d",
+        "farColor": "#a58f75",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 9.1,
+            "d": 10.8,
+            "h": 5.7,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.53
+          },
+          {
+            "w": 10.5,
+            "d": 8.3,
+            "h": 3.3,
+            "roof": "flat",
+            "roofColor": "#5c4a3a",
+            "weight": 1.33
+          },
+          {
+            "w": 8.7,
+            "d": 10.0,
+            "h": 6.1,
+            "roof": "pyramid",
+            "roofColor": "#5c4a3a",
+            "weight": 0.84
+          }
+        ]
+      },
+      {
+        "name": "igdir-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 26.1,
+            "d": 38.8,
+            "h": 11.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.38
+          },
+          {
+            "w": 36.1,
+            "d": 39.3,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  "yalova": {
+    "id": "yalova",
+    "region": "marmara",
+    "gridAngle": 1.846,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2483,
+    "centerCount": 648,
+    "roadDensity": 0.69,
+    "roadSpacing": 28,
+    "heightScale": 1.39,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "yalova-core",
+        "wall": "#d8d0c4",
+        "glass": "#2f3e4c",
+        "farColor": "#b9c2c9",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.2,
+            "d": 12.4,
+            "h": 38.6,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 0.9
+          },
+          {
+            "w": 20.5,
+            "d": 13.7,
+            "h": 31.6,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.1
+          },
+          {
+            "w": 21.8,
+            "d": 16.9,
+            "h": 32.7,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.14
+          }
+        ]
+      },
+      {
+        "name": "yalova-suburb",
+        "wall": "#b9c2c9",
+        "glass": "#2f3e4c",
+        "farColor": "#e6dfd3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.4,
+            "d": 11.9,
+            "h": 7.2,
+            "roof": "pyramid",
+            "roofColor": "#6b4f3f",
+            "weight": 1.42
+          },
+          {
+            "w": 8.3,
+            "d": 11.1,
+            "h": 7.2,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 0.86
+          },
+          {
+            "w": 9.6,
+            "d": 10.5,
+            "h": 11.0,
+            "roof": "flat",
+            "roofColor": "#6b4f3f",
+            "weight": 1.48
+          }
+        ]
+      },
+      {
+        "name": "yalova-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 26.2,
+            "d": 33.6,
+            "h": 10.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.79
+          },
+          {
+            "w": 28.1,
+            "d": 46.8,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.66
+          }
+        ]
+      }
+    ]
+  },
+  "karabuk": {
+    "id": "karabuk",
+    "region": "karadeniz",
+    "gridAngle": 2.601,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2438,
+    "centerCount": 631,
+    "roadDensity": 0.68,
+    "roadSpacing": 28,
+    "heightScale": 1.37,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "karabuk-core",
+        "wall": "#7a5b43",
+        "glass": "#34434d",
+        "farColor": "#d7c7a7",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.9,
+            "d": 13.4,
+            "h": 14.9,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.67
+          },
+          {
+            "w": 19.3,
+            "d": 14.5,
+            "h": 14.1,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 1.06
+          },
+          {
+            "w": 18.9,
+            "d": 16.3,
+            "h": 8.3,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.7
+          }
+        ]
+      },
+      {
+        "name": "karabuk-suburb",
+        "wall": "#d7c7a7",
+        "glass": "#34434d",
+        "farColor": "#8c7460",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.2,
+            "d": 10.8,
+            "h": 7.3,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.48
+          },
+          {
+            "w": 8.0,
+            "d": 9.6,
+            "h": 8.6,
+            "roof": "flat",
+            "roofColor": "#3f4a4f",
+            "weight": 0.79
+          },
+          {
+            "w": 9.5,
+            "d": 8.5,
+            "h": 6.4,
+            "roof": "pyramid",
+            "roofColor": "#3f4a4f",
+            "weight": 1.01
+          }
+        ]
+      },
+      {
+        "name": "karabuk-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 28.9,
+            "d": 48.4,
+            "h": 8.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.7
+          },
+          {
+            "w": 27.1,
+            "d": 35.8,
+            "h": 9.4,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.77
+          }
+        ]
+      }
+    ]
+  },
+  "kilis": {
+    "id": "kilis",
+    "region": "guneydogu",
+    "gridAngle": 1.908,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2283,
+    "centerCount": 573,
+    "roadDensity": 0.65,
+    "roadSpacing": 28,
+    "heightScale": 1.29,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "kilis-core",
+        "wall": "#d9bf93",
+        "glass": "#5a4b3a",
+        "farColor": "#c7a878",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.8,
+            "d": 12.3,
+            "h": 15.0,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.98
+          },
+          {
+            "w": 17.0,
+            "d": 13.4,
+            "h": 7.5,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 0.84
+          },
+          {
+            "w": 21.2,
+            "d": 13.2,
+            "h": 11.3,
+            "roof": "flat",
+            "roofColor": "#8d6a45",
+            "weight": 0.91
+          }
+        ]
+      },
+      {
+        "name": "kilis-suburb",
+        "wall": "#c7a878",
+        "glass": "#5a4b3a",
+        "farColor": "#e8d6b3",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 11.6,
+            "d": 9.6,
+            "h": 6.5,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.16
+          },
+          {
+            "w": 11.7,
+            "d": 8.2,
+            "h": 5.8,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.12
+          },
+          {
+            "w": 10.1,
+            "d": 11.1,
+            "h": 6.9,
+            "roof": "pyramid",
+            "roofColor": "#8d6a45",
+            "weight": 1.01
+          }
+        ]
+      },
+      {
+        "name": "kilis-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 26.3,
+            "d": 46.2,
+            "h": 8.8,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.69
+          },
+          {
+            "w": 39.0,
+            "d": 45.7,
+            "h": 11.9,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 1.05
+          }
+        ]
+      }
+    ]
+  },
+  "osmaniye": {
+    "id": "osmaniye",
+    "region": "akdeniz",
+    "gridAngle": 1.86,
+    "roadSetback": 6,
+    "roadJitter": 8,
+    "radius": 2650,
+    "centerCount": 710,
+    "roadDensity": 0.72,
+    "roadSpacing": 28,
+    "heightScale": 1.48,
+    "maxBuildings": 6000,
+    "styles": [
+      {
+        "name": "osmaniye-core",
+        "wall": "#eee6d4",
+        "glass": "#3a6f8f",
+        "farColor": "#e2c9a2",
+        "weight": 3,
+        "variants": [
+          {
+            "w": 20.5,
+            "d": 13.2,
+            "h": 18.7,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.63
+          },
+          {
+            "w": 15.4,
+            "d": 13.6,
+            "h": 9.5,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 0.59
+          },
+          {
+            "w": 20.3,
+            "d": 19.9,
+            "h": 19.0,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.2
+          }
+        ]
+      },
+      {
+        "name": "osmaniye-suburb",
+        "wall": "#e2c9a2",
+        "glass": "#3a6f8f",
+        "farColor": "#f7f3ea",
+        "weight": 2,
+        "variants": [
+          {
+            "w": 7.1,
+            "d": 9.9,
+            "h": 5.0,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.29
+          },
+          {
+            "w": 8.5,
+            "d": 8.7,
+            "h": 7.1,
+            "roof": "pyramid",
+            "roofColor": "#b5532c",
+            "weight": 1.3
+          },
+          {
+            "w": 9.7,
+            "d": 11.7,
+            "h": 7.5,
+            "roof": "flat",
+            "roofColor": "#b5532c",
+            "weight": 1.14
+          }
+        ]
+      },
+      {
+        "name": "osmaniye-industrial",
+        "wall": "#9aa0a6",
+        "glass": "#5b6168",
+        "farColor": "#8a9096",
+        "weight": 0.6,
+        "variants": [
+          {
+            "w": 33.8,
+            "d": 46.7,
+            "h": 9.0,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.59
+          },
+          {
+            "w": 26.5,
+            "d": 48.8,
+            "h": 11.7,
+            "roof": "flat",
+            "roofColor": "#6a6f75",
+            "weight": 0.83
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "zafer-yolu-graphics",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Zafer Yolu — gerçekçi otobüs ve çevre grafikleri (three.js)",
+  "scripts": {
+    "test": "node --test tests/busAlignment.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}
