@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Zafer Yolu oyunu için Kariyer Modu ve Sonsuz Sürüş modunu ayırmaya yönelik güncel geliştirme promt'u. Metni kopyalayıp AI Studio veya Base44 ye yapıştırmak için.">
+<title>Zafer Yolu – Mod Ayrımı Promt'u</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f5f3;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #6b6b66;
+    --accent: #b01e1e;
+    --border: #e2e2dd;
+    --code-bg: #14161a;
+    --code-text: #e8e8e4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121315;
+      --surface: #1b1d21;
+      --text: #ececE8;
+      --muted: #9a9a94;
+      --accent: #e0595a;
+      --border: #2c2e33;
+      --code-bg: #0c0d0f;
+      --code-text: #e8e8e4;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121315;
+    --surface: #1b1d21;
+    --text: #ececE8;
+    --muted: #9a9a94;
+    --accent: #e0595a;
+    --border: #2c2e33;
+    --code-bg: #0c0d0f;
+    --code-text: #e8e8e4;
+  }
+  * { box-sizing: border-box; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    z-index: 5;
+  }
+  header h1 { margin: 0; font-size: 1.05rem; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  h2 { font-size: 1rem; margin: 0 0 8px; color: var(--accent); }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 0.88rem; }
+  .steps { display: grid; gap: 10px; }
+  .step {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 12px;
+  }
+  .step strong { display: block; font-size: 0.95rem; }
+  .bar {
+    position: sticky;
+    bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  #status { font-size: 0.85rem; color: var(--muted); }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Zafer Yolu · Mod Ayrımı Promt'u</h1>
+  <p>Kariyer Modu ve Sonsuz Sürüş ayrı, ikisi de tam çalışır. Tek promt, AI Studio ya da Base44 e yapıştırılır.</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>Önce bilinmesi gerekenler</h2>
+    <ul>
+      <li>Önceki iki promt birbiriyle çelişiyordu. Bu sürüm Sonsuz Sürüş'ü <strong>korur</strong>, kaldırmaz.</li>
+      <li>Kariyer verisi (<code>zaferYolu.save.v1</code>) değiştirilmez. Sonsuz Sürüş kendi kayıt anahtarını kullanır.</li>
+      <li>Bu promt'u göndermeden önce mevcut sürümün yedeğini (AI Studio sürüm geçmişi veya Git) alın.</li>
+      <li>Günlük limit dolmuşsa promt'u adımlara bölmeden, limit yenilenince tek seferde gönderin.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Promt</h2>
+    <pre id="prompt">Do NOT remove Free Drive. Treat Career and Free Drive as two fully independent game modes with separate entry points and separate data.
+
+Homepage buttons:
+- "KARİYERE DEVAM" opens Career Mode.
+- "SONSUZ SÜRÜŞ" opens Free Drive.
+
+STEP 1 – INSPECT (no edits yet)
+List every route, component, store, and Firebase path that Career and Free Drive share. Report exactly where they became coupled, and which Career dashboard parts (charts, stat cards, progress bars, achievements, records) are missing or were replaced compared to the last working version.
+
+STEP 2 – RESTORE CAREER MODE
+- Restore the original Career dashboard, charts, stat cards, progress indicators, achievements and records.
+- Restore progression: earnings, XP, level, completed trips, statistics.
+- Use existing components and existing data only. Do not invent statistics. Do not delete any record.
+- Keep the Career save key zaferYolu.save.v1 unchanged.
+
+STEP 3 – ISOLATE SONSUZ SÜRÜŞ
+- Give Free Drive its own state store and its own save key (for example zaferYolu.freedrive.v1).
+- Free Drive must never write to Career progression, earnings, XP, statistics or achievements.
+- Career must never read Free Drive session state.
+- Keep unrestricted driving: no mandatory route, no forced steering, no road restrictions, no missions.
+
+STEP 4 – OPTIONAL NAVIGATION (shared engine, both modes)
+- The driver can open navigation at any time.
+- Select start and destination. Generate alternative routes on request. Show instructions and route info.
+- Navigation is never forced. The bus is never steered automatically toward a route.
+- Career missions use navigation only where their explicit objectives require it.
+
+STEP 5 – SHARED SYSTEMS
+Reuse the driving engine, physics, road network, vehicle systems and navigation engine. Do not merge mode screens, progression or data.
+
+STEP 6 – PROTECTION
+- Keep all Firebase connections and existing saved data.
+- Make small, incremental changes. Do not rewrite the app.
+- Remove a Free Drive component only after checking its dependencies.
+
+STEP 7 – VERIFY AND REPORT
+- Career opens from the homepage and works on its own.
+- Sonsuz Sürüş opens from the homepage and works on its own.
+- Each mode keeps its own data. Switching modes does not overwrite progress.
+- Career charts and statistics are visible.
+- TypeScript check, relevant tests and production build all pass.
+- Report: files changed, files restored, files deleted (with dependency check), remaining issues.</pre>
+  </section>
+
+  <section>
+    <h2>Gönderdikten sonra kontrol listesi</h2>
+    <div class="steps">
+      <div class="step"><strong>1. Keşif raporu</strong><span class="note">Paylaşılan yerleri ve eksik Kariyer parçalarını görmeden düzenlemeye izin vermeyin.</span></div>
+      <div class="step"><strong>2. Kariyer</strong><span class="note">Ana sayfadan açılıyor mu, grafikler ve istatistikler dolu mu?</span></div>
+      <div class="step"><strong>3. Sonsuz Sürüş</strong><span class="note">Rota zorlamadan sürülebiliyor mu, navigasyon isteğe bağlı mı?</span></div>
+      <div class="step"><strong>4. Veri</strong><span class="note">Modlar arası geçişte iki kayıt da duruyor mu?</span></div>
+      <div class="step"><strong>5. Build</strong><span class="note">TypeScript, testler ve üretim derlemesi geçti mi?</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="bar">
+  <span id="status">Hazır</span>
+  <div style="display:flex; gap:8px;">
+    <button class="secondary" id="themeBtn" type="button">Tema</button>
+    <button id="copyBtn" type="button">Promt'u kopyala</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var copyBtn = document.getElementById("copyBtn");
+    var themeBtn = document.getElementById("themeBtn");
+    var status = document.getElementById("status");
+    var prompt = document.getElementById("prompt");
+
+    function setStatus(msg) {
+      status.textContent = msg;
+      setTimeout(function () { status.textContent = "Hazır"; }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    copyBtn.addEventListener("click", function () {
+      var text = prompt.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { setStatus("Kopyalandı"); },
+          function () { setStatus(fallbackCopy(text) ? "Kopyalandı" : "Kopyalanamadı, metni elle seçin"); }
+        );
+      } else {
+        setStatus(fallbackCopy(text) ? "Kopyalandı" : "Kopyalanamadı, metni elle seçin");
+      }
+    });
+
+    themeBtn.addEventListener("click", function () {
+      var root = document.documentElement;
+      var isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  })();
+</script>
+
+</body>
+</html>
